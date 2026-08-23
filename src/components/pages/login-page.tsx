@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AuthFrame, Field, inputCls } from "@/components/ui/auth-frame";
+import { Spinner } from "@/components/ui/spinner";
 import type { Lang, LoginContent } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { getProfileCompletion } from "@/lib/booking.functions";
@@ -106,8 +107,14 @@ export function LoginPage({ content, lang }: { content: LoginContent; lang: Lang
           </div>
         )}
         <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
-          {loading ? "..." : content.submit}
-        </button>
+  {loading ? (
+    <span className="flex items-center justify-center gap-2">
+      <Spinner /> {content.submit}
+    </span>
+  ) : (
+    content.submit
+  )}
+</button>
         <div className="relative py-2 text-center font-mono-alt text-[10px] uppercase tracking-widest text-muted">
           <span className="bg-[color:var(--bg2)] px-2">or</span>
           <span className="absolute inset-x-0 top-1/2 -z-10 h-px bg-hair" />
