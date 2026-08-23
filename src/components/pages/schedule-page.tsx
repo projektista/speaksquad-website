@@ -112,6 +112,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
   }, [slots]);
 
   const [bookedLessonId, setBookedLessonId] = useState<string | null>(null);
+  const [slotTaken, setSlotTaken] = useState(false);
 
   async function confirmBooking() {
     if (!pickedSlot) return;
@@ -132,6 +133,11 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
           JSON.stringify({ slot: pickedSlot, mode } satisfies PendingBooking),
         );
         setNeedsProfile(true);
+      } else if (String(msg).includes("Slot já reservado") || String(msg).includes("Slot indisponível")) {
+        // Race with another student booking the same slot — this needs its
+        // own screen, not the generic error line, since the slot itself is
+        // now stale and the grid must be refreshed before retrying.
+        setSlotTaken(true);
       } else {
         setErr(msg);
       }
@@ -140,10 +146,30 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     }
   }
 
+  function pickAnotherTime() {
+    setPickedSlot(null);
+    setSlotTaken(false);
+    setErr(null);
+    setSlotsLoading(true);
+    getAvailableSlotsRange({
+      data: { from: weekStart.toISOString(), to: weekEnd.toISOString() },
+    })
+      .then((rows) => setSlots(rows as Slot[]))
+      .catch((e) => setErr(e.message ?? String(e)))
+      .finally(() => setSlotsLoading(false));
+  }
+
   function bookAnother() {
     setPickedSlot(null);
     setBookedLessonId(null);
     setErr(null);
+    setSlotsLoading(true);
+    getAvailableSlotsRange({
+      data: { from: weekStart.toISOString(), to: weekEnd.toISOString() },
+    })
+      .then((rows) => setSlots(rows as Slot[]))
+      .catch((e) => setErr(e.message ?? String(e)))
+      .finally(() => setSlotsLoading(false));
   }
 
   const locale = lang === "jp" ? "ja-JP" : "pt-BR";
@@ -160,6 +186,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       successBody: "Você receberá um email com o link da aula.",
       bookAnother: "Reservar outra aula",
       viewLesson: "Ver aula agendada",
+      slotTakenTitle: "Sinto muito!",
+      slotTakenBody: "Esse horário acabou de ser reservado por outro aluno. Poderia escolher outro horário.",
+      pickAnother: "Escolher outro horário",
     },
     jp: {
       title: "予約を確定",
@@ -171,6 +200,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       successBody: "レッスンのリンクをメールでお送りします。",
       bookAnother: "他のレッスンを予約する",
       viewLesson: "予約したレッスンを見る",
+      slotTakenTitle: "申し訳ございません",
+      slotTakenBody: "その時間枠はちょうど他の生徒が予約しました。別の時間をお選びください。",
+      pickAnother: "他の時間を選ぶ",
     },
   } as const;
   const m = modalCopy[lang];
@@ -295,10 +327,21 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       {pickedSlot && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={() => !busy && !bookedLessonId && setPickedSlot(null)}
+          onClick={() => !busy && !bookedLessonId && !slotTaken && setPickedSlot(null)}
         >
           <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
-            {bookedLessonId ? (
+            {slotTaken ? (
+              <>
+                <div className="section-label">// {m.slotTakenTitle}</div>
+                <h2 className="mt-2 font-display text-xl text-magenta">{m.slotTakenTitle}</h2>
+                <p className="mt-3 text-sm text-muted">{m.slotTakenBody}</p>
+                <div className="mt-6 flex justify-end">
+                  <button type="button" onClick={pickAnotherTime} className="btn-primary !py-2 text-xs">
+                    {m.pickAnother}
+                  </button>
+                </div>
+              </>
+            ) : bookedLessonId ? (
               <>
                 <div className="section-label">// {m.successTitle}</div>
                 <h2 className="mt-2 font-display text-xl text-cyan">✓ {m.successTitle}</h2>
