@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { Reveal } from "@/components/fx/reveal";
+import { Spinner } from "@/components/ui/spinner";
 import type { Lang, ScheduleContent } from "@/lib/i18n";
 import { getAvailableSlotsRange, bookLesson, getMyOverview, getMyProfile } from "@/lib/booking.functions";
 
@@ -79,14 +80,18 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       .catch(() => {});
   }, []);
 
+  const [slotsLoading, setSlotsLoading] = useState(true);
+
   useEffect(() => {
     setPickedSlot(null);
     setErr(null);
+    setSlotsLoading(true);
     getAvailableSlotsRange({
       data: { from: weekStart.toISOString(), to: weekEnd.toISOString() },
     })
       .then((rows) => setSlots(rows as Slot[]))
-      .catch((e) => setErr(e.message ?? String(e)));
+      .catch((e) => setErr(e.message ?? String(e)))
+      .finally(() => setSlotsLoading(false));
   }, [weekOffset]);
 
   // Hours actually offered this week, derived from the slots that came back
@@ -106,14 +111,19 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     return map;
   }, [slots]);
 
+  const [bookedLessonId, setBookedLessonId] = useState<string | null>(null);
+
   async function confirmBooking() {
     if (!pickedSlot) return;
     setBusy(true);
     setErr(null);
     try {
       const res = await bookLesson({ data: { starts_at: pickedSlot.starts_at, mode } });
-      const path = lang === "jp" ? `/lessons/${res.lessonId}` : `/ptbr/lessons/${res.lessonId}`;
-      navigate({ to: path });
+      setBookedLessonId(res.lessonId);
+      // Remove the now-booked slot from the grid and refresh the credit
+      // count, but keep the modal open to show the confirmation choice.
+      setSlots((prev) => prev.filter((s) => s.id !== pickedSlot.id));
+      getMyOverview().then((o) => setAvailable(o.available)).catch(() => {});
     } catch (e: any) {
       const msg = e?.message ?? String(e);
       if (String(msg).includes("PROFILE_INCOMPLETE")) {
@@ -130,6 +140,12 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     }
   }
 
+  function bookAnother() {
+    setPickedSlot(null);
+    setBookedLessonId(null);
+    setErr(null);
+  }
+
   const locale = lang === "jp" ? "ja-JP" : "pt-BR";
   const rangeLabel = `${weekStart.toLocaleDateString(locale, { day: "2-digit", month: "short" })} – ${addDays(weekEnd, -1).toLocaleDateString(locale, { day: "2-digit", month: "short" })}`;
 
@@ -140,6 +156,10 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       p2: "Política: cancelamento até 6h antes devolve o crédito. Após esse prazo ou no-show, o crédito é consumido. Se o professor cancelar, o crédito volta e ganha 30 dias extras de validade.",
       confirm: "Reservar aula",
       cancel: "Voltar",
+      successTitle: "Aula confirmada",
+      successBody: "Você receberá um email com o link da aula.",
+      bookAnother: "Reservar outra aula",
+      viewLesson: "Ver aula agendada",
     },
     jp: {
       title: "予約を確定",
@@ -147,6 +167,10 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       p2: "ポリシー: 6時間前までのキャンセルはクレジット返却。それ以降または無断欠席は消費されます。講師都合の場合は常に返却され、有効期限が30日延長されます。",
       confirm: "予約する",
       cancel: "戻る",
+      successTitle: "予約が確定しました",
+      successBody: "レッスンのリンクをメールでお送りします。",
+      bookAnother: "他のレッスンを予約する",
+      viewLesson: "予約したレッスンを見る",
     },
   } as const;
   const m = modalCopy[lang];
@@ -219,13 +243,16 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       <Reveal delay={160}>
         <div className="card-hair mt-6 overflow-x-auto p-5">
           <div className="section-label">{content.slotsLabel}</div>
-          {hours.length === 0 ? (
+          {slotsLoading ? (
+            <div className="mt-6 flex items-center justify-center gap-2 py-8 font-mono-alt text-sm text-muted">
+              <Spinner className="h-5 w-5" /> {lang === "jp" ? "読み込み中…" : "Carregando…"}
+            </div>
+          ) : hours.length === 0 ? (
             <p className="mt-4 font-mono-alt text-sm text-muted">{content.noSlots}</p>
           ) : (
-            <table className="mt-4 w-full min-w-[640px] table-fixed border-collapse font-mono-alt text-sm">
+            <table className="mt-4 w-full min-w-[560px] table-fixed border-collapse font-mono-alt text-sm">
               <thead>
                 <tr>
-                  <th className="w-14" />
                   {days.map((d, i) => (
                     <th key={i} className="border-b border-hair p-1 text-center text-[12px] text-muted sm:p-2 sm:text-[13px]">
                       <div>{d.toLocaleDateString(locale, { weekday: "short" })}</div>
@@ -237,9 +264,6 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
               <tbody>
                 {hours.map((h) => (
                   <tr key={h}>
-                    <td className="border-b border-hair pr-2 text-right text-[11px] text-muted sm:text-xs">
-                      {String(h).padStart(2, "0")}:00
-                    </td>
                     {days.map((d, di) => {
                       const s = slotsByDayHour.get(`${d.toDateString()}_${h}`);
                       return (
@@ -271,38 +295,71 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       {pickedSlot && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={() => !busy && setPickedSlot(null)}
+          onClick={() => !busy && !bookedLessonId && setPickedSlot(null)}
         >
           <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="section-label">// {m.title}</div>
-            <h2 className="mt-2 font-display text-xl">
-              {new Date(pickedSlot.starts_at).toLocaleString(locale, {
-                weekday: "long",
-                day: "2-digit",
-                month: "short",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </h2>
-            <div className="mt-1 font-mono-alt text-xs text-muted">
-              {content.modes[mode]} · 50 min
-            </div>
-            <p className="mt-3 text-sm">{m.p1}</p>
-            <p className="mt-2 text-sm text-muted">{m.p2}</p>
-            {err && <div className="mt-3 text-sm text-magenta">{err}</div>}
-            <div className="mt-6 flex justify-end gap-2">
-              <button type="button" disabled={busy} onClick={() => setPickedSlot(null)} className="btn-outline !py-2 text-xs">
-                {m.cancel}
-              </button>
-              <button
-                type="button"
-                disabled={busy || available < 1}
-                onClick={confirmBooking}
-                className="btn-primary !py-2 text-xs disabled:opacity-40"
-              >
-                {available < 1 ? (lang === "jp" ? "クレジット不足" : "Sem créditos") : m.confirm}
-              </button>
-            </div>
+            {bookedLessonId ? (
+              <>
+                <div className="section-label">// {m.successTitle}</div>
+                <h2 className="mt-2 font-display text-xl text-cyan">✓ {m.successTitle}</h2>
+                <p className="mt-3 text-sm text-muted">{m.successBody}</p>
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+                  <button type="button" onClick={bookAnother} className="btn-outline !py-2 text-xs">
+                    {m.bookAnother}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-primary !py-2 text-xs"
+                    onClick={() => {
+                      const path = lang === "jp" ? `/lessons/${bookedLessonId}` : `/ptbr/lessons/${bookedLessonId}`;
+                      navigate({ to: path });
+                    }}
+                  >
+                    {m.viewLesson}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="section-label">// {m.title}</div>
+                <h2 className="mt-2 font-display text-xl">
+                  {new Date(pickedSlot.starts_at).toLocaleString(locale, {
+                    weekday: "long",
+                    day: "2-digit",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </h2>
+                <div className="mt-1 font-mono-alt text-xs text-muted">
+                  {content.modes[mode]} · 50 min
+                </div>
+                <p className="mt-3 text-sm">{m.p1}</p>
+                <p className="mt-2 text-sm text-muted">{m.p2}</p>
+                {err && <div className="mt-3 text-sm text-magenta">{err}</div>}
+                <div className="mt-6 flex justify-end gap-2">
+                  <button type="button" disabled={busy} onClick={() => setPickedSlot(null)} className="btn-outline !py-2 text-xs">
+                    {m.cancel}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || available < 1}
+                    onClick={confirmBooking}
+                    className="btn-primary !py-2 text-xs disabled:opacity-40"
+                  >
+                    {busy ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <Spinner /> {m.confirm}
+                      </span>
+                    ) : available < 1 ? (
+                      lang === "jp" ? "クレジット不足" : "Sem créditos"
+                    ) : (
+                      m.confirm
+                    )}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
