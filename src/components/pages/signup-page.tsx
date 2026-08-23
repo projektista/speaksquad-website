@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AuthFrame, Field, inputCls } from "@/components/ui/auth-frame";
+import { Spinner } from "@/components/ui/spinner";
 import { detectBrowserLang, storedLang, type Lang, type SignupContent } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -220,8 +221,14 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
             {error}
           </div>
         )}
-        <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
-          {loading ? "..." : content.submit}
+                <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
+          {loading ? (
+            <span className="flex items-center justify-center gap-2">
+              <Spinner /> {content.submit}
+            </span>
+          ) : (
+            content.submit
+          )}
         </button>
         <div className="relative py-2 text-center font-mono-alt text-[10px] uppercase tracking-widest text-muted">
           <span className="bg-[color:var(--bg2)] px-2">or</span>
