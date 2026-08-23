@@ -182,8 +182,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       p2: "Política: cancelamento até 6h antes devolve o crédito. Após esse prazo ou no-show, o crédito é consumido. Se o professor cancelar, o crédito volta e ganha 30 dias extras de validade.",
       confirm: "Reservar aula",
       cancel: "Voltar",
-      successTitle: "Aula confirmada",
-      successBody: "Você receberá um email com o link da aula.",
+      successTitle: "Tudo certo!",
+      successBody: "Você pode acessar a aula pela sua dashboard ou pelo link que enviamos por email.",
+      successCredits: (n: number) => n === 1 ? `Você tem 1 crédito restante.` : `Você tem ${n} créditos restantes.`,
       bookAnother: "Reservar outra aula",
       viewLesson: "Ver aula agendada",
       slotTakenTitle: "Sinto muito!",
@@ -196,8 +197,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       p2: "ポリシー: 6時間前までのキャンセルはクレジット返却。それ以降または無断欠席は消費されます。講師都合の場合は常に返却され、有効期限が30日延長されます。",
       confirm: "予約する",
       cancel: "戻る",
-      successTitle: "予約が確定しました",
-      successBody: "レッスンのリンクをメールでお送りします。",
+      successTitle: "予約完了！",
+      successBody: "レッスンにはダッシュボード、またはお送りしたメールのリンクからアクセスできます。",
+      successCredits: (n: number) => `残りクレジット: ${n}`,
       bookAnother: "他のレッスンを予約する",
       viewLesson: "予約したレッスンを見る",
       slotTakenTitle: "申し訳ございません",
@@ -343,9 +345,10 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
               </>
             ) : bookedLessonId ? (
               <>
-                <div className="section-label">// {m.successTitle}</div>
+                <div className="section-label">// {lang === "jp" ? "予約完了" : "AULA CONFIRMADA"}</div>
                 <h2 className="mt-2 font-display text-xl text-cyan">✓ {m.successTitle}</h2>
                 <p className="mt-3 text-sm text-muted">{m.successBody}</p>
+                <p className="mt-2 font-mono-alt text-xs text-cyan">{m.successCredits(available)}</p>
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
                   <button type="button" onClick={bookAnother} className="btn-outline !py-2 text-xs">
                     {m.bookAnother}
