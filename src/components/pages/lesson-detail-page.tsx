@@ -144,7 +144,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
   const hour24 = Number(parts["hour"] ?? "0");
   const ampm = hour24 >= 12 ? "PM" : "AM";
   const hour12 = String(hour24 % 12 === 0 ? 12 : hour24 % 12).padStart(2, "0");
-  const topLabel = `// LESSON_${ymd}_${hour12}${ampm}`;
+  const topLabel = `${ymd} · ${hour12}${ampm}`;
   const weekday = new Intl.DateTimeFormat(locale, {
     timeZone: "Asia/Tokyo",
     weekday: lang === "jp" ? "narrow" : "long",

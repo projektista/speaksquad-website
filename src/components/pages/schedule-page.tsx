@@ -334,7 +334,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
           <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
             {slotTaken ? (
               <>
-                <div className="section-label">// {m.slotTakenTitle}</div>
+                <div className="section-label">{m.slotTakenTitle}</div>
                 <h2 className="mt-2 font-display text-xl text-magenta">{m.slotTakenTitle}</h2>
                 <p className="mt-3 text-sm text-muted">{m.slotTakenBody}</p>
                 <div className="mt-6 flex justify-end">
@@ -345,7 +345,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
               </>
             ) : bookedLessonId ? (
               <>
-                <div className="section-label">// {lang === "jp" ? "予約完了" : "AULA CONFIRMADA"}</div>
+                <div className="section-label">{lang === "jp" ? "予約完了" : "AULA CONFIRMADA"}</div>
                 <h2 className="mt-2 font-display text-xl text-cyan">✓ {m.successTitle}</h2>
                 <p className="mt-3 text-sm text-muted">{m.successBody}</p>
                 <p className="mt-2 font-mono-alt text-xs text-cyan">{m.successCredits(available)}</p>
@@ -367,7 +367,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
               </>
             ) : (
               <>
-                <div className="section-label">// {m.title}</div>
+                <div className="section-label">{m.title}</div>
                 <h2 className="mt-2 font-display text-xl">
                   {new Date(pickedSlot.starts_at).toLocaleString(locale, {
                     weekday: "long",
@@ -413,7 +413,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       {needsProfile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="card-hair w-full max-w-md bg-bg2 p-6">
-            <div className="section-label">// {pc.title}</div>
+            <div className="section-label">{pc.title}</div>
             <p className="mt-3 text-sm text-muted">{pc.body}</p>
             <div className="mt-6 flex justify-end gap-2">
               <button

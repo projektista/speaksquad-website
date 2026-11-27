@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SectionLabel } from "@/components/fx/section-label";
 import { Reveal } from "@/components/fx/reveal";
 import { BracketFrame } from "@/components/fx/bracket-frame";
-import { ParticleField } from "@/components/fx/particle-field";
 import type { ContactContent, Lang } from "@/lib/i18n";
 
 export function ContactPage({ content, lang }: { content: ContactContent; lang: Lang }) {
@@ -15,17 +14,16 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
   return (
     <div className="min-h-screen bg-bg text-foreground" lang={lang === "jp" ? "ja" : "pt-BR"}>
       <SiteHeader lang={lang} />
-      <section className="section-glow-cyan hero-aurora bg-noise relative overflow-hidden">
-        <ParticleField density={28} />
+      <section className="relative overflow-hidden border-b-[3px] border-ink bg-sky">
         <div className="relative mx-auto max-w-5xl px-5 py-16 md:py-24">
           <Reveal variant="fade">
             <SectionLabel n={content.sectionCode}>{content.sectionLabel}</SectionLabel>
           </Reveal>
           <Reveal delay={80} variant="clip">
-            <h1 className="glitch-rgb mt-4 font-display text-4xl leading-[1.05] md:text-6xl">
-              <span style={{ color: "#f7fafc" }}>{w1}</span>{" "}
-              <span style={{ color: "#00d9ff" }}>{w2}</span>{" "}
-              <span style={{ color: "#ff006e" }}>{w3}</span>
+            <h1 className=" mt-4 font-display text-4xl leading-[1.05] md:text-6xl">
+              <span>{w1}</span>{" "}
+              <span className="text-cyan">{w2}</span>{" "}
+              <span className="text-violet">{w3}</span>
               {w4}
             </h1>
           </Reveal>
@@ -85,7 +83,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                         placeholder={content.fields.messagePlaceholder}
                       />
                     </label>
-                    <button type="submit" className="btn-primary btn-shine w-full justify-center">
+                    <button type="submit" className="btn-primary w-full justify-center">
                       {content.submit}
                     </button>
                   </form>
@@ -95,15 +93,15 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
 
             <Reveal delay={220} variant="slide-right">
               <div className="space-y-6 font-mono-alt text-sm">
-                <div className="card-hair card-tilt p-5">
+                <div className="card-hair p-5">
                   <div className="text-xs uppercase tracking-widest text-violet">{content.info.emailLabel}</div>
                   <div className="mt-2 break-all text-soft">contact@speaksquad.co</div>
                 </div>
-                <div className="card-hair card-tilt p-5">
+                <div className="card-hair p-5">
                   <div className="text-xs uppercase tracking-widest text-violet">{content.info.hoursLabel}</div>
                   <div className="mt-2 text-soft">{content.info.hoursValue}</div>
                 </div>
-                <div className="card-hair card-tilt p-5">
+                <div className="card-hair p-5">
                   <div className="text-xs uppercase tracking-widest text-violet">{content.info.baseLabel}</div>
                   <div className="mt-2 text-soft">{content.info.baseValue}</div>
                 </div>
@@ -119,7 +117,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
             <p className="mt-4 text-sm text-soft">{content.sentNote}</p>
             <Link
               to={lang === "jp" ? "/" : "/ptbr"}
-              className="btn-primary btn-shine mt-8 w-full justify-center"
+              className="btn-primary mt-8 w-full justify-center"
             >
               {content.sentHome}
             </Link>

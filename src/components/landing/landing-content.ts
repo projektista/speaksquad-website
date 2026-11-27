@@ -25,83 +25,26 @@ export type FaqCategory = { title: string; items: FaqItem[] };
 
 export type LandingContent = {
   htmlLang: string;
-  signupPath: "/signup" | "/ptbr/signup";
+  signupPath: string;
   hero: {
-    label: string;
-    titleLine1: string;
-    titleWord1: string;
-    typingText: string;
-    typingSpeed: number;
+    titleLines: string[];
     lead: string;
     ctaPrimary: string;
     noCard: string;
     requirementsNote: string;
     requirementsLink: string;
     tags: string[];
-    sideLabel: string;
     stats: { v: string; l: string }[];
   };
-  metodo: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    p1: string;
-    p2: string;
-  };
-  features: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    items: { t: string; d: string }[];
-  };
-  fluxo: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    intro: string;
-    partWord: string;
-    items: { n: string; t: string; d: string }[];
-  };
-  gratis: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    banner: string;
-    steps: { n: string; t: string; d: string }[];
-  };
-  pricing: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    intro: string;
-    popularBadge: string;
-    buyCta: string;
-    tiers: PricingTier[];
-  };
-  requisitos: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    items: { t: string; o: string }[];
-    ctaLine1: string;
-    ctaLine2: string;
-  };
-  sobre: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    role: string;
-    tag: string;
-    paragraphs: string[];
-  };
-  cta: {
-    label: string;
-    sectionN: string;
-    titleParts: { text: string; color: "white" | "cyan" | "magenta" }[];
-    lead: string;
-    button: string;
-    caption: string;
-  };
+  metodo: { title: string; headline: string; paragraphs: string[] };
+  features: { title: string; intro: string; items: { t: string; d: string }[] };
+  fluxo: { title: string; intro: string; partWord: string; items: { t: string; d: string }[] };
+  games: { title: string; intro: string; items: { name: string; tag: string; d: string }[] };
+  sobre: { title: string; name: string; role: string; photoLabel: string; photoSrc?: string; paragraphs: string[] };
+  pricing: { title: string; intro: string; popularBadge: string; buyCta: string; tiers: PricingTier[] };
+  requisitos: { title: string; items: { t: string; o: string }[]; ctaLine1: string; ctaLine2: string };
+  gratis: { title: string; banner: string; stepWord: string; steps: { t: string; d: string }[] };
+  cta: { title: string; lead: string; button: string; caption: string };
   faq: {
     label: string;
     sectionN: string;
@@ -116,98 +59,72 @@ export const ptContent: LandingContent = {
   htmlLang: "pt-BR",
   signupPath: "/ptbr/signup",
   hero: {
-    label: "LEVEL UP YOUR ENGLISH",
-    titleLine1: "APRENDA INGLÊS",
-    titleWord1: "jogando",
-    typingText: "GAMES",
-    typingSpeed: 90,
-    lead:
-      "Um método de ensino que usa conversação em jogos 1:1. Aprenda inglês fazendo o que você já gosta de fazer. Ideal para quem tem vontade de aprender e poucas oportunidades de praticar.",
+    titleLines: ["Aprenda inglês", "jogando!"],
+    lead: "Conversação em inglês dentro dos jogos, com um professor só seu. Aprenda fazendo o que você já gosta.",
     ctaPrimary: "Primeira aula grátis",
     noCard: "Sem cartão para a aula experimental.",
     requirementsNote: "Só precisa ter o jogo e se cadastrar.",
-    requirementsLink: "Saiba mais",
+    requirementsLink: "Ver requisitos",
     tags: ["Minecraft", "Fortnite", "Zoom"],
-    sideLabel: "// VANTAGENS",
     stats: [
       { v: "1-on-1", l: "mesmo professor sempre" },
-      { v: "50min", l: "por aula, sem enrolação" },
+      { v: "50 min", l: "por aula, sem enrolação" },
       { v: "¥0", l: "para experimentar" },
     ],
   },
   metodo: {
-    label: "O método",
-    sectionN: "01",
-    titleParts: [
-      { text: "Esse ", color: "white" },
-      { text: "método ", color: "cyan" },
-      { text: "vai funcionar com ", color: "white" },
-      { text: "você", color: "magenta" },
-      { text: ".", color: "white" },
+    title: "O método",
+    headline: "Esse método vai funcionar com você.",
+    paragraphs: [
+      "Quando forçamos algo de que não gostamos, fica estressante e fácil de desistir. Quando fazemos algo que já nos interessa, é mais fácil manter o hábito.",
+      "Aqui você usa algo de que já gosta, jogar, para melhorar seu inglês.",
     ],
-    p1: "Quando forçamos algo que não gostamos, fica estressante e fácil de desistir. Quando fazemos algo que já temos interesse, é mais fácil manter o hábito.",
-    p2: "Esse método de conversação em inglês através de jogos pega algo que você já gosta, jogar, para desenvolver e melhorar sua habilidade no idioma.",
   },
   features: {
-    label: "Diferenciais",
-    sectionN: "02",
-    titleParts: [
-      { text: "Aprenda ", color: "white" },
-      { text: "falando, ", color: "magenta" },
-      { text: "não decorando", color: "cyan" },
-      { text: ".", color: "white" },
-    ],
+    title: "Diferenciais",
+    intro: "Aprenda falando, não decorando.",
     items: [
-      { t: "Professor dedicado", d: "Um professor que conhece seu progresso, seu nível e seus jogos favoritos. Ele atua como tutor, dando instruções específicas para você." },
-      { t: "Conversação real", d: "Não é sala de aula, ficando na revisão de gramática e regras. Usamos inglês em contexto: dar ordens no jogo, descrever estratégias, reagir a situações." },
-      { t: "Progresso acompanhado", d: "Cada aula gera uma entrada no seu histórico. O professor envia relatório com vocabulário trabalhado e pontos a treinar." },
-      { t: "Ambiente seguro", d: "Você fica à vontade para se expressar e treinar seu inglês, sem julgamento, num ambiente descontraído." },
-      { t: "Diversão", d: "O principal objetivo é ser uma forma divertida de aprender inglês. Seu tutor também gosta de jogos." },
-      { t: "Simplicidade", d: "Cadastro, compra de créditos (1 crédito = 1 aula) e agendamento. Sem burocracia no meio do caminho." },
+      { t: "Professor dedicado", d: "Um professor que conhece seu nível e seus jogos favoritos e orienta você de perto." },
+      { t: "Conversação real", d: "Nada de decorar gramática. Você usa o inglês no jogo: dar ordens, explicar estratégias, reagir." },
+      { t: "Progresso acompanhado", d: "Cada aula vira um registro, com o vocabulário trabalhado e o que treinar." },
+      { t: "Ambiente seguro", d: "Você se expressa sem julgamento, num clima descontraído." },
+      { t: "Diversão", d: "O objetivo é aprender se divertindo. Seu professor também gosta de jogos." },
+      { t: "Simplicidade", d: "Cadastro, créditos (1 crédito = 1 aula) e agendamento. Sem burocracia." },
     ],
   },
   fluxo: {
-    label: "Estrutura da aula",
-    sectionN: "03",
-    titleParts: [
-      { text: "Como é o ", color: "white" },
-      { text: "fluxo ", color: "magenta" },
-      { text: "da ", color: "white" },
-      { text: "aula", color: "cyan" },
-      { text: ".", color: "white" },
-    ],
-    intro: "Cada aula é dividida em três partes. Não é só \"entrar e jogar\".",
+    title: "Fluxo da aula",
+    intro: "Cada aula tem três partes. Não é só entrar e jogar.",
     partWord: "PARTE",
     items: [
-      { n: "01", t: "Introdução", d: "Conversa introdutória e tranquila. Muitas vezes usada para revisar o que já foi visto e alinhar o foco daquela aula." },
-      { n: "02", t: "Gameplay", d: "Durante o jogo, o professor ensina e ajuda o aluno a se expressar com frases e termos de forma natural, no contexto do que está acontecendo." },
-      { n: "03", t: "Revisão", d: "Repetimos palavras e frases usadas durante o jogo, focando no que foi mais difícil, e o ajudamos a sair confiante." },
+      { t: "Introdução", d: "Uma conversa tranquila para rever o que já foi visto e definir o foco da aula." },
+      { t: "Jogo", d: "Durante o jogo, o professor ajuda você a falar de forma natural, no que está acontecendo." },
+      { t: "Revisão", d: "Repetimos as palavras e frases usadas, focando no que foi mais difícil. Você sai confiante." },
     ],
   },
-  gratis: {
-    label: "Como funciona",
-    sectionN: "04",
-    titleParts: [
-      { text: "Sua ", color: "white" },
-      { text: "1ª aula ", color: "cyan" },
-      { text: "é ", color: "white" },
-      { text: "gratuita", color: "magenta" },
-      { text: ".", color: "white" },
+  games: {
+    title: "Quais jogos você pode jogar?",
+    intro: "Escolha o seu favorito. As aulas acontecem em um destes dois.",
+    items: [
+      { name: "Minecraft", tag: "Construir e explorar", d: "Um mundo de blocos para explorar, coletar e construir. Ótimo para conversar sobre o que você está fazendo: direções, materiais e planos." },
+      { name: "Fortnite", tag: "Ação e estratégia", d: "Jogo online de ação em que você coleta itens, monta estratégias e joga em equipe. Ótimo para falar de táticas, ordens e trabalho em equipe." },
     ],
-    banner: "Criar sua conta e agendar sua primeira aula, leva poucos minutos. Vale a pena!",
-    steps: [
-      { n: "PASSO 1", t: "Registre-se", d: "Insira nome, email e senha para criar sua conta." },
-      { n: "PASSO 2", t: "Complete seu perfil", d: "Escolha seu jogo de preferência e conte um pouco sobre você." },
-      { n: "PASSO 3", t: "Agende sua aula", d: "Escolha o horário que funciona melhor para você." },
-      { n: "PASSO 4", t: "Entre na aula", d: "Acesse a videoconferência pelo seu perfil ou pelo link no email." },
+  },
+  sobre: {
+    title: "Seu professor",
+    name: "Hugo",
+    role: "Fundador · Instrutor · Gamer",
+    photoLabel: "Foto do professor",
+    // photoSrc: "/hugo.jpg", // coloque a foto em public/hugo.jpg e tire as barras do começo desta linha
+    paragraphs: [
+      "O SpeakSquad nasceu quando percebi que muitos alunos que gostam de jogos acabam só se divertindo, sem aprender de verdade.",
+      "Ainda sou eu quem dá as aulas. Não é um app, nem IA. Eu jogo junto e falo em inglês com você. Se travar ou errar, tudo bem: é assim que se aprende.",
     ],
   },
   pricing: {
-    label: "Preço",
-    sectionN: "05",
-    titleParts: [{ text: "Simples, transparente e direto.", color: "white" }],
+    title: "Pacotes de aula",
     intro: "1 crédito = 1 aula de 50 minutos. Compre o que precisar, quando precisar.",
-    popularBadge: "[ mais_popular ]",
+    popularBadge: "Mais popular",
     buyCta: "Comprar",
     tiers: [
       { name: "Unitário", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "pt"), features: ["1 aula de 50 minutos", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "pt"), "Flexibilidade total"], footer: "Sem contrato. Sem matrícula.", featured: false, save: null },
@@ -216,13 +133,7 @@ export const ptContent: LandingContent = {
     ],
   },
   requisitos: {
-    label: "Antes de começar",
-    sectionN: "06",    
-    titleParts: [
-      { text: "O que você ", color: "white" },
-      { text: "precisa", color: "cyan" },
-      { text: " ter.", color: "white" },
-    ],
+    title: "O que você precisa ter",
     items: [
       { t: "Jogo instalado e atualizado", o: "No seu console ou PC" },
       { t: "Zoom", o: "Para a videochamada com o professor" },
@@ -232,30 +143,22 @@ export const ptContent: LandingContent = {
     ctaLine1: "Tenho tudo isso.",
     ctaLine2: "Quero minha aula grátis!",
   },
-  sobre: {
-    label: "Sobre",
-    sectionN: "07",
-    titleParts: [{ text: " ", color: "white" }],
-    role: "Fundador · Instrutor · Gamer",
-    tag: "[ tokyo · jst ]",
-    paragraphs: [
-      "A SpeakSquad começou porque eu, Hugo, percebi que oportunidades estavam sendo perdidas. Alunos que gostam de jogar e querem aprender inglês acabam a aula apenas com a sensação de que foi legal jogar com o professor.",
-      "Deixar as aulas muito livres pode prejudicar o aprendizado. A troca constante de professores não é a melhor estratégia para quem está começando. E permitir dois ou mais irmãos na mesma aula faz as crianças caírem no português.",
-      "Peguei um método que já existe no mercado, aulas de inglês via jogos, e adicionei o que faltava: continuidade pedagógica, modo de jogo escolhido com a intenção de ensinar inglês, e adaptação real para cada aluno.",
-      "Ainda sou eu quem dá as aulas. Não é um app, nem IA. É uma pessoa que se importa com o desenvolvimento do seu filho e tem critérios claros sobre como uma boa aula funciona.",
+  gratis: {
+    title: "Como começar",
+    banner: "Sua primeira aula é gratuita. Criar a conta e agendar leva poucos minutos.",
+    stepWord: "FASE",
+    steps: [
+      { t: "Registre-se", d: "Informe nome, email e senha para criar sua conta." },
+      { t: "Complete seu perfil", d: "Escolha seu jogo preferido e conte um pouco sobre você." },
+      { t: "Agende sua aula", d: "Escolha o horário que funciona melhor para você." },
+      { t: "Entre na aula", d: "Acesse a videoconferência pelo seu perfil ou pelo link no email." },
     ],
   },
   cta: {
-    label: "Interessou?",
-    sectionN: "08",
-    titleParts: [
-      { text: "Comece sua primeira\n", color: "white" },
-      { text: "aula gratuita ", color: "cyan" },
-      { text: "JÁ!", color: "magenta" },
-    ],
+    title: "Pronto para jogar?",
     lead: "Sem registro complicado. Sem cobrança escondida. 50 minutos de aula real, e depois você decide.",
     button: "Agendar aula experimental",
-    caption: "Faça um teste já!",
+    caption: "Sem cartão de crédito.",
   },
   faq: {
     label: "Perguntas frequentes",
@@ -345,95 +248,72 @@ export const jpContent: LandingContent = {
   htmlLang: "ja",
   signupPath: "/signup",
   hero: {
-    label: "LEVEL UP YOUR ENGLISH",
-    titleLine1: "ゲームで、",
-    titleWord1: "英語を",
-    typingText: "身につける",
-    typingSpeed: 100,
-    lead:
-      "マンツーマンのゲーム内会話で学ぶ英語メソッド。すでに好きなことをしながら英語を伸ばします。学ぶ意欲はあるのに、練習の機会が少ない人に最適です。",
+    titleLines: ["ゲームで、", "たのしく英語！"],
+    lead: "好きなゲームで、先生とマンツーマンでおしゃべり。はじめての体験レッスンは無料です。",
     ctaPrimary: "無料体験レッスン",
-    noCard: "体験レッスンにクレジットカード不要。",
+    noCard: "体験レッスンにクレジットカードは不要です。",
     requirementsNote: "ゲームと登録だけでOK。",
     requirementsLink: "詳しく見る",
     tags: ["Minecraft", "Fortnite", "Zoom"],
-    sideLabel: "// メリット",
     stats: [
       { v: "1-on-1", l: "同じ先生が担当" },
-      { v: "50min", l: "1レッスン、無駄なし" },
+      { v: "50分", l: "1レッスン、無駄なし" },
       { v: "¥0", l: "初回体験" },
     ],
   },
   metodo: {
-    label: "メソッド",
-    sectionN: "01",
-    titleParts: [
-      { text: "この", color: "white" },
-      { text: "メソッド", color: "cyan" },
-      { text: "は", color: "white" },
-      { text: "あなた", color: "magenta" },
-      { text: "に効く。", color: "white" },
+    title: "メソッド",
+    headline: "このメソッドは、あなたに合います。",
+    paragraphs: [
+      "好きではないことを無理にやると、ストレスになってやめやすくなります。もともと興味のあることなら、習慣として続けやすくなります。",
+      "ここでは、好きなこと「ゲーム」を使って、英語を伸ばします。",
     ],
-    p1: "嫌なことを無理に続けるのはストレスで、すぐ挫折します。もともと興味があることなら、習慣にしやすい。",
-    p2: "ゲームを通した英会話メソッドは、すでに好きな「遊ぶこと」を、英語力を伸ばす時間に変えます。",
   },
   features: {
-    label: "特長",
-    sectionN: "02",
-    titleParts: [
-      { text: "暗記ではなく、", color: "white" },
-      { text: "話して", color: "magenta" },
-      { text: "学ぶ", color: "cyan" },
-      { text: "。", color: "white" },
-    ],
+    title: "特長",
+    intro: "暗記ではなく、話して学ぶ。",
     items: [
-      { t: "専任講師", d: "生徒の進度・レベル・好きなゲームを把握した同じ講師が最後まで担当。個別最適化された指示を行います。" },
-      { t: "本物の会話", d: "文法や規則の暗記に留まる授業ではありません。ゲーム内で英語を使います。指示を出す、戦略を伝える、状況に反応する。" },
-      { t: "進捗の記録", d: "毎回のレッスンが履歴に残ります。学んだ語彙と練習すべきポイントをレポートで共有します。" },
-      { t: "安心できる環境", d: "リラックスした雰囲気の中で、判断されず自分を表現し英語を練習できます。" },
-      { t: "楽しさ", d: "楽しく英語を学ぶことが最大の目的。講師自身もゲームが好きです。" },
-      { t: "シンプル", d: "登録・クレジット購入(1クレジット=1レッスン)・予約。途中に無駄な手続きはありません。" },
+      { t: "専任講師", d: "生徒のレベルと好きなゲームを把握した同じ講師が、最後まで担当します。" },
+      { t: "本物の会話", d: "暗記ではなく、ゲームの中で英語を使います。指示を出す、作戦を伝える、反応する。" },
+      { t: "進捗の記録", d: "毎回のレッスンが記録に残り、学んだ語彙と練習ポイントをレポートで共有します。" },
+      { t: "安心できる環境", d: "リラックスした雰囲気で、判断されずに英語を練習できます。" },
+      { t: "楽しさ", d: "楽しく学ぶことが最大の目的。講師自身もゲームが好きです。" },
+      { t: "シンプル", d: "登録、クレジット購入(1クレジット=1レッスン)、予約。余計な手続きはありません。" },
     ],
   },
   fluxo: {
-    label: "レッスンの構成",
-    sectionN: "03",
-    titleParts: [
-      { text: "レッスンの", color: "white" },
-      { text: "流れ", color: "magenta" },
-      { text: "。", color: "white" },
-    ],
-    intro: "1レッスンは3つのパートで構成されています。「ただ入って遊ぶ」だけではありません。",
+    title: "レッスンの流れ",
+    intro: "1レッスンは3つのパートです。「ただ遊ぶ」だけではありません。",
     partWord: "PART",
     items: [
-      { n: "01", t: "導入", d: "リラックスした導入の会話。前回の復習と、今回の焦点を確認する時間としても使います。" },
-      { n: "02", t: "ゲームプレイ", d: "ゲーム中に、その場の状況に合った表現や単語を、講師が自然に教えていきます。" },
-      { n: "03", t: "復習", d: "使ったフレーズを繰り返し、難しかった部分に絞って自信を持って終わります。" },
+      { t: "導入", d: "リラックスした会話で、前回の復習と今回の焦点を確認します。" },
+      { t: "ゲームプレイ", d: "ゲーム中、その場に合った表現や単語を、講師が自然に教えます。" },
+      { t: "復習", d: "使ったフレーズをくり返し、難しかった部分に絞って、自信をつけて終わります。" },
     ],
   },
-  gratis: {
-    label: "流れ",
-    sectionN: "04",
-    titleParts: [
-      { text: "初回レッスンは", color: "white" },
-      { text: "無料", color: "cyan" },
-      { text: "です", color: "magenta" },
-      { text: "。", color: "white" },
+  games: {
+    title: "遊べるゲーム",
+    intro: "好きなゲームを選んでください。レッスンはこの2つのどちらかで行います。",
+    items: [
+      { name: "Minecraft", tag: "つくる・たんけん", d: "ブロックの世界で、探検したり、集めたり、建てたり。いま何をしているかを英語で話すのにぴったりです。" },
+      { name: "Fortnite", tag: "アクション・作戦", d: "アイテムを集め、作戦を立てて、チームで戦うオンラインアクション。作戦や指示を英語で伝える練習に向いています。" },
     ],
-    banner: "アカウント作成と初回予約は数分で完了。試す価値あり!",
-    steps: [
-      { n: "STEP 1", t: "登録", d: "名前・メール・パスワードでアカウントを作成。" },
-      { n: "STEP 2", t: "プロフィール", d: "希望のゲームと自己紹介を入力。" },
-      { n: "STEP 3", t: "予約", d: "都合のいい時間を選択。" },
-      { n: "STEP 4", t: "レッスン参加", d: "プロフィールまたはメールのリンクからビデオ通話に入室。" },
+  },
+  sobre: {
+    title: "先生のこと",
+    name: "Hugo",
+    role: "創設者 · 講師 · ゲーマー",
+    photoLabel: "講師の写真",
+    // photoSrc: "/hugo.jpg", // coloque a foto em public/hugo.jpg e tire as barras do começo desta linha
+    paragraphs: [
+      "SpeakSquadは、ゲームが好きな生徒が「楽しかった」だけで終わってしまう。そう感じたところから始まりました。",
+      "レッスンを担当するのは今も私自身です。アプリでもAIでもなく、人が教えます。私もいっしょに遊びながら、英語で話しかけます。話せなくても、間違えても大丈夫です。",
     ],
   },
   pricing: {
-    label: "料金",
-    sectionN: "05",
-    titleParts: [{ text: "シンプル、明確、率直。", color: "white" }],
+    title: "料金",
     intro: "1クレジット = 50分レッスン1回。必要な分だけ、必要なときに購入できます。",
-    popularBadge: "[ 人気 ]",
+    popularBadge: "いちばん人気",
     buyCta: "購入する",
     tiers: [
       { name: "単発", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "jp"), features: ["50分レッスン × 1", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "jp"), "柔軟な予約"], footer: "契約なし。入会金なし。", featured: false, save: null },
@@ -442,13 +322,7 @@ export const jpContent: LandingContent = {
     ],
   },
   requisitos: {
-    label: "準備するもの",
-    sectionN: "06",
-    titleParts: [
-      { text: "必要なものは ", color: "white" },
-      { text: "シンプル", color: "cyan" },
-      { text: "。", color: "white" },
-    ],
+    title: "準備するもの",
     items: [
       { t: "ゲーム(インストール済み)", o: "PCまたはコンソール" },
       { t: "Zoom", o: "先生とのビデオ通話用" },
@@ -458,31 +332,22 @@ export const jpContent: LandingContent = {
     ctaLine1: "全部そろっています。",
     ctaLine2: "無料レッスンを受けたい!",
   },
-  sobre: {
-    label: "紹介",
-    sectionN: "07",
-    titleParts: [{ text: " ", color: "white" }],
-    role: "創設者 · 講師 · ゲーマー",
-    tag: "[ tokyo · jst ]",
-    paragraphs: [
-      "SpeakSquadは、私Hugoが「機会が失われている」と感じたところから始まりました。ゲームが好きで英語を学びたい生徒が、結局「先生と遊べて楽しかった」で終わってしまう。",
-      "レッスンを自由にしすぎると学習が薄くなる。講師が毎回変わるのは初学者に向かない。兄弟を同じレッスンに入れると子どもたちは日本語に戻ってしまう。",
-      "既に存在する「ゲームで学ぶ英会話」というメソッドをベースに、足りなかったもの――教育的な継続性、英語を教える意図で選ばれたゲームモード、一人ひとりに合わせた本当の意味での調整――を加えました。",
-      "レッスンを担当するのは今も私自身です。アプリでもAIでもなく、お子さんの成長を大切に思い、良いレッスンとは何かの基準を持った一人の人間が教えます。",
+  gratis: {
+    title: "はじめかた",
+    banner: "初回レッスンは無料です。アカウント作成と予約は数分で完了します。",
+    stepWord: "STAGE",
+    steps: [
+      { t: "登録", d: "名前・メール・パスワードでアカウントを作成。" },
+      { t: "プロフィール", d: "希望のゲームと自己紹介を入力。" },
+      { t: "予約", d: "都合のいい時間を選択。" },
+      { t: "レッスン参加", d: "プロフィールまたはメールのリンクからビデオ通話に入室。" },
     ],
   },
   cta: {
-    label: "興味がありますか?",
-    sectionN: "08",
-    titleParts: [
-      { text: "初回の\n", color: "white" },
-      { text: "無料レッスン ", color: "cyan" },
-      { text: "を予約", color: "magenta" },
-      { text: "。", color: "white" },
-    ],
+    title: "さあ、遊んでみよう！",
     lead: "複雑な登録も、隠れた課金もありません。50分の本物のレッスン。続けるかはその後で決めてください。",
     button: "体験レッスンを予約",
-    caption: "今すぐ試してみてください!",
+    caption: "体験レッスンにクレジットカードは不要です。",
   },
   faq: {
     label: "よくある質問",

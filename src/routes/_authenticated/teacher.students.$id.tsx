@@ -133,7 +133,7 @@ function TeacherStudentDetailPage() {
       {data && (
         <div className="grid gap-6 md:grid-cols-3">
           <section className="card-hair p-4 md:col-span-1">
-            <div className="section-label mb-3">// resumo</div>
+            <div className="section-label mb-3">Resumo</div>
             <dl className="space-y-2 text-sm">
               <Info k="Disponíveis" v={String(data.summary.available ?? 0)} />
               <Info k="Reservados" v={String(data.summary.reserved ?? 0)} />
@@ -154,7 +154,7 @@ function TeacherStudentDetailPage() {
           </section>
 
           <section className="card-hair p-4 md:col-span-2">
-            <div className="section-label mb-3">// conceder crédito manual</div>
+            <div className="section-label mb-3">Conceder crédito manual</div>
             <form onSubmit={onGrant} className="space-y-3">
               <div className="grid gap-3 md:grid-cols-2">
                 <Field label="Quantidade">
@@ -195,7 +195,7 @@ function TeacherStudentDetailPage() {
           </section>
 
           <section className="card-hair p-4 md:col-span-3">
-            <div className="section-label mb-3">// histórico de lotes</div>
+            <div className="section-label mb-3">Histórico de lotes</div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-bg2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">

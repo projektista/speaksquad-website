@@ -3,9 +3,8 @@ import { Globe } from "lucide-react";
 import { pathForLang, persistLang, type Lang } from "@/lib/i18n";
 
 /**
- * Subtle language toggle: small globe icon + PT/JP inline. The active
- * language is highlighted; clicking the inactive one navigates to the
- * equivalent route in that language and persists the preference.
+ * Seletor discreto de idioma: ícone de globo + PT/JP. O idioma ativo fica em destaque;
+ * clicar no outro navega para a rota equivalente e salva a preferência.
  */
 export function LangSwitcher({ lang, variant = "header" }: { lang: Lang; variant?: "header" | "mobile" }) {
   const router = useRouter();
@@ -25,8 +24,8 @@ export function LangSwitcher({ lang, variant = "header" }: { lang: Lang; variant
         onClick={() => go(target)}
         aria-label={target === "jp" ? "日本語" : "Português"}
         aria-current={active ? "true" : undefined}
-        className={`px-1 transition-colors ${
-          active ? "text-cyan" : "text-muted hover:text-magenta"
+        className={`px-1.5 py-0.5 font-black transition-colors ${
+          active ? "bg-lav text-ink" : "text-muted hover:text-ink"
         }`}
       >
         {label}
@@ -38,13 +37,13 @@ export function LangSwitcher({ lang, variant = "header" }: { lang: Lang; variant
     <div
       className={
         variant === "header"
-          ? "flex items-center gap-1 rounded-[4px] border border-hair bg-bg2/60 px-2 py-1 font-mono-alt text-[11px]"
-          : "flex items-center gap-1 font-mono-alt text-xs"
+          ? "flex items-center gap-1 border-2 border-ink bg-white px-2 py-1 text-xs"
+          : "flex items-center gap-1 text-sm"
       }
     >
-      <Globe className="h-3.5 w-3.5 text-muted" aria-hidden />
+      <Globe className="h-3.5 w-3.5 text-ink" aria-hidden />
       {btn("pt", "PT")}
-      <span className="text-muted/60">/</span>
+      <span className="text-muted">/</span>
       {btn("jp", "JP")}
     </div>
   );
