@@ -59,8 +59,8 @@ export const ptContent: LandingContent = {
   htmlLang: "pt-BR",
   signupPath: "/ptbr/signup",
   hero: {
-    titleLines: ["Aprenda inglês", "jogando!"],
-    lead: "Conversação em inglês dentro dos jogos, com um professor só seu. Aprenda fazendo o que você já gosta.",
+    titleLines: ["Aprenda inglês", "com seus jogos!"],
+    lead: "Aula de inglês no estilo de conversasão dentro dos jogos, com um professor só para você. Aprenda INGLÊS fazendo o que você já gosta.",
     ctaPrimary: "Primeira aula grátis",
     noCard: "Sem cartão para a aula experimental.",
     requirementsNote: "Só precisa ter o jogo e se cadastrar.",
