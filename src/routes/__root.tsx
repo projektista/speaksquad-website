@@ -11,14 +11,12 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/error-reporting";
-import { ScrollProgress } from "@/components/fx/scroll-progress";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg px-4">
       <div className="max-w-md text-center">
-        <span className="section-label mb-4">// error_404</span>
-        <h1 className="font-display text-7xl text-cyan">404<span className="caret" /></h1>
+        <h1 className="font-display text-7xl text-cyan">404</h1>
         <h2 className="mt-4 text-xl text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted">
           O endereço que você tentou acessar não existe ou foi movido.
@@ -36,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -46,7 +44,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg px-4">
       <div className="max-w-md text-center">
-        <span className="section-label mb-4 text-magenta">// runtime_error</span>
         <h1 className="font-display text-2xl text-foreground">
           Essa página não carregou
         </h1>
@@ -87,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "MinecraftとFortniteで学ぶ、日本語がわかる先生とのマンツーマン英会話。同じ先生が最後まで担当。東京。",
       },
       { name: "author", content: "SpeakSquad" },
-      { name: "theme-color", content: "#00d9ff" },
+      { name: "theme-color", content: "#cfeafb" },
       { property: "og:title", content: "SpeakSquad — Level Up Your English" },
       {
         property: "og:description",
@@ -110,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=M+PLUS+1+Code:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -140,7 +137,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ScrollProgress />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

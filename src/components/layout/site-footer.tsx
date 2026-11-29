@@ -6,21 +6,20 @@ export function SiteFooter({ lang = "pt" }: { lang?: "pt" | "jp" }) {
   const termsTo = jp ? "/terms" : "/ptbr/terms";
   const contactTo = jp ? "/contact" : "/ptbr/contact";
   return (
-    <footer className="border-t border-hair bg-bg2/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 py-8 text-center font-mono-alt text-xs text-muted">
+    <footer className="border-t-[3px] border-ink bg-ink text-[#f4fafe]">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 py-8 text-center text-sm">
         <p>
           © {new Date().getFullYear()} SpeakSquad ·{" "}
-          <Link className="hover:text-cyan" to={privacyTo}>
+          <Link className="font-bold underline-offset-4 hover:underline" to={privacyTo}>
             {jp ? "プライバシー" : "Privacidade"}
           </Link> ·{" "}
-          <Link className="hover:text-cyan" to={termsTo}>
+          <Link className="font-bold underline-offset-4 hover:underline" to={termsTo}>
             {jp ? "利用規約" : "Termos"}
           </Link> ·{" "}
-          <Link className="hover:text-cyan" to={contactTo}>
+          <Link className="font-bold underline-offset-4 hover:underline" to={contactTo}>
             {jp ? "お問い合わせ" : "Contato"}
           </Link>
         </p>
-        <p className="text-cyan/70">// LEVEL_UP_YOUR_ENGLISH</p>
       </div>
     </footer>
   );
