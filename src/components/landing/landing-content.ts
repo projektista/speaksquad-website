@@ -77,19 +77,19 @@ export const ptContent: LandingContent = {
     headline: "Esse método vai funcionar com você.",
     paragraphs: [
       "Quando forçamos algo de que não gostamos, fica estressante e fácil de desistir. Quando fazemos algo que já nos interessa, é mais fácil manter o hábito.",
-      "Aqui você usa algo de que já gosta, jogar, para melhorar seu inglês.",
+      "Aqui você usa algo de que já gosta, jogar JOGOS, para melhorar seu inglês.",
     ],
   },
   features: {
     title: "Diferenciais",
     intro: "Aprenda falando, não decorando.",
     items: [
-      { t: "Professor dedicado", d: "Um professor que conhece seu nível e seus jogos favoritos e orienta você de perto." },
-      { t: "Conversação real", d: "Nada de decorar gramática. Você usa o inglês no jogo: dar ordens, explicar estratégias, reagir." },
-      { t: "Progresso acompanhado", d: "Cada aula vira um registro, com o vocabulário trabalhado e o que treinar." },
-      { t: "Ambiente seguro", d: "Você se expressa sem julgamento, num clima descontraído." },
+      { t: "Professor dedicado", d: "Um professor que conhece seu progresso, seu nível e seus jogos favoritos. Ele atua como tutor, dando instruções específicas para você." },
+      { t: "Conversação real", d: "Nada de decorar gramática. Usamos inglês em contexto: dar ordens no jogo, descrever estratégias, reagir a situações." },
+      { t: "Progresso acompanhado", d: "Cada aula gera uma entrada no seu histórico. O professor envia relatório com vocabulário trabalhado e pontos a treinar." },
+      { t: "Ambiente seguro", d: "Você fica à vontade para se expressar e treinar seu inglês, sem julgamento, num ambiente descontraído." },
       { t: "Diversão", d: "O objetivo é aprender se divertindo. Seu professor também gosta de jogos." },
-      { t: "Simplicidade", d: "Cadastro, créditos (1 crédito = 1 aula) e agendamento. Sem burocracia." },
+      { t: "Simplicidade", d: "Cadastre-se, compre os créditos (1 crédito = 1 aula) e agende a aula. Sem burocracia no meio do caminho." },
     ],
   },
   fluxo: {
@@ -99,7 +99,7 @@ export const ptContent: LandingContent = {
     items: [
       { t: "Introdução", d: "Uma conversa tranquila para rever o que já foi visto e definir o foco da aula." },
       { t: "Jogo", d: "Durante o jogo, o professor ajuda você a falar de forma natural, no que está acontecendo." },
-      { t: "Revisão", d: "Repetimos as palavras e frases usadas, focando no que foi mais difícil. Você sai confiante." },
+      { t: "Revisão", d: "Repetimos as palavras e frases usadas, focando no que foi mais difícil, e o ajudamos a sair confiante." },
     ],
   },
   games: {
