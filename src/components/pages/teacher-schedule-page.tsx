@@ -169,7 +169,7 @@ export function TeacherSchedulePage() {
                           busy === iso ? "opacity-50" : ""
                         } ${isPast && s === "off" ? "opacity-30" : ""} ${
                           s !== "booked" && !isPast
-                            ? "hover:scale-[1.04] hover:brightness-125 active:scale-95"
+                            ? "hover:scale-[1.04] active:scale-95"
                             : ""
                         }`}
                         aria-label={`${DAYS[day.getDay()]} ${fmtDay(day)} ${String(hour).padStart(2, "0")}:00`}

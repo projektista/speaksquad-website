@@ -54,7 +54,7 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
           <div
             className={`card-hair p-5 ${
               lowCredits
-                ? "border-[color:var(--magenta)] shadow-[0_0_24px_-8px_color-mix(in_oklab,var(--magenta)_45%,transparent)]"
+                ? "border-[color:var(--magenta)] shadow-[4px_4px_0_var(--magenta)]"
                 : ""
             }`}
           >

@@ -306,7 +306,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                             <button
                               type="button"
                               onClick={() => setPickedSlot(s)}
-                              className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-xs text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:text-cyan hover:brightness-125 active:scale-95 sm:h-10 sm:text-sm"
+                              className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-xs text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95 sm:h-10 sm:text-sm"
                             >
                               {String(h).padStart(2, "0")}:00
                             </button>
@@ -328,7 +328,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
 
       {pickedSlot && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--ink)]/50 p-4"
           onClick={() => !busy && !bookedLessonId && !slotTaken && setPickedSlot(null)}
         >
           <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
@@ -411,7 +411,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       )}
 
       {needsProfile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--ink)]/50 p-4">
           <div className="card-hair w-full max-w-md bg-bg2 p-6">
             <div className="section-label">{pc.title}</div>
             <p className="mt-3 text-sm text-muted">{pc.body}</p>

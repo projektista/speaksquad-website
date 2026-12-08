@@ -99,7 +99,7 @@ export function CreditsPage({ lang }: { lang: Lang }) {
 
         {active && (
           <div
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[color:var(--ink)]/50 p-4"
             onClick={() => setActive(null)}
           >
             <div
