@@ -229,6 +229,7 @@ export const ptContent: LandingContent = {
           { q: "Preciso comprar o jogo antes da aula gratuita?", a: "Sim, é necessário ter o Minecraft ou Fortnite instalado para participar, inclusive da aula gratuita." },
           { q: "Posso ter aula com meu irmão/irmã ao mesmo tempo?", a: "Recomendamos aulas individuais. Quando irmãos fazem aula juntos, é comum que voltem a falar em português entre si, o que reduz o tempo real de prática em inglês." },
           { q: "O que preciso ter para participar de uma aula?", a: "O jogo (Minecraft ou Fortnite) instalado, em PC ou console; Zoom, para a videochamada com o professor; um dispositivo com câmera (PC, tablet ou celular); fone de ouvido com microfone (recomendado, mas não obrigatório)." },
+          { q: "Qual a idade mínima recomendada?", a: "Não há uma idade mínima fixa. Cabe aos pais decidir se o filho está pronto para participar. Para crianças que ainda não leem com fluência ou têm dificuldade para entrar sozinhas na videochamada, recomendamos que um dos pais acompanhe a aula." },
           {
             q: "O que acontece se a internet cair no meio da aula?",
             a: [
@@ -418,6 +419,7 @@ export const jpContent: LandingContent = {
           { q: "無料体験の前にゲームを買う必要はありますか?", a: "はい。無料体験も含め、MinecraftまたはFortniteをインストール済みの状態でご参加ください。" },
           { q: "兄弟姉妹で一緒にレッスンできますか?", a: "個別レッスンを推奨します。兄弟だと日本語で話してしまい、英語を実際に使う時間が減る傾向があります。" },
           { q: "レッスンに必要なものは?", a: "ゲーム(MinecraftまたはFortnite)をPCかコンソールにインストール済みであること、先生とのビデオ通話用のZoom、カメラ付きの端末(PC・タブレット・スマホ)、マイク付きイヤホン(推奨、必須ではありません)。" },
+          { q: "何歳から受けられますか?", a: "年齢の下限は設けていません。お子さんが参加できる状態かどうかは、保護者の方がご判断ください。まだ文字をすらすら読めないお子さんや、ひとりでビデオ通話に入るのが難しいお子さんは、保護者の方がレッスンに付き添うことをおすすめします。" },
           {
             q: "レッスン中にインターネットが切れたらどうなりますか?",
             a: [
