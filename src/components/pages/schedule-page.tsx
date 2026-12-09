@@ -139,7 +139,19 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
         // now stale and the grid must be refreshed before retrying.
         setSlotTaken(true);
       } else {
-        setErr(msg);
+        // Never show raw backend codes (e.g. NO_CREDITS_AVAILABLE) to the student.
+        if (String(msg).includes("NO_CREDITS") || String(msg).includes("Sem créditos")) {
+          setErr(m.noCredits);
+        } else {
+          setErr(m.genericError);
+        }
+        // The grid may be stale after a failed attempt; refresh it quietly.
+        getAvailableSlotsRange({
+          data: { from: weekStart.toISOString(), to: weekEnd.toISOString() },
+        })
+          .then((rows) => setSlots(rows as Slot[]))
+          .catch(() => {});
+        getMyOverview().then((o) => setAvailable(o.available)).catch(() => {});
       }
     } finally {
       setBusy(false);
@@ -190,6 +202,8 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       slotTakenTitle: "Sinto muito!",
       slotTakenBody: "Esse horário acabou de ser reservado por outro aluno. Poderia escolher outro horário.",
       pickAnother: "Escolher outro horário",
+      noCredits: "Você não tem créditos disponíveis. Compre créditos para reservar esta aula.",
+      genericError: "Não foi possível reservar agora. Tente novamente em instantes.",
     },
     jp: {
       title: "予約を確定",
@@ -205,6 +219,8 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       slotTakenTitle: "申し訳ございません",
       slotTakenBody: "その時間枠はちょうど他の生徒が予約しました。別の時間をお選びください。",
       pickAnother: "他の時間を選ぶ",
+      noCredits: "利用できるクレジットがありません。クレジットをご購入のうえ、もう一度お試しください。",
+      genericError: "ただいま予約できませんでした。しばらくしてからもう一度お試しください。",
     },
   } as const;
   const m = modalCopy[lang];
@@ -324,7 +340,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
         </div>
       </Reveal>
 
-      {err && <div className="mt-4 text-sm text-magenta">{err}</div>}
+      {err && !pickedSlot && <div className="mt-4 text-sm text-magenta">{err}</div>}
 
       {pickedSlot && (
         <div
@@ -334,8 +350,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
           <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
             {slotTaken ? (
               <>
-                <div className="section-label">{m.slotTakenTitle}</div>
-                <h2 className="mt-2 font-display text-xl text-magenta">{m.slotTakenTitle}</h2>
+                <h2 className="font-display text-xl text-magenta">{m.slotTakenTitle}</h2>
                 <p className="mt-3 text-sm text-muted">{m.slotTakenBody}</p>
                 <div className="mt-6 flex justify-end">
                   <button type="button" onClick={pickAnotherTime} className="btn-primary !py-2 text-xs">

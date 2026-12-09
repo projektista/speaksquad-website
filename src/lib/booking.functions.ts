@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 
 type ProfilesUpdate = Database["public"]["Tables"]["profiles"]["Update"];
@@ -173,7 +174,10 @@ export const getAvailableSlotsRange = createServerFn({ method: "POST" })
         .gte("starts_at", data.from)
         .lt("starts_at", data.to)
         .order("starts_at", { ascending: true }),
-      context.supabase
+      // Admin client on purpose: RLS only lets a student see their own lessons,
+      // but a slot booked by ANY student must disappear from the grid. Only the
+      // time is read, no student data.
+      supabaseAdmin
         .from("lessons")
         .select("scheduled_at")
         .in("status", ["scheduled"])
@@ -219,7 +223,8 @@ export const bookLesson = createServerFn({ method: "POST" })
         .eq("starts_at", data.starts_at)
         .eq("status", "available")
         .maybeSingle(),
-      supabase
+      // Admin client on purpose: see lessons of every student (RLS hides others').
+      supabaseAdmin
         .from("lessons")
         .select("id")
         .eq("scheduled_at", data.starts_at)
@@ -251,17 +256,23 @@ export const bookLesson = createServerFn({ method: "POST" })
       .insert(insertRow)
       .select("id")
       .single();
+    if (insErr?.code === "23505") throw new Error("Slot já reservado.");
     if (insErr || !lesson) throw new Error(insErr?.message ?? "Falha ao agendar");
 
-    // Reserve credit lot (FIFO) via RPC defined in earlier migrations
-    const { error: rpcErr } = await supabase.rpc("reserve_credit_lot", {
+    // Reserve credit lot (FIFO). Service role: students have no EXECUTE on
+    // this function and no DELETE on lessons, so the rollback below must also
+    // run as service role or a failed reservation leaves a ghost lesson.
+    const { error: rpcErr } = await supabaseAdmin.rpc("reserve_credit_lot", {
       _user_id: userId,
       _lesson_id: lesson.id,
     });
     if (rpcErr) {
-      // Rollback lesson
-      await supabase.from("lessons").delete().eq("id", lesson.id);
-      throw new Error(rpcErr.message ?? "Falha ao reservar crédito");
+      const { error: delErr } = await supabaseAdmin.from("lessons").delete().eq("id", lesson.id);
+      if (delErr) console.error("bookLesson rollback failed", lesson.id, delErr.message);
+      if (String(rpcErr.message).includes("NO_CREDITS_AVAILABLE")) {
+        throw new Error("Sem créditos disponíveis.");
+      }
+      throw new Error("Falha ao reservar crédito");
     }
 
     return { ok: true, lessonId: lesson.id };
