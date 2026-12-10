@@ -222,7 +222,7 @@ function TeacherStudentDetailPage() {
                           <StatusPill status={l.status} />
                         )}
                       </td>
-                      <td className="px-3 py-2 text-muted">{l.source}</td>
+                      <td className="px-3 py-2 text-muted">{LOT_SOURCE_LABEL[l.source] ?? l.source}</td>
                       <td className="px-3 py-2 text-muted">
                         {new Date(l.expires_at).toLocaleDateString("pt-BR")}
                       </td>
@@ -248,12 +248,27 @@ function TeacherStudentDetailPage() {
 
 function Info({ k, v }: { k: string; v: string }) {
   return (
-    <div className="flex justify-between gap-3 border-b border-hair pb-1 last:border-0">
+    <div className="flex justify-between gap-3 divider-bottom pb-1 last:border-0">
       <dt className="text-muted">{k}</dt>
       <dd className="text-right">{v}</dd>
     </div>
   );
 }
+
+const LOT_STATUS_LABEL: Record<string, string> = {
+  available: "disponível",
+  reserved: "reservado",
+  consumed: "usado",
+  expired: "vencido",
+  refunded: "estornado",
+};
+
+const LOT_SOURCE_LABEL: Record<string, string> = {
+  purchase: "compra",
+  manual_grant: "concedido",
+  free_trial: "aula grátis",
+  migration: "saldo anterior",
+};
 
 function StatusPill({ status }: { status: string }) {
   const cls =
@@ -266,5 +281,5 @@ function StatusPill({ status }: { status: string }) {
           : status === "expired"
             ? "text-muted line-through"
             : "text-muted";
-  return <span className={`font-mono-alt text-xs ${cls}`}>{status}</span>;
+  return <span className={`font-mono-alt text-xs ${cls}`}>{LOT_STATUS_LABEL[status] ?? status}</span>;
 }

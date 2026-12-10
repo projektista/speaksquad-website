@@ -1,3 +1,4 @@
+import { inputCls } from "@/components/ui/auth-frame";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/layout/app-shell";
@@ -35,7 +36,7 @@ function TeacherStudentsPage() {
       {rows && (
         <div className="space-y-4">
           <input
-            className="w-full rounded-[4px] border border-hair bg-bg2 px-3 py-2 font-mono-alt text-sm outline-none focus:border-magenta"
+            className={inputCls}
             placeholder="Buscar por nome ou e-mail..."
             value={q}
             onChange={(e) => setQ(e.target.value)}

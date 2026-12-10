@@ -102,7 +102,7 @@ export function TeacherSchedulePage() {
     <AppShell
       lang="pt"
       title="Minha agenda"
-      subtitle="Clique numa célula para alternar: indisponível → disponível → bloqueado → indisponível. Aulas já reservadas aparecem em magenta e não podem ser alteradas aqui."
+      subtitle="Clique numa célula para alternar: indisponível → disponível → bloqueado → indisponível. Aulas já reservadas aparecem em rosa e não podem ser alteradas aqui."
     >
       <div className="mb-4 grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
         <button

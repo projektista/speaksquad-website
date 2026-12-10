@@ -139,12 +139,12 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
       acc[p.type] = p.value;
       return acc;
     }, {});
-  const ymd = `${parts["year"]}/${parts["month"]}/${parts["day"]}`;
+  const ymd =
+    lang === "jp"
+      ? `${parts["year"]}/${parts["month"]}/${parts["day"]}`
+      : `${parts["day"]}/${parts["month"]}/${parts["year"]}`;
   const hhmm = `${parts["hour"]}:${parts["minute"]}`;
-  const hour24 = Number(parts["hour"] ?? "0");
-  const ampm = hour24 >= 12 ? "PM" : "AM";
-  const hour12 = String(hour24 % 12 === 0 ? 12 : hour24 % 12).padStart(2, "0");
-  const topLabel = `${ymd} · ${hour12}${ampm}`;
+  const topLabel = `${ymd} · ${hhmm}`;
   const weekday = new Intl.DateTimeFormat(locale, {
     timeZone: "Asia/Tokyo",
     weekday: lang === "jp" ? "narrow" : "long",
@@ -177,13 +177,13 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           </a>
         )}
         {lesson.feedback && (
-          <div className="border-t border-hair pt-3">
+          <div className="divider-top pt-3">
             <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.feedbackLabel}</div>
             <div className="text-sm whitespace-pre-wrap">{lesson.feedback}</div>
           </div>
         )}
         {lesson.vocabulary_notes && (
-          <div className="border-t border-hair pt-3">
+          <div className="divider-top pt-3">
             <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.vocabularyLabel}</div>
             <div className="text-sm whitespace-pre-wrap">{lesson.vocabulary_notes}</div>
           </div>
@@ -191,7 +191,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
       </div>
 
       <div className="card-hair space-y-2 p-5">
-        <div className="font-mono-alt text-[11px] uppercase tracking-widest text-magenta">
+        <div className="section-label">
           {t.remindersTitle}
         </div>
         <p className="text-sm text-muted">{t.remindersText}</p>
@@ -212,7 +212,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           </div>
         )}
         {student && (
-          <div className="border-t border-hair pt-3">
+          <div className="divider-top pt-3">
             <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.studentLabel}</div>
             <div>{student.name}</div>
             {student.minecraft_gamertag && <div className="text-xs text-muted">MC: {student.minecraft_gamertag}</div>}
@@ -220,7 +220,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           </div>
         )}
         {!isFinished && (
-          <div className="border-t border-hair pt-3 space-y-2">
+          <div className="divider-top pt-3 space-y-2">
             <div className="text-xs text-muted">{t.cancelPolicy}</div>
             <button
               disabled={acting}
@@ -266,7 +266,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
             </a>
           )}
           {student && (
-            <div className="border-t border-hair pt-3">
+            <div className="divider-top pt-3">
               <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.studentLabel}</div>
               <div>{student.name}</div>
               {student.minecraft_gamertag && <div className="text-xs text-muted">MC: {student.minecraft_gamertag}</div>}
@@ -274,7 +274,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
             </div>
           )}
           {lesson.feedback && (
-            <div className="border-t border-hair pt-3">
+            <div className="divider-top pt-3">
               <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.feedbackLabel}</div>
               <div className="text-sm whitespace-pre-wrap">{lesson.feedback}</div>
             </div>
@@ -287,8 +287,8 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           )}
 
           {viewerIsTeacher && !isFinished && (
-            <div className="border-t border-hair pt-4 space-y-2">
-              <div className="font-mono-alt text-[11px] uppercase tracking-widest text-magenta">
+            <div className="divider-top pt-4 space-y-2">
+              <div className="section-label">
                 {t.teacherActions}
               </div>
               <textarea
@@ -414,7 +414,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
       </div>
 
       <div className="mt-6 card-hair p-5">
-        <div className="mb-3 font-mono-alt text-[11px] uppercase tracking-widest text-magenta">
+        <div className="section-label mb-3">
           {t.historyTitle}
         </div>
         {prev.length === 0 ? (
@@ -445,7 +445,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="border-t border-hair p-3 space-y-2 text-sm">
+                    <div className="divider-top p-3 space-y-2 text-sm">
                       {h.feedback && (
                         <div>
                           <div className="font-mono-alt text-[10px] uppercase text-muted">{t.feedbackLabel}</div>

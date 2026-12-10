@@ -24,6 +24,7 @@ const copy = {
     kinds: {
       purchase: "Compra",
       grant: "Concedido pelo professor",
+      trial: "Primeira aula grátis",
       previous: "Saldo anterior",
       other: "Outro",
     },
@@ -55,13 +56,14 @@ const copy = {
     kinds: {
       purchase: "購入",
       grant: "先生から付与",
+      trial: "無料体験レッスン",
       previous: "以前の残高",
       other: "その他",
     },
     remaining: "残り",
     used: "使用済み",
     reservedLabel: "予約中",
-    expiredLabel: "期限切れ",
+    expiredLabel: "失効",
     refundedLabel: "返金済み",
     expiresOn: "有効期限",
     expiredOn: "期限切れ",

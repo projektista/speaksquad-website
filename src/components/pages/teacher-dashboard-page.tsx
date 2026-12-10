@@ -34,7 +34,7 @@ export function TeacherDashboardPage() {
   }, [load]);
 
   return (
-    <AppShell lang="pt" title="Dashboard do Professor" subtitle="Sua visão geral como Hugo.">
+    <AppShell lang="pt" title="Dashboard do professor" subtitle="Sua visão geral como Hugo.">
       <div className="flex flex-col gap-6">
         {[
           { title: "Hoje", items: data?.today, empty: "Nenhuma aula hoje." },
@@ -74,13 +74,11 @@ function Section({
 }) {
   return (
     <div className="card-hair card-lift p-4">
-      <div className="mb-3 font-mono-alt text-[11px] uppercase tracking-widest text-magenta">
-        // {title.toLowerCase()}
-      </div>
+      <div className="section-label mb-3">{title}</div>
       {loading && (
         <div className="space-y-2" aria-busy="true" aria-live="polite">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="border-b border-hair pb-2 last:border-0">
+            <div key={i} className="divider-bottom pb-2 last:border-0">
               <div className="h-3 w-32 animate-pulse rounded bg-[color:var(--hair)]" />
               <div className="mt-2 h-3 w-24 animate-pulse rounded bg-[color:var(--hair)]" />
             </div>
@@ -108,7 +106,7 @@ function Section({
       <ul className="space-y-2">
         {!loading && !error &&
           (items ?? []).map((l) => (
-          <li key={l.id} className="border-b border-hair pb-2 last:border-0">
+          <li key={l.id} className="divider-bottom pb-2 last:border-0">
             <Link
               to="/ptbr/lessons/$id"
               params={{ id: l.id }}
@@ -123,8 +121,8 @@ function Section({
                   minute: "2-digit",
                 })}
               </div>
-              <div className="text-sm capitalize">
-                {l.mode} · <span className="text-muted">{lessonStatusLabel(l.status, "pt")}</span>
+              <div className="text-sm">
+                <span className="capitalize">{l.mode}</span> · <span className="text-muted">{lessonStatusLabel(l.status, "pt")}</span>
               </div>
             </Link>
           </li>

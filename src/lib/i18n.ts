@@ -759,7 +759,7 @@ export type LessonDetailContent = {
 export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
   pt: {
     metaTitle: "Aula · SpeakSquad",
-    pageTitle: "Detalhes da Aula",
+    pageTitle: "Detalhes da aula",
     dateLabel: "data",
     timeLabel: "horário",
     remindersTitle: "Lembretes",
@@ -771,7 +771,7 @@ export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
     modeLabel: "modo",
     durationLabel: "duração",
     minutes: "min",
-    openZoom: "Abrir Zoom",
+    openZoom: "Entrar no Zoom",
     studentLabel: "aluno",
     teacherLabel: "professor",
     feedbackLabel: "feedback",
@@ -817,7 +817,7 @@ export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
     modeLabel: "モード",
     durationLabel: "時間",
     minutes: "分",
-    openZoom: "Zoomを開く",
+    openZoom: "Zoomに参加",
     studentLabel: "生徒",
     teacherLabel: "先生",
     feedbackLabel: "フィードバック",

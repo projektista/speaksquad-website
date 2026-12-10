@@ -47,7 +47,7 @@ export const getMyOverview = createServerFn({ method: "GET" })
 
 export type CreditHistoryEntry = {
   key: string;
-  kind: "purchase" | "grant" | "previous" | "other";
+  kind: "purchase" | "grant" | "trial" | "previous" | "other";
   at: string;
   packageCode: string | null;
   amountJpy: number | null;
@@ -106,9 +106,11 @@ export const getMyCreditHistory = createServerFn({ method: "GET" })
         ? "purchase"
         : l.source === "manual_grant"
           ? "grant"
-          : l.source === "migration"
-            ? "previous"
-            : "other";
+          : l.source === "free_trial"
+            ? "trial"
+            : l.source === "migration"
+              ? "previous"
+              : "other";
       const key = l.purchase_id
         ? `p:${l.purchase_id}`
         : `${l.source}|${l.created_at}|${l.expires_at}`;
@@ -359,9 +361,10 @@ export const bookLesson = createServerFn({ method: "POST" })
     if (insErr?.code === "23505") throw new Error("Slot já reservado.");
     if (insErr || !lesson) throw new Error(insErr?.message ?? "Falha ao agendar");
 
-    // Reserve credit lot (FIFO). Service role: students have no EXECUTE on
-    // this function and no DELETE on lessons, so the rollback below must also
-    // run as service role or a failed reservation leaves a ghost lesson.
+    // Reserve credit lot (FIFO). Service role on purpose: the reservation and
+    // the rollback below must not depend on student RLS policies. With the
+    // student client the rollback delete did nothing and a failed reservation
+    // left a ghost lesson without a reserved credit.
     const { error: rpcErr } = await supabaseAdmin.rpc("reserve_credit_lot", {
       _user_id: userId,
       _lesson_id: lesson.id,

@@ -7,7 +7,7 @@ type Profile = Awaited<ReturnType<typeof getTeacherPublicProfile>>;
 
 const copy = {
   pt: {
-    title: "Perfil do Professor",
+    title: "Perfil do professor",
     loading: "carregando...",
     bioMissing: "Sem biografia ainda.",
     level: "nível de inglês",
@@ -28,7 +28,7 @@ const copy = {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-t border-hair pt-3">
+    <div className="divider-top pt-3">
       <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{label}</div>
       <div className="text-base">{value}</div>
     </div>

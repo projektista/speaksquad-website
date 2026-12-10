@@ -85,8 +85,8 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
                       timeZone: "Asia/Tokyo",
                     })}
                   </div>
-                  <div className="mt-1 text-sm capitalize">
-                    {l.mode} ·{" "}
+                  <div className="mt-1 text-sm">
+                    <span className="capitalize">{l.mode}</span> ·{" "}
                     <span className="text-muted">
                       {content.statusLabels[l.status] ?? l.status}
                     </span>

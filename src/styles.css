@@ -201,6 +201,8 @@
 }
 
 @utility hair-divider { border-top: 2px dotted var(--border); }
+@utility divider-top { border-top: 2px solid var(--border); }
+@utility divider-bottom { border-bottom: 2px solid var(--border); }
 
 @utility btn-primary {
   display: inline-flex;
