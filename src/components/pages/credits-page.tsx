@@ -5,7 +5,7 @@ import { Reveal } from "@/components/fx/reveal";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { CREDIT_PACKAGES, type PackageCode } from "@/lib/stripe";
-import { getMyOverview } from "@/lib/booking.functions";
+import { getMyOverview, getMyCreditHistory } from "@/lib/booking.functions";
 import type { Lang } from "@/lib/i18n";
 
 const copy = {
@@ -19,6 +19,21 @@ const copy = {
     credit: "crédito",
     credits: "créditos",
     close: "Fechar",
+    historyTitle: "Histórico de créditos",
+    historyEmpty: "Você ainda não recebeu créditos.",
+    kinds: {
+      purchase: "Compra",
+      grant: "Concedido pelo professor",
+      previous: "Saldo anterior",
+      other: "Outro",
+    },
+    remaining: "restam",
+    used: "usados",
+    reservedLabel: "reservados",
+    expiredLabel: "vencidos",
+    refundedLabel: "estornados",
+    expiresOn: "vence em",
+    expiredOn: "venceu em",
     packages: {
       single: { name: "Aula avulsa", desc: "1 crédito, use quando quiser" },
       pack5: { name: "Pacote 5 aulas", desc: "Economize e mantenha o ritmo" },
@@ -35,6 +50,21 @@ const copy = {
     credit: "クレジット",
     credits: "クレジット",
     close: "閉じる",
+    historyTitle: "クレジット履歴",
+    historyEmpty: "まだクレジットを受け取っていません。",
+    kinds: {
+      purchase: "購入",
+      grant: "先生から付与",
+      previous: "以前の残高",
+      other: "その他",
+    },
+    remaining: "残り",
+    used: "使用済み",
+    reservedLabel: "予約中",
+    expiredLabel: "期限切れ",
+    refundedLabel: "返金済み",
+    expiresOn: "有効期限",
+    expiredOn: "期限切れ",
     packages: {
       single: { name: "単発レッスン", desc: "1クレジット" },
       pack5: { name: "5回パック", desc: "お得な5レッスン" },
@@ -58,6 +88,14 @@ export function CreditsPage({ lang }: { lang: Lang }) {
     queryFn: () => getMyOverview(),
   });
   const [active, setActive] = useState<PackageCode | null>(null);
+  const { data: history, isLoading: historyLoading } = useQuery({
+    queryKey: ["credit-history"],
+    queryFn: () => getMyCreditHistory(),
+  });
+  const dateFmt = new Intl.DateTimeFormat(lang === "jp" ? "ja-JP" : "pt-BR", {
+    dateStyle: "medium",
+    timeZone: "Asia/Tokyo",
+  });
 
   const returnUrl =
     typeof window !== "undefined"
@@ -96,6 +134,55 @@ export function CreditsPage({ lang }: { lang: Lang }) {
             );
           })}
         </div>
+
+        <section className="mt-10">
+          <div className="section-label mb-3">{t.historyTitle}</div>
+          {historyLoading ? null : !history || history.length === 0 ? (
+            <div className="card-hair p-5 text-sm text-muted">{t.historyEmpty}</div>
+          ) : (
+            <div className="grid gap-3">
+              {history.map((e) => {
+                const pkgName =
+                  e.packageCode && e.packageCode in t.packages
+                    ? t.packages[e.packageCode as PackageCode].name
+                    : null;
+                const expired = new Date(e.expiresAt).getTime() <= Date.now();
+                const parts: string[] = [];
+                if (e.remaining > 0) parts.push(`${t.remaining} ${e.remaining}`);
+                if (e.reserved > 0) parts.push(`${t.reservedLabel} ${e.reserved}`);
+                if (e.used > 0) parts.push(`${t.used} ${e.used}`);
+                if (e.expired > 0) parts.push(`${t.expiredLabel} ${e.expired}`);
+                if (e.refunded > 0) parts.push(`${t.refundedLabel} ${e.refunded}`);
+                parts.push(
+                  `${expired ? t.expiredOn : t.expiresOn} ${dateFmt.format(new Date(e.expiresAt))}`,
+                );
+                return (
+                  <div
+                    key={e.key}
+                    className="card-hair flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div>
+                      <div className="font-display text-base">
+                        {t.kinds[e.kind]}
+                        {pkgName ? ` · ${pkgName}` : ""}
+                        {e.amountJpy != null ? ` · ${formatJpy(e.amountJpy, lang)}` : ""}
+                      </div>
+                      <div className="font-mono-alt text-xs text-muted">
+                        {dateFmt.format(new Date(e.at))}
+                      </div>
+                    </div>
+                    <div className="sm:text-right">
+                      <div className="font-display text-lg text-cyan">
+                        +{e.total} {e.total === 1 ? t.credit : t.credits}
+                      </div>
+                      <div className="font-mono-alt text-xs text-muted">{parts.join(" · ")}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
         {active && (
           <div

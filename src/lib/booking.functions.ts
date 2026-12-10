@@ -45,6 +45,106 @@ export const getMyOverview = createServerFn({ method: "GET" })
     };
   });
 
+export type CreditHistoryEntry = {
+  key: string;
+  kind: "purchase" | "grant" | "previous" | "other";
+  at: string;
+  packageCode: string | null;
+  amountJpy: number | null;
+  total: number;
+  remaining: number;
+  used: number;
+  reserved: number;
+  expired: number;
+  refunded: number;
+  expiresAt: string;
+};
+
+/**
+ * Credits the current student received (purchases, manual grants, earlier
+ * balance), one entry per purchase/grant with how many were used, are left
+ * or expired. Internal teacher notes are never returned.
+ */
+export const getMyCreditHistory = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<CreditHistoryEntry[]> => {
+    const { supabase, userId } = context;
+
+    const { data: lots, error } = await supabase
+      .from("credit_lots")
+      .select("status, source, created_at, expires_at, purchase_id")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(1000);
+    if (error) throw new Error("Falha ao carregar o histórico de créditos");
+
+    const purchaseIds = Array.from(
+      new Set((lots ?? []).map((l) => l.purchase_id).filter((v): v is string => !!v)),
+    );
+    const purchaseById = new Map<
+      string,
+      { package_code: string | null; amount_jpy: number | null; paid_at: string | null }
+    >();
+    if (purchaseIds.length > 0) {
+      const { data: purchases } = await supabase
+        .from("credit_purchases")
+        .select("id, package_code, amount_jpy, paid_at")
+        .in("id", purchaseIds);
+      for (const pu of purchases ?? []) {
+        purchaseById.set(pu.id, {
+          package_code: pu.package_code ?? null,
+          amount_jpy: pu.amount_jpy ?? null,
+          paid_at: pu.paid_at ?? null,
+        });
+      }
+    }
+
+    const now = Date.now();
+    const groups = new Map<string, CreditHistoryEntry>();
+    for (const l of lots ?? []) {
+      const kind: CreditHistoryEntry["kind"] = l.purchase_id
+        ? "purchase"
+        : l.source === "manual_grant"
+          ? "grant"
+          : l.source === "migration"
+            ? "previous"
+            : "other";
+      const key = l.purchase_id
+        ? `p:${l.purchase_id}`
+        : `${l.source}|${l.created_at}|${l.expires_at}`;
+      let g = groups.get(key);
+      if (!g) {
+        const pu = l.purchase_id ? purchaseById.get(l.purchase_id) : undefined;
+        g = {
+          key,
+          kind,
+          at: pu?.paid_at ?? l.created_at,
+          packageCode: pu?.package_code ?? null,
+          amountJpy: pu?.amount_jpy ?? null,
+          total: 0,
+          remaining: 0,
+          used: 0,
+          reserved: 0,
+          expired: 0,
+          refunded: 0,
+          expiresAt: l.expires_at,
+        };
+        groups.set(key, g);
+      }
+      g.total += 1;
+      if (l.status === "consumed") g.used += 1;
+      else if (l.status === "reserved") g.reserved += 1;
+      else if (l.status === "refunded") g.refunded += 1;
+      else if (l.status === "expired") g.expired += 1;
+      else if (new Date(l.expires_at).getTime() > now) g.remaining += 1;
+      else g.expired += 1;
+    }
+
+    return Array.from(groups.values()).sort(
+      (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime(),
+    );
+  });
+
 /**
  * Returns the current student's lessons list (all statuses).
  */
