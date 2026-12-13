@@ -74,7 +74,7 @@ export const ptContent: LandingContent = {
   },
   metodo: {
     title: "O método",
-    headline: "Esse método vai funcionar com você.",
+    headline: "Esse jeito de aprender fica mais fácil de manter.",
     paragraphs: [
       "Quando forçamos algo de que não gostamos, fica estressante e fácil de desistir. Quando fazemos algo que já nos interessa, é mais fácil manter o hábito.",
       "Aqui você usa algo de que já gosta, jogar JOGOS, para melhorar seu inglês.",
@@ -124,7 +124,7 @@ export const ptContent: LandingContent = {
   pricing: {
     title: "Pacotes de aula",
     intro: "1 crédito = 1 aula de 50 minutos. Compre o que precisar, quando precisar.",
-    popularBadge: "Mais popular",
+    popularBadge: "Recomendado",
     buyCta: "Comprar",
     tiers: [
       { name: "Unitário", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "pt"), features: ["1 aula de 50 minutos", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "pt"), "Flexibilidade total"], footer: "Sem contrato. Sem matrícula.", featured: false, save: null },
@@ -264,20 +264,20 @@ export const jpContent: LandingContent = {
   },
   metodo: {
     title: "メソッド",
-    headline: "このメソッドは、あなたに合います。",
+    headline: "このメソッドなら、続けやすくなります。",
     paragraphs: [
       "好きではないことを無理にやると、ストレスになってやめやすくなります。もともと興味のあることなら、習慣として続けやすくなります。",
-      "ここでは、好きなこと「ゲーム」を使って、英語を伸ばします。",
+      "ここでは、好きな「ゲーム」を使って、英語を伸ばします。",
     ],
   },
   features: {
     title: "特長",
     intro: "暗記ではなく、話して学ぶ。",
     items: [
-      { t: "専任講師", d: "生徒のレベルと好きなゲームを把握した同じ講師が、最後まで担当します。" },
-      { t: "本物の会話", d: "暗記ではなく、ゲームの中で英語を使います。指示を出す、作戦を伝える、反応する。" },
-      { t: "進捗の記録", d: "毎回のレッスンが記録に残り、学んだ語彙と練習ポイントをレポートで共有します。" },
-      { t: "安心できる環境", d: "リラックスした雰囲気で、判断されずに英語を練習できます。" },
+      { t: "専任講師", d: "生徒のレベルと好きなゲームを把握した同じ講師が担当します。" },
+      { t: "本物の会話", d: "文法の暗記ではなく、ゲームの中で英語を使います。指示を出す、作戦を伝える、反応する。" },
+      { t: "進捗の記録", d: "毎回のレッスンが記録に残り、学んだ語彙と練習ポイントを確認できます。" },
+      { t: "安心できる環境", d: "間違えても大丈夫な、リラックスした雰囲気で英語を練習できます。" },
       { t: "楽しさ", d: "楽しく学ぶことが最大の目的。講師自身もゲームが好きです。" },
       { t: "シンプル", d: "登録、クレジット購入(1クレジット=1レッスン)、予約。余計な手続きはありません。" },
     ],
@@ -297,7 +297,7 @@ export const jpContent: LandingContent = {
     intro: "好きなゲームを選んでください。レッスンはこの2つのどちらかで行います。",
     items: [
       { name: "Minecraft", tag: "つくる・たんけん", d: "ブロックの世界で、探検したり、集めたり、建てたり。いま何をしているかを英語で話すのにぴったりです。" },
-      { name: "Fortnite", tag: "アクション・作戦", d: "アイテムを集め、作戦を立てて、チームで戦うオンラインアクション。作戦や指示を英語で伝える練習に向いています。" },
+      { name: "Fortnite", tag: "アクション・作戦", d: "アイテムを集め、作戦を立てて、チームで協力して遊ぶオンラインアクション。作戦や指示を英語で伝える練習に向いています。" },
     ],
   },
   sobre: {
@@ -314,7 +314,7 @@ export const jpContent: LandingContent = {
   pricing: {
     title: "料金",
     intro: "1クレジット = 50分レッスン1回。必要な分だけ、必要なときに購入できます。",
-    popularBadge: "いちばん人気",
+    popularBadge: "おすすめ",
     buyCta: "購入する",
     tiers: [
       { name: "単発", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "jp"), features: ["50分レッスン × 1", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "jp"), "柔軟な予約"], footer: "契約なし。入会金なし。", featured: false, save: null },
@@ -325,13 +325,13 @@ export const jpContent: LandingContent = {
   requisitos: {
     title: "準備するもの",
     items: [
-      { t: "ゲーム(インストール済み)", o: "PCまたはコンソール" },
+      { t: "ゲーム(インストール・更新済み)", o: "PCまたはゲーム機" },
       { t: "Zoom", o: "先生とのビデオ通話用" },
       { t: "PC・タブレット・スマホ", o: "どれでも可" },
-      { t: "マイク付きヘッドフォン", o: "任意ですが推奨" },
+      { t: "マイク付きヘッドセット", o: "イヤホンでも可。任意ですが推奨" },
     ],
     ctaLine1: "全部そろっています。",
-    ctaLine2: "無料レッスンを受けたい!",
+    ctaLine2: "無料体験レッスンを受けたい！",
   },
   gratis: {
     title: "はじめかた",
@@ -418,7 +418,7 @@ export const jpContent: LandingContent = {
         items: [
           { q: "無料体験の前にゲームを買う必要はありますか?", a: "はい。無料体験も含め、MinecraftまたはFortniteをインストール済みの状態でご参加ください。" },
           { q: "兄弟姉妹で一緒にレッスンできますか?", a: "個別レッスンを推奨します。兄弟だと日本語で話してしまい、英語を実際に使う時間が減る傾向があります。" },
-          { q: "レッスンに必要なものは?", a: "ゲーム(MinecraftまたはFortnite)をPCかコンソールにインストール済みであること、先生とのビデオ通話用のZoom、カメラ付きの端末(PC・タブレット・スマホ)、マイク付きイヤホン(推奨、必須ではありません)。" },
+          { q: "レッスンに必要なものは?", a: "ゲーム(MinecraftまたはFortnite)をPCかゲーム機にインストール・更新済みであること、先生とのビデオ通話用のZoom、カメラ付きの端末(PC・タブレット・スマホ)、マイク付きヘッドセットまたはイヤホン(推奨、必須ではありません)。" },
           { q: "何歳から受けられますか?", a: "年齢の下限は設けていません。お子さんが参加できる状態かどうかは、保護者の方がご判断ください。まだ文字をすらすら読めないお子さんや、ひとりでビデオ通話に入るのが難しいお子さんは、保護者の方がレッスンに付き添うことをおすすめします。" },
           {
             q: "レッスン中にインターネットが切れたらどうなりますか?",
