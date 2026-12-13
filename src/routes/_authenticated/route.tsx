@@ -2,6 +2,8 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { getProfileCompletion } from "@/lib/booking.functions";
 import { pathForLang } from "@/lib/i18n";
+import { LEGAL_VERSION, TERMS_PENDING_KEY } from "@/lib/legal-version";
+import { acceptTerms } from "@/lib/terms.functions";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -12,7 +14,7 @@ export const Route = createFileRoute("/_authenticated")({
     }
 
     const path = location.pathname;
-    const { complete, isStaff, preferredLang } = await getProfileCompletion();
+    const { complete, isStaff, preferredLang, termsAccepted } = await getProfileCompletion();
 
     // Student-only areas: staff (teacher/admin) never belong here.
     const studentOnly = ["/dashboard", "/schedule", "/credits"];
@@ -28,6 +30,41 @@ export const Route = createFileRoute("/_authenticated")({
       const target = pathForLang(path, preferredLang);
       if (target !== path) {
         throw redirect({ to: target, search: location.search, replace: true });
+      }
+    }
+
+    // Everyone except staff must have accepted the current legal texts.
+    // Accepted at sign-up (e-mail: stored in the user metadata; Google: flag set
+    // right before the redirect) -> record it now. Otherwise ask on a dedicated page.
+    if (!isStaff && !termsAccepted && !bare.startsWith("/accept-terms")) {
+      let via: "signup" | "google_signup" | null = null;
+      if (data.user.user_metadata?.terms_version === LEGAL_VERSION) via = "signup";
+      else {
+        try {
+          if (localStorage.getItem(TERMS_PENDING_KEY) === LEGAL_VERSION) via = "google_signup";
+        } catch {
+          /* ignore */
+        }
+      }
+      let recorded = false;
+      if (via) {
+        try {
+          await acceptTerms({ data: { version: LEGAL_VERSION, via } });
+          recorded = true;
+          try {
+            localStorage.removeItem(TERMS_PENDING_KEY);
+          } catch {
+            /* ignore */
+          }
+        } catch {
+          recorded = false;
+        }
+      }
+      if (!recorded) {
+        throw redirect({
+          to: path.startsWith("/ptbr") ? "/ptbr/accept-terms" : "/accept-terms",
+          replace: true,
+        });
       }
     }
 

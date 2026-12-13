@@ -9,7 +9,7 @@ export const Route = createFileRoute("/ptbr/")({
       {
         name: "description",
         content:
-          "Aulas 1-on-1 de inglês através de Minecraft e Fortnite. Mesmo professor sempre, 50 min via Zoom. Primeira aula grátis. Tokyo.",
+          "Aulas 1-on-1 de inglês através de Minecraft e Fortnite. Mesmo professor sempre, 50 min via Zoom. Primeira aula grátis.",
       },
       { property: "og:title", content: "SpeakSquad — Level Up Your English" },
       {

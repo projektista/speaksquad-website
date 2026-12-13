@@ -191,7 +191,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     pt: {
       title: "Confirmar agendamento",
       p1: "Você está reservando 1 crédito para esta aula.",
-      p2: "Política: cancelamento até 6h antes devolve o crédito. Após esse prazo ou no-show, o crédito é consumido. Se o professor cancelar, o crédito volta e ganha 30 dias extras de validade.",
+      p2: "Política: cancelamento com 6 horas ou mais de antecedência devolve o crédito. Após esse prazo ou no-show, o crédito é consumido. Se o professor cancelar, o crédito volta e ganha 30 dias extras de validade.",
       confirm: "Reservar aula",
       cancel: "Voltar",
       successTitle: "Tudo certo!",

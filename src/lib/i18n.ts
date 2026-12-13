@@ -98,7 +98,7 @@ export const contactContent: Record<Lang, ContactContent> = {
       hoursLabel: "Horário",
       hoursValue: "Seg–Sex · 10h–20h (JST)",
       baseLabel: "Base",
-      baseValue: "Tóquio · Japão",
+      baseValue: "Japão",
     },
   },
   jp: {
@@ -129,7 +129,7 @@ export const contactContent: Record<Lang, ContactContent> = {
       hoursLabel: "受付時間",
       hoursValue: "月〜金 · 10:00–20:00 (JST)",
       baseLabel: "拠点",
-      baseValue: "東京 · 日本",
+      baseValue: "日本",
     },
   },
 };
@@ -781,7 +781,7 @@ export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
     cancelMine: "Cancelar (meu)",
     markNoShow: "Imprevisto (no-show)",
     studentCancel: "Cancelar aula",
-    cancelPolicy: "Política: cancelamentos com mais de 6h antes retornam o crédito. Depois disso, o crédito é consumido.",
+    cancelPolicy: "Política: cancelamentos com 6 horas ou mais de antecedência retornam o crédito. Depois disso, o crédito é consumido.",
     chatTitle: "Chat (atualiza a cada 5s)",
     chatEmpty: "Sem mensagens ainda.",
     chatPlaceholder: "Mensagem...",

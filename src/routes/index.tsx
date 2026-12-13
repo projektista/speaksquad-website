@@ -32,13 +32,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "MinecraftとFortniteで学ぶ、日本語がわかる先生とのマンツーマン英会話。初回50分無料。東京。",
+          "MinecraftとFortniteで学ぶ、日本語がわかる先生とのマンツーマン英会話。初回50分無料。",
       },
       { property: "og:title", content: "SpeakSquad — Level Up Your English" },
       {
         property: "og:description",
         content:
-          "ゲームで学ぶマンツーマン英会話。同じ先生が最後まで担当。初回無料。",
+          "ゲームで学ぶマンツーマン英会話。同じ先生が担当。初回無料。",
       },
     ],
     links: [

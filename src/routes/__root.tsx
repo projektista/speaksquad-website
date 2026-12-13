@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "MinecraftとFortniteで学ぶ、日本語がわかる先生とのマンツーマン英会話。同じ先生が最後まで担当。東京。",
+          "MinecraftとFortniteで学ぶ、日本語がわかる先生とのマンツーマン英会話。同じ先生が担当。",
       },
       { name: "author", content: "SpeakSquad" },
       { name: "theme-color", content: "#cfeafb" },

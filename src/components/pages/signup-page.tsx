@@ -4,6 +4,9 @@ import { AuthFrame, Field, inputCls } from "@/components/ui/auth-frame";
 import { Spinner } from "@/components/ui/spinner";
 import { detectBrowserLang, storedLang, type Lang, type SignupContent } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
+import { ConsentCheckbox } from "@/components/ui/consent-checkbox";
+import { consentCopy } from "@/lib/legal-consent";
+import { LEGAL_VERSION, TERMS_PENDING_KEY } from "@/lib/legal-version";
 
 export function SignupPage({ content, lang }: { content: SignupContent; lang: Lang }) {
   const [name, setName] = useState("");
@@ -11,6 +14,7 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
   const [loading, setLoading] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
@@ -35,6 +39,10 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
       setError(content.passwordMismatch);
       return;
     }
+    if (!accepted) {
+      setError(consentCopy[lang].required);
+      return;
+    }
     setLoading(true);
     // Only the essentials here. Birth date, game and gamertag are collected
     // later, at the moment the student books their first lesson.
@@ -45,7 +53,11 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
         emailRedirectTo: `${window.location.origin}${dashTo}`,
         // Seed the persistent language preference from the same detection the
         // public landing uses (stored choice first, then browser language).
-        data: { name, preferred_lang: storedLang() ?? detectBrowserLang() },
+        data: {
+          name,
+          preferred_lang: storedLang() ?? detectBrowserLang(),
+          terms_version: LEGAL_VERSION,
+        },
       },
     });
     if (error) {
@@ -81,6 +93,16 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
 
   async function onGoogle() {
     setError(null);
+    if (!accepted) {
+      setError(consentCopy[lang].required);
+      return;
+    }
+    try {
+      // Read by the sign-in gate after the Google redirect to record the acceptance.
+      localStorage.setItem(TERMS_PENDING_KEY, LEGAL_VERSION);
+    } catch {
+      /* ignore */
+    }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}${dashTo}` },
@@ -216,12 +238,14 @@ export function SignupPage({ content, lang }: { content: SignupContent; lang: La
           </Field>
         </section>
 
+        <ConsentCheckbox lang={lang} checked={accepted} onChange={setAccepted} />
+
         {error && (
           <div className="rounded-[3px] border border-[color:var(--magenta)] bg-[color:var(--bg3)] p-2 font-mono-alt text-xs text-magenta">
             {error}
           </div>
         )}
-                <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
+        <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
           {loading ? (
             <span className="flex items-center justify-center gap-2">
               <Spinner /> {content.submit}

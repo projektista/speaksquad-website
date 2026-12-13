@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { LEGAL_VERSION } from "@/lib/legal-version";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -220,7 +221,7 @@ export const getProfileCompletion = createServerFn({ method: "GET" })
       context.supabase.from("user_roles").select("role").eq("user_id", context.userId),
       context.supabase
         .from("profiles")
-        .select("birth_date, minecraft_gamertag, fortnite_nickname, preferred_lang")
+        .select("birth_date, minecraft_gamertag, fortnite_nickname, preferred_lang, terms_version")
         .eq("id", context.userId)
         .maybeSingle(),
     ]);
@@ -233,6 +234,7 @@ export const getProfileCompletion = createServerFn({ method: "GET" })
         hasMinecraft: true,
         hasFortnite: true,
         preferredLang: null as "jp" | "pt" | null,
+        termsAccepted: true,
         error: profRes.error.message,
       };
     }
@@ -255,6 +257,7 @@ export const getProfileCompletion = createServerFn({ method: "GET" })
       preferredLang: (p?.preferred_lang === "pt" || p?.preferred_lang === "jp"
         ? p.preferred_lang
         : null) as "jp" | "pt" | null,
+      termsAccepted: p?.terms_version === LEGAL_VERSION,
       error: null as string | null,
     };
   });
