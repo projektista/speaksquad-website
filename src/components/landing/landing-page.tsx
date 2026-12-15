@@ -87,7 +87,7 @@ function Hero({ content }: { content: LandingContent }) {
         </div>
         <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
           <img
-            src="/hero-controllers.jpeg"
+            src="/hero-controllers.webp"
             alt={hero.imageAlt}
             width={1152}
             height={864}

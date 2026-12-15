@@ -17,7 +17,7 @@ export function BrandMark({
   return (
     <Link to={to} className={`group inline-flex items-center gap-2 font-display ${text} ${className}`}>
       <img
-        src="/brand-mark.png"
+        src="/brand-mark.webp"
         alt=""
         aria-hidden="true"
         width={328}
