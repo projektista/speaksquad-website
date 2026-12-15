@@ -20,8 +20,8 @@ export function BrandMark({
         src="/brand-mark.png"
         alt=""
         aria-hidden="true"
-        width={icon}
-        height={icon}
+        width={328}
+        height={217}
         style={{ height: icon, width: "auto" }}
         className="block flex-none"
       />
