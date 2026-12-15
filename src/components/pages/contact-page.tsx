@@ -16,6 +16,12 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
       <SiteHeader lang={lang} />
       <section className="relative overflow-hidden border-b-[3px] border-ink bg-sky">
         <div className="relative mx-auto max-w-5xl px-5 py-16 md:py-24">
+          <Link
+            to={lang === "jp" ? "/" : "/ptbr"}
+            className="mb-6 inline-block text-sm font-semibold underline underline-offset-4"
+          >
+            {lang === "jp" ? "← ホームに戻る" : "← Voltar ao início"}
+          </Link>
           <Reveal variant="fade">
             <SectionLabel n={content.sectionCode}>{content.sectionLabel}</SectionLabel>
           </Reveal>
