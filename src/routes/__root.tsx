@@ -92,7 +92,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "ゲームで学ぶマンツーマン英会話。初回無料。",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "SpeakSquad" },
+      {
+        property: "og:image",
+        content: "https://www.speaksquad.co/og-image.jpg",
+      },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content:
+          "PS5のコントローラー、Joy-Con、マウスとゲームのフィギュアが並ぶ木のテーブル",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:image",
+        content: "https://www.speaksquad.co/og-image.jpg",
+      },
     ],
     links: [
       {
