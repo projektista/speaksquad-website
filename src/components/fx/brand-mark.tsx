@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { PixelIcon } from "@/components/landing/pixel-art";
 
 type Size = "sm" | "md" | "lg";
 
@@ -17,7 +16,15 @@ export function BrandMark({
 
   return (
     <Link to={to} className={`group inline-flex items-center gap-2 font-display ${text} ${className}`}>
-      <PixelIcon name="heart" size={icon} />
+      <img
+        src="/brand-mark.png"
+        alt=""
+        aria-hidden="true"
+        width={icon}
+        height={icon}
+        style={{ height: icon, width: "auto" }}
+        className="block flex-none"
+      />
       <span className="whitespace-nowrap decoration-2 underline-offset-4 group-hover:underline">
         <span className="text-ink">Speak</span>
         <span className="text-violet">Squad</span>

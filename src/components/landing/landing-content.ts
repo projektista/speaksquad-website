@@ -35,6 +35,7 @@ export type LandingContent = {
     requirementsLink: string;
     tags: string[];
     stats: { v: string; l: string }[];
+    imageAlt: string;
   };
   metodo: { title: string; headline: string; paragraphs: string[] };
   features: { title: string; intro: string; items: { t: string; d: string }[] };
@@ -62,6 +63,8 @@ export const ptContent: LandingContent = {
     titleLines: ["Aprenda inglês", "com seus jogos!"],
     lead: "Aula de inglês no estilo de conversasão dentro dos jogos, com um professor só para você. Aprenda INGLÊS fazendo o que você já gosta.",
     ctaPrimary: "Primeira aula grátis",
+    imageAlt:
+      "Controles PS5 brancos, Joy-Cons azul e vermelho, mouse branco e bonecos de Minecraft e Fortnite sobre uma mesa de madeira", 
     noCard: "Sem cartão para a aula experimental.",
     requirementsNote: "Só precisa ter o jogo e se cadastrar.",
     requirementsLink: "Ver requisitos",
@@ -252,6 +255,8 @@ export const jpContent: LandingContent = {
     titleLines: ["ゲームで、", "たのしく英語！"],
     lead: "好きなゲームで、先生とマンツーマンでおしゃべり。はじめての体験レッスンは無料です。",
     ctaPrimary: "無料体験レッスン",
+    imageAlt:
+      "木のテーブルの上に置かれた白いPS5コントローラー、青と赤のJoy-Con、白いマウス、MinecraftとFortnite風のフィギュア",
     noCard: "体験レッスンにクレジットカードは不要です。",
     requirementsNote: "ゲームと登録だけでOK。",
     requirementsLink: "詳しく見る",

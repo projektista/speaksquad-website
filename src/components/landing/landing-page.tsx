@@ -7,7 +7,6 @@ import type { FaqAnswer, LandingContent } from "./landing-content";
 import {
   CtaScene,
   FortniteArt,
-  HeroScene,
   MinecraftArt,
   PixelIcon,
   type PixelIconName,
@@ -87,7 +86,13 @@ function Hero({ content }: { content: LandingContent }) {
           </p>
         </div>
         <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
-          <HeroScene className="block h-auto w-full" />
+          <img
+            src="/hero-controllers.jpeg"
+            alt={hero.imageAlt}
+            width={1152}
+            height={864}
+            className="block h-auto w-full"
+          />
         </div>
       </div>
     </section>
