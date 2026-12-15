@@ -43,31 +43,31 @@ export function SiteHeader({ lang = "pt" }: { lang?: Lang }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <BrandMark to={lang === "jp" ? "/" : "/ptbr"} />
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {nav.map((n) => (
             n.isRoute ? (
-              <Link key={n.href} to={n.href} className="btn-ghost link-underline">
+              <Link key={n.href} to={n.href} className="btn-ghost link-underline !px-2.5 whitespace-nowrap">
                 {n.label}
               </Link>
             ) : (
-              <a key={n.href} href={n.href} className="btn-ghost link-underline">
+              <a key={n.href} href={n.href} className="btn-ghost link-underline !px-2.5 whitespace-nowrap">
                 {n.label}
               </a>
             )
           ))}
-          <span className="mx-2 h-5 w-[3px] bg-ink" />
+          <span className="mx-1.5 h-5 w-[3px] bg-ink" />
           <LangSwitcher lang={lang} />
-          <Link to={lang === "jp" ? "/login" : "/ptbr/login"} className="btn-ghost link-underline ml-1">
+          <Link to={lang === "jp" ? "/login" : "/ptbr/login"} className="btn-ghost link-underline ml-1 !px-2.5 whitespace-nowrap">
             {lang === "jp" ? "ログイン" : "Entrar"}
           </Link>
-          <Link to={lang === "jp" ? "/signup" : "/ptbr/signup"} className="btn-primary ml-2 !px-4 !py-2 text-sm">
+          <Link to={lang === "jp" ? "/signup" : "/ptbr/signup"} className="btn-primary ml-2 !px-4 !py-2 text-sm whitespace-nowrap">
             {lang === "jp" ? "無料体験" : "Aula grátis"}
           </Link>
         </nav>
 
         <button
           type="button"
-          className="btn-outline !px-3 !py-1.5 md:hidden"
+          className="btn-outline !px-3 !py-1.5 xl:hidden"
           aria-label="Menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -76,7 +76,7 @@ export function SiteHeader({ lang = "pt" }: { lang?: Lang }) {
       </div>
 
       {open && (
-        <div className="border-t-[3px] border-ink bg-white md:hidden">
+        <div className="border-t-[3px] border-ink bg-white xl:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
             {nav.map((n) => (
               n.isRoute ? (
