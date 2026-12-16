@@ -41,7 +41,48 @@ function TeacherStudentsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
-          <div className="card-hair overflow-hidden">
+          {/* Celular: um aluno por cartão, sem rolagem horizontal. */}
+          <ul className="space-y-3 md:hidden">
+            {filtered.map((r) => (
+              <li key={r.id} className="card-hair p-4 text-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <Link
+                    to="/teacher/students/$id"
+                    params={{ id: r.id }}
+                    className="min-w-0 break-words font-bold hover:text-cyan"
+                  >
+                    {r.name || <span className="text-muted">—</span>}
+                  </Link>
+                  {r.profileComplete ? (
+                    <span className="shrink-0 text-xs text-cyan">completo</span>
+                  ) : (
+                    <span className="shrink-0 text-xs text-magenta">incompleto</span>
+                  )}
+                </div>
+                <div className="mt-1 break-all text-muted">{r.email || "—"}</div>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-hair pt-2 font-mono-alt text-xs">
+                  <span>
+                    Créditos: <strong>{r.available}</strong>
+                    {r.reserved > 0 && (
+                      <span className="ml-1 text-muted">(+{r.reserved} res.)</span>
+                    )}
+                  </span>
+                  <span className="text-muted">
+                    Última aula:{" "}
+                    {r.lastCompletedAt
+                      ? new Date(r.lastCompletedAt).toLocaleDateString("pt-BR")
+                      : "—"}
+                  </span>
+                </div>
+              </li>
+            ))}
+            {filtered.length === 0 && (
+              <li className="card-hair p-6 text-center text-muted">Nenhum aluno encontrado.</li>
+            )}
+          </ul>
+
+          {/* Desktop: tabela. */}
+          <div className="card-hair hidden overflow-hidden md:block">
             <table className="w-full text-sm">
               <thead className="bg-bg2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">
                 <tr>

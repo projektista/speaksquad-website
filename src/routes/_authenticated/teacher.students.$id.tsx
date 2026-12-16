@@ -117,6 +117,8 @@ function TeacherStudentDetailPage() {
     }
   }
 
+  const lotRows = groupLots((data?.lots ?? []) as any[]);
+
   return (
     <AppShell
       lang="pt"
@@ -196,7 +198,51 @@ function TeacherStudentDetailPage() {
 
           <section className="card-hair p-4 md:col-span-3">
             <div className="section-label mb-3">Histórico de lotes</div>
-            <div className="overflow-x-auto">
+
+            {/* Celular: um lote por cartão, sem rolagem horizontal. */}
+            {lotRows.length === 0 ? (
+              <p className="py-4 text-center text-sm text-muted md:hidden">Nenhum lote de crédito.</p>
+            ) : (
+              <div className="space-y-3 md:hidden">
+                {lotRows.map((l) => (
+                  <div key={l.key} className="border-2 border-ink bg-bg p-4 text-sm">
+                    <dl className="space-y-2">
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="font-mono-alt text-xs text-muted">Status</dt>
+                        <dd className="text-right">
+                          {l.total > 1 ? (
+                            <span className="font-mono-alt text-xs text-muted">
+                              {l.used}/{l.total} usados
+                            </span>
+                          ) : (
+                            <StatusPill status={l.status} />
+                          )}
+                        </dd>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="font-mono-alt text-xs text-muted">Origem</dt>
+                        <dd className="break-words text-right">{LOT_SOURCE_LABEL[l.source] ?? l.source}</dd>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="font-mono-alt text-xs text-muted">Criado</dt>
+                        <dd>{new Date(l.created_at).toLocaleDateString("pt-BR")}</dd>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="font-mono-alt text-xs text-muted">Expira</dt>
+                        <dd>{new Date(l.expires_at).toLocaleDateString("pt-BR")}</dd>
+                      </div>
+                      <div className="border-t border-hair pt-2">
+                        <dt className="font-mono-alt text-xs text-muted">Nota</dt>
+                        <dd className="mt-1 break-words text-muted">{l.note ?? "—"}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Desktop: tabela. */}
+            <div className="hidden overflow-hidden md:block">
               <table className="w-full text-sm">
                 <thead className="bg-bg2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">
                   <tr>
@@ -208,7 +254,7 @@ function TeacherStudentDetailPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {groupLots(data.lots as any[]).map((l) => (
+                  {lotRows.map((l) => (
                     <tr key={l.key} className="border-t border-hair">
                       <td className="px-3 py-2 text-muted">
                         {new Date(l.created_at).toLocaleDateString("pt-BR")}
@@ -229,7 +275,7 @@ function TeacherStudentDetailPage() {
                       <td className="px-3 py-2 text-muted">{l.note ?? "—"}</td>
                     </tr>
                   ))}
-                  {data.lots.length === 0 && (
+                  {lotRows.length === 0 && (
                     <tr>
                       <td colSpan={5} className="px-3 py-6 text-center text-muted">
                         Nenhum lote de crédito.

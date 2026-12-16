@@ -50,7 +50,7 @@ function Hero({ content }: { content: LandingContent }) {
     <section id="hero" className="border-b-[3px] border-ink bg-sky">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_0.95fr] md:py-20">
         <div>
-          <h1 className="font-display text-5xl leading-[1.15] md:text-7xl">
+          <h1 className="font-display text-[2.75rem] leading-[1.15] md:text-7xl">
             {hero.titleLines.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -69,7 +69,7 @@ function Hero({ content }: { content: LandingContent }) {
             {hero.stats.map((s) => (
               <div key={s.v} className="border-[3px] border-ink bg-white p-2 text-center">
                 <div className="font-display text-xl md:text-2xl">{s.v}</div>
-                <div className="text-xs leading-snug text-muted">{s.l}</div>
+                <div className="text-balance text-xs leading-snug text-muted">{s.l}</div>
               </div>
             ))}
           </div>
@@ -80,7 +80,7 @@ function Hero({ content }: { content: LandingContent }) {
           </div>
           <p className="mt-4 max-w-xl text-sm leading-relaxed">
             {hero.noCard} {hero.requirementsNote}{" "}
-            <a href="#requirements" className="font-bold underline underline-offset-4">
+            <a href="#requirements" className="whitespace-nowrap font-bold underline underline-offset-4">
               {hero.requirementsLink}
             </a>
           </p>
@@ -454,7 +454,7 @@ function FAQ({ content }: { content: LandingContent }) {
                               aria-expanded={isOpen}
                               className="focus-ring flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                             >
-                              <span className="font-display text-base">
+                              <span className="text-balance font-display text-base">
                                 <Highlighted text={f.q} query={q} />
                               </span>
                               <span className={`font-display text-xl transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}>+</span>
@@ -464,7 +464,7 @@ function FAQ({ content }: { content: LandingContent }) {
                               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                             >
                               <div className="overflow-hidden">
-                                <div className="px-5 pb-4 text-sm leading-relaxed text-muted">
+                                <div className="text-pretty px-5 pb-4 text-sm leading-relaxed text-muted">
                                   <FaqAnswerText answer={f.a} query={q} />
                                 </div>
                               </div>
@@ -519,7 +519,11 @@ function FaqAnswerText({ answer, query = "" }: { answer: FaqAnswer; query?: stri
             <Highlighted text={part} query={query} />
           </span>
         ) : (
-          <Link key={i} to={part.to} className="font-bold text-cyan underline underline-offset-4">
+          <Link
+            key={i}
+            to={part.to}
+            className="inline-block whitespace-nowrap font-bold text-cyan underline underline-offset-4"
+          >
             <Highlighted text={part.text} query={query} />
           </Link>
         ),

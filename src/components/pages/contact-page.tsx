@@ -26,11 +26,13 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
             <SectionLabel n={content.sectionCode}>{content.sectionLabel}</SectionLabel>
           </Reveal>
           <Reveal delay={80} variant="clip">
-            <h1 className=" mt-4 font-display text-4xl leading-[1.05] md:text-6xl">
-              <span>{w1}</span>{" "}
-              <span className="text-cyan">{w2}</span>{" "}
-              <span className="text-violet">{w3}</span>
-              {w4}
+            <h1 className="mt-4 font-display text-4xl leading-[1.05] md:text-6xl">
+              <span className="inline-block whitespace-nowrap">{w1}</span>{" "}
+              <span className="inline-block whitespace-nowrap text-cyan">{w2}</span>{" "}
+              <span className="inline-block whitespace-nowrap text-violet">
+                {w3}
+                {w4}
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={140} variant="fade-up">

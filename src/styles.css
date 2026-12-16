@@ -153,6 +153,18 @@
     font-weight: 900;
     letter-spacing: 0;
     line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  p, li, dd, td, th {
+    text-wrap: pretty;
+  }
+
+  /* Japonês: quebra por frase (quando o navegador suporta) e evita pontuação
+   * proibida no início da linha. */
+  :lang(ja) {
+    word-break: auto-phrase;
+    line-break: strict;
   }
 
   ::selection { background: var(--lav); color: var(--ink); }

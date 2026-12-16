@@ -43,6 +43,13 @@ function nextState(s: State): State {
   return "off";
 }
 
+const STATE_LABEL: Record<State, string> = {
+  off: "indisponível",
+  available: "disponível",
+  blocked: "bloqueado",
+  booked: "reservado",
+};
+
 export function TeacherSchedulePage() {
   const today = useMemo(() => new Date(), []);
   const minWeekStart = useMemo(() => startOfWeekSunday(today), [today]);
@@ -54,6 +61,13 @@ export function TeacherSchedulePage() {
   const [slotMap, setSlotMap] = useState<Record<string, "available" | "blocked">>({});
   const [bookedSet, setBookedSet] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
+
+  // Celular: um dia por vez, com os horários em grade de 3 colunas.
+  // Sem escolha manual, abre no dia de hoje (ou no domingo, em outra semana).
+  const todayIndex = days.findIndex((d) => d.toDateString() === today.toDateString());
+  const [pickedDay, setPickedDay] = useState<number | null>(null);
+  const mobileDay = pickedDay ?? (todayIndex >= 0 ? todayIndex : 0);
+  const mobileDate = days[mobileDay];
 
   async function refresh() {
     const res = await getTeacherAvailabilityRange({
@@ -124,10 +138,7 @@ export function TeacherSchedulePage() {
         </div>
       </div>
 
-      <div className="card-hair overflow-x-auto p-3">
-        <p className="mb-2 font-mono-alt text-[11px] text-muted sm:hidden">
-          Arraste para o lado para ver a semana toda →
-        </p>
+      <div className="card-hair p-3 md:p-5">
         <div className="mb-3 flex flex-wrap gap-4 font-mono-alt text-[11px]">
           <span><span className="inline-block h-3 w-3 border border-[color:var(--cyan)] bg-[color:var(--cyan)]/30 align-middle" /> disponível</span>
           <span><span className="inline-block h-3 w-3 border border-[color:var(--violet)] bg-[color:var(--violet)]/30 align-middle" /> bloqueado</span>
@@ -135,7 +146,59 @@ export function TeacherSchedulePage() {
           <span><span className="inline-block h-3 w-3 border border-hair align-middle" /> indisponível</span>
         </div>
 
-        <table className="w-full min-w-[640px] table-fixed border-collapse font-mono-alt text-[13px]">
+        {/* Celular: seletor de dia + botões de horário, sem rolagem horizontal. */}
+        <div className="md:hidden">
+          <div className="grid grid-cols-7 gap-1">
+            {days.map((d, di) => {
+              const active = mobileDay === di;
+              const isToday = d.toDateString() === today.toDateString();
+              return (
+                <button
+                  key={di}
+                  type="button"
+                  onClick={() => setPickedDay(di)}
+                  aria-pressed={active}
+                  className={`border-2 px-0.5 py-1.5 text-center font-mono-alt text-[11px] leading-tight transition-colors ${
+                    active ? "border-ink bg-sky text-ink" : "border-hair bg-bg2 text-muted"
+                  }`}
+                >
+                  <span className="block font-bold">{DAYS[d.getDay()]}</span>
+                  <span className={`mt-0.5 block text-[10px] ${isToday && !active ? "text-cyan" : "opacity-80"}`}>
+                    {fmtDay(d)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {HOURS.map((hour) => {
+              const iso = toIso(mobileDate, hour);
+              const s = cellState(mobileDate, hour);
+              const isPast = new Date(iso).getTime() <= Date.now();
+              return (
+                <button
+                  key={hour}
+                  type="button"
+                  disabled={busy === iso || s === "booked" || isPast}
+                  onClick={() => toggle(mobileDate, hour)}
+                  aria-label={`${DAYS[mobileDate.getDay()]} ${fmtDay(mobileDate)} ${String(hour).padStart(2, "0")}:00`}
+                  className={`flex min-h-12 flex-col items-center justify-center border-2 px-1 py-1.5 font-mono-alt leading-tight transition-colors disabled:cursor-not-allowed ${stateColor(s)} ${
+                    busy === iso ? "opacity-50" : ""
+                  } ${isPast && s === "off" ? "opacity-30" : ""} ${
+                    s !== "booked" && !isPast ? "active:scale-95" : ""
+                  }`}
+                >
+                  <span className="text-[13px] font-bold">{String(hour).padStart(2, "0")}:00</span>
+                  <span className="text-[10px] opacity-80">{STATE_LABEL[s]}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Desktop: grade da semana. */}
+        <div className="hidden overflow-hidden md:block">
+        <table className="w-full table-fixed border-collapse font-mono-alt text-[13px]">
           <thead>
             <tr>
               {days.map((d, i) => {
@@ -185,6 +248,7 @@ export function TeacherSchedulePage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </AppShell>
   );

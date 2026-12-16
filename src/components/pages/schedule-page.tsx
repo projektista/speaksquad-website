@@ -111,6 +111,15 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     return map;
   }, [slots]);
 
+  // Mobile: one card per day, with the available times in that day.
+  const slotsByDay = useMemo(() => {
+    return days.map((d) =>
+      slots
+        .filter((s) => new Date(s.starts_at).toDateString() === d.toDateString())
+        .sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime()),
+    );
+  }, [days, slots]);
+
   const [bookedLessonId, setBookedLessonId] = useState<string | null>(null);
   const [slotTaken, setSlotTaken] = useState(false);
 
@@ -246,17 +255,19 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
     <AppShell lang={lang} title={content.title} subtitle={content.subtitle} credits={available}>
       <Reveal>
         <div className="card-hair p-5">
-          <div className="flex items-center justify-between gap-3">
+          <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:justify-between sm:gap-3">
             <button
-              className="btn-outline !py-1 text-xs"
+              className="btn-outline whitespace-nowrap !py-1 text-xs"
               disabled={weekOffset <= 0}
               onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
             >
               ← {lang === "jp" ? "前週" : "Semana anterior"}
             </button>
-            <div className="section-label !text-center">{rangeLabel}</div>
+            <div className="section-label order-last col-span-2 !text-center sm:order-none sm:col-span-1">
+              {rangeLabel}
+            </div>
             <button
-              className="btn-outline !py-1 text-xs"
+              className="btn-outline whitespace-nowrap !py-1 text-xs"
               disabled={weekOffset >= 13}
               onClick={() => setWeekOffset((w) => Math.min(13, w + 1))}
             >
@@ -291,7 +302,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
       )}
 
       <Reveal delay={160}>
-        <div className="card-hair mt-6 overflow-x-auto p-5">
+        <div className="card-hair mt-6 p-5">
           <div className="section-label">{content.slotsLabel}</div>
           {slotsLoading ? (
             <div className="mt-6 flex items-center justify-center gap-2 py-8 font-mono-alt text-sm text-muted">
@@ -300,42 +311,83 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
           ) : hours.length === 0 ? (
             <p className="mt-4 font-mono-alt text-sm text-muted">{content.noSlots}</p>
           ) : (
-            <table className="mt-4 w-full min-w-[560px] table-fixed border-collapse font-mono-alt text-sm">
-              <thead>
-                <tr>
-                  {days.map((d, i) => (
-                    <th key={i} className="border-b border-hair p-1 text-center text-[12px] text-muted sm:p-2 sm:text-[13px]">
-                      <div>{d.toLocaleDateString(locale, { weekday: "short" })}</div>
-                      <div className="mt-1 font-display text-base text-foreground">{d.getDate()}</div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {hours.map((h) => (
-                  <tr key={h}>
-                    {days.map((d, di) => {
-                      const s = slotsByDayHour.get(`${d.toDateString()}_${h}`);
-                      return (
-                        <td key={di} className="border-b border-hair p-1">
-                          {s ? (
-                            <button
-                              type="button"
-                              onClick={() => setPickedSlot(s)}
-                              className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-xs text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95 sm:h-10 sm:text-sm"
-                            >
-                              {String(h).padStart(2, "0")}:00
-                            </button>
-                          ) : (
-                            <div className="h-9 w-full sm:h-10" />
-                          )}
-                        </td>
-                      );
-                    })}
+            <>
+              {/* Celular: um cartão por dia, sem rolagem horizontal. */}
+              <div className="mt-4 space-y-3 md:hidden">
+                {days.map((d, di) => {
+                  const daySlots = slotsByDay[di];
+                  return (
+                    <div key={di} className="border-2 border-ink bg-bg p-4">
+                      <div className="flex items-baseline justify-between gap-2 border-b-2 border-border pb-2">
+                        <span className="font-display text-base text-foreground">
+                          {d.toLocaleDateString(locale, { weekday: "short" })}
+                        </span>
+                        <span className="font-mono-alt text-xs text-muted">
+                          {d.toLocaleDateString(locale, { month: "short", day: "numeric" })}
+                        </span>
+                      </div>
+                      {daySlots.length > 0 ? (
+                        <div className="mt-3 grid grid-cols-3 gap-2">
+                          {daySlots.map((s) => {
+                            const h = new Date(s.starts_at).getHours();
+                            return (
+                              <button
+                                key={s.id}
+                                type="button"
+                                onClick={() => setPickedSlot(s)}
+                                className="rounded-[4px] border-2 border-ink bg-white px-2 py-2 font-mono-alt text-sm text-foreground transition-colors hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95"
+                              >
+                                {String(h).padStart(2, "0")}:00
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <p className="mt-2 font-mono-alt text-xs text-muted">{content.noSlots}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop: grade da semana. */}
+              <table className="mt-4 hidden w-full table-fixed border-collapse font-mono-alt text-sm md:table">
+                <thead>
+                  <tr>
+                    {days.map((d, i) => (
+                      <th key={i} className="border-b border-hair p-1 text-center text-[12px] text-muted sm:p-2 sm:text-[13px]">
+                        <div>{d.toLocaleDateString(locale, { weekday: "short" })}</div>
+                        <div className="mt-1 font-display text-base text-foreground">{d.getDate()}</div>
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {hours.map((h) => (
+                    <tr key={h}>
+                      {days.map((d, di) => {
+                        const s = slotsByDayHour.get(`${d.toDateString()}_${h}`);
+                        return (
+                          <td key={di} className="border-b border-hair p-1">
+                            {s ? (
+                              <button
+                                type="button"
+                                onClick={() => setPickedSlot(s)}
+                                className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-xs text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95 sm:h-10 sm:text-sm"
+                              >
+                                {String(h).padStart(2, "0")}:00
+                              </button>
+                            ) : (
+                              <div className="h-9 w-full sm:h-10" />
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </div>
       </Reveal>

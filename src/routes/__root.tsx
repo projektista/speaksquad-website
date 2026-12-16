@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -11,64 +12,85 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/error-reporting";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+
+function useSiteLang(): "jp" | "pt" {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // O idioma segue a rota do site: /ptbr/... é português; o resto é japonês.
+  // Não usa o idioma salvo no navegador, para não misturar idiomas na mesma sessão.
+  return pathname === "/ptbr" || pathname.startsWith("/ptbr/") ? "pt" : "jp";
+}
+
+/** Shared layout for the 404 and error screens (same look as the public pages). */
+function SiteStatus({ lang, children }: { lang: "jp" | "pt"; children: ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-bg text-foreground" lang={lang === "jp" ? "ja" : "pt-BR"}>
+      <SiteHeader lang={lang} />
+      <main className="flex flex-1 items-center justify-center border-b-[3px] border-ink bg-sky px-5 py-16">
+        <div className="card-hair px-shadow w-full max-w-md p-8 text-center">{children}</div>
+      </main>
+      <SiteFooter lang={lang} />
+    </div>
+  );
+}
 
 function NotFoundComponent() {
+  const lang = useSiteLang();
+  const jp = lang === "jp";
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl text-cyan">404</h1>
-        <h2 className="mt-4 text-xl text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted">
-          O endereço que você tentou acessar não existe ou foi movido.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="btn-primary"
-          >
-            Voltar ao início
-          </Link>
-        </div>
-      </div>
-    </div>
+    <SiteStatus lang={lang}>
+      <div className="font-display text-7xl leading-none text-cyan">404</div>
+      <h1 className="mt-4 font-display text-2xl md:text-3xl">
+        {jp ? "ページが見つかりません" : "Página não encontrada"}
+      </h1>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        {jp
+          ? "お探しのページは存在しないか、移動した可能性があります。"
+          : "O endereço que você tentou acessar não existe ou foi movido."}
+      </p>
+      <Link to={jp ? "/" : "/ptbr"} className="btn-primary mt-6 w-full justify-center sm:w-auto">
+        {jp ? "ホームに戻る" : "Voltar ao início"}
+      </Link>
+    </SiteStatus>
   );
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const lang = useSiteLang();
+  const jp = lang === "jp";
   useEffect(() => {
     reportAppError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-2xl text-foreground">
-          Essa página não carregou
-        </h1>
-        <p className="mt-2 text-sm text-muted">
-          Algo quebrou do nosso lado. Tente recarregar ou volte ao início.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="btn-primary"
-          >
-            Tentar de novo
-          </button>
-          <a
-            href="/"
-            className="btn-outline"
-          >
-            Início
-          </a>
-        </div>
+    <SiteStatus lang={lang}>
+      <div className="font-display text-6xl leading-none text-magenta">!</div>
+      <h1 className="mt-4 font-display text-2xl md:text-3xl">
+        {jp ? "ページを読み込めませんでした" : "Essa página não carregou"}
+      </h1>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        {jp
+          ? "こちら側で問題が発生しました。再読み込みするか、ホームに戻ってください。"
+          : "Algo quebrou do nosso lado. Tente recarregar ou volte ao início."}
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <button
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+          className="btn-primary"
+        >
+          {jp ? "もう一度試す" : "Tentar de novo"}
+        </button>
+        <a href={jp ? "/" : "/ptbr"} className="btn-outline">
+          {jp ? "ホーム" : "Início"}
+        </a>
       </div>
-    </div>
+    </SiteStatus>
   );
 }
 
