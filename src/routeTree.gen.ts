@@ -17,6 +17,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PurchaseTermsRouteImport } from './routes/purchase-terms'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TokushohoRouteImport } from './routes/tokushoho'
 import { Route as AuthenticatedAcceptTermsRouteImport } from './routes/_authenticated/accept-terms'
 import { Route as AuthenticatedCompleteProfileRouteImport } from './routes/_authenticated/complete-profile'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
@@ -32,6 +33,7 @@ import { Route as PtbrPrivacyRouteImport } from './routes/ptbr.privacy'
 import { Route as PtbrPurchaseTermsRouteImport } from './routes/ptbr.purchase-terms'
 import { Route as PtbrSignupRouteImport } from './routes/ptbr.signup'
 import { Route as PtbrTermsRouteImport } from './routes/ptbr.terms'
+import { Route as PtbrTokushohoRouteImport } from './routes/ptbr.tokushoho'
 import { Route as AuthenticatedCheckoutReturnRouteImport } from './routes/_authenticated/checkout.return'
 import { Route as AuthenticatedLessonsIndexRouteImport } from './routes/_authenticated/lessons.index'
 import { Route as AuthenticatedLessonsIdRouteImport } from './routes/_authenticated/lessons.$id'
@@ -91,6 +93,11 @@ const SignupRoute = SignupRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokushohoRoute = TokushohoRouteImport.update({
+  id: '/tokushoho',
+  path: '/tokushoho',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAcceptTermsRoute =
@@ -168,6 +175,11 @@ const PtbrSignupRoute = PtbrSignupRouteImport.update({
 const PtbrTermsRoute = PtbrTermsRouteImport.update({
   id: '/ptbr/terms',
   path: '/ptbr/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PtbrTokushohoRoute = PtbrTokushohoRouteImport.update({
+  id: '/ptbr/tokushoho',
+  path: '/ptbr/tokushoho',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCheckoutReturnRoute =
@@ -304,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/purchase-terms': typeof PurchaseTermsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/tokushoho': typeof TokushohoRoute
   '/accept-terms': typeof AuthenticatedAcceptTermsRoute
   '/complete-profile': typeof AuthenticatedCompleteProfileRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -317,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
+  '/ptbr/tokushoho': typeof PtbrTokushohoRoute
   '/jp/': typeof JpIndexRoute
   '/ptbr/': typeof PtbrIndexRoute
   '/checkout/return': typeof AuthenticatedCheckoutReturnRoute
@@ -349,6 +363,7 @@ export interface FileRoutesByTo {
   '/purchase-terms': typeof PurchaseTermsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/tokushoho': typeof TokushohoRoute
   '/accept-terms': typeof AuthenticatedAcceptTermsRoute
   '/complete-profile': typeof AuthenticatedCompleteProfileRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -362,6 +377,7 @@ export interface FileRoutesByTo {
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
+  '/ptbr/tokushoho': typeof PtbrTokushohoRoute
   '/jp': typeof JpIndexRoute
   '/ptbr': typeof PtbrIndexRoute
   '/checkout/return': typeof AuthenticatedCheckoutReturnRoute
@@ -396,6 +412,7 @@ export interface FileRoutesById {
   '/purchase-terms': typeof PurchaseTermsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/tokushoho': typeof TokushohoRoute
   '/_authenticated/accept-terms': typeof AuthenticatedAcceptTermsRoute
   '/_authenticated/complete-profile': typeof AuthenticatedCompleteProfileRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
@@ -409,6 +426,7 @@ export interface FileRoutesById {
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
+  '/ptbr/tokushoho': typeof PtbrTokushohoRoute
   '/jp/': typeof JpIndexRoute
   '/ptbr/': typeof PtbrIndexRoute
   '/_authenticated/checkout/return': typeof AuthenticatedCheckoutReturnRoute
@@ -443,6 +461,7 @@ export interface FileRouteTypes {
     | '/purchase-terms'
     | '/signup'
     | '/terms'
+    | '/tokushoho'
     | '/accept-terms'
     | '/complete-profile'
     | '/credits'
@@ -456,6 +475,7 @@ export interface FileRouteTypes {
     | '/ptbr/purchase-terms'
     | '/ptbr/signup'
     | '/ptbr/terms'
+    | '/ptbr/tokushoho'
     | '/jp/'
     | '/ptbr/'
     | '/checkout/return'
@@ -488,6 +508,7 @@ export interface FileRouteTypes {
     | '/purchase-terms'
     | '/signup'
     | '/terms'
+    | '/tokushoho'
     | '/accept-terms'
     | '/complete-profile'
     | '/credits'
@@ -501,6 +522,7 @@ export interface FileRouteTypes {
     | '/ptbr/purchase-terms'
     | '/ptbr/signup'
     | '/ptbr/terms'
+    | '/ptbr/tokushoho'
     | '/jp'
     | '/ptbr'
     | '/checkout/return'
@@ -534,6 +556,7 @@ export interface FileRouteTypes {
     | '/purchase-terms'
     | '/signup'
     | '/terms'
+    | '/tokushoho'
     | '/_authenticated/accept-terms'
     | '/_authenticated/complete-profile'
     | '/_authenticated/credits'
@@ -547,6 +570,7 @@ export interface FileRouteTypes {
     | '/ptbr/purchase-terms'
     | '/ptbr/signup'
     | '/ptbr/terms'
+    | '/ptbr/tokushoho'
     | '/jp/'
     | '/ptbr/'
     | '/_authenticated/checkout/return'
@@ -581,6 +605,7 @@ export interface RootRouteChildren {
   PurchaseTermsRoute: typeof PurchaseTermsRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
+  TokushohoRoute: typeof TokushohoRoute
   JpSplatRoute: typeof JpSplatRoute
   PtbrContactRoute: typeof PtbrContactRoute
   PtbrLoginRoute: typeof PtbrLoginRoute
@@ -588,6 +613,7 @@ export interface RootRouteChildren {
   PtbrPurchaseTermsRoute: typeof PtbrPurchaseTermsRoute
   PtbrSignupRoute: typeof PtbrSignupRoute
   PtbrTermsRoute: typeof PtbrTermsRoute
+  PtbrTokushohoRoute: typeof PtbrTokushohoRoute
   JpIndexRoute: typeof JpIndexRoute
   PtbrIndexRoute: typeof PtbrIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -649,6 +675,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokushoho': {
+      id: '/tokushoho'
+      path: '/tokushoho'
+      fullPath: '/tokushoho'
+      preLoaderRoute: typeof TokushohoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/accept-terms': {
@@ -754,6 +787,13 @@ declare module '@tanstack/react-router' {
       path: '/ptbr/terms'
       fullPath: '/ptbr/terms'
       preLoaderRoute: typeof PtbrTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ptbr/tokushoho': {
+      id: '/ptbr/tokushoho'
+      path: '/ptbr/tokushoho'
+      fullPath: '/ptbr/tokushoho'
+      preLoaderRoute: typeof PtbrTokushohoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/checkout/return': {
@@ -978,6 +1018,7 @@ const rootRouteChildren: RootRouteChildren = {
   PurchaseTermsRoute: PurchaseTermsRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
+  TokushohoRoute: TokushohoRoute,
   JpSplatRoute: JpSplatRoute,
   PtbrContactRoute: PtbrContactRoute,
   PtbrLoginRoute: PtbrLoginRoute,
@@ -985,6 +1026,7 @@ const rootRouteChildren: RootRouteChildren = {
   PtbrPurchaseTermsRoute: PtbrPurchaseTermsRoute,
   PtbrSignupRoute: PtbrSignupRoute,
   PtbrTermsRoute: PtbrTermsRoute,
+  PtbrTokushohoRoute: PtbrTokushohoRoute,
   JpIndexRoute: JpIndexRoute,
   PtbrIndexRoute: PtbrIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

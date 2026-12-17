@@ -7,12 +7,14 @@ export function SiteFooter({ lang = "pt" }: { lang?: "pt" | "jp" }) {
         { to: "/privacy", label: "プライバシー" },
         { to: "/terms", label: "利用規約" },
         { to: "/purchase-terms", label: "クレジット購入規約" },
+        { to: "/tokushoho", label: "特定商取引法に基づく表記" },
         { to: "/contact", label: "お問い合わせ" },
       ]
     : [
         { to: "/ptbr/privacy", label: "Privacidade" },
         { to: "/ptbr/terms", label: "Termos" },
         { to: "/ptbr/purchase-terms", label: "Compra de créditos" },
+        { to: "/ptbr/tokushoho", label: "Informações do vendedor" },
         { to: "/ptbr/contact", label: "Contato" },
       ];
 

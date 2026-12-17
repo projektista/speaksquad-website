@@ -77,9 +77,9 @@ export const ptContent: LandingContent = {
   },
   metodo: {
     title: "O método",
-    headline: "Esse jeito de aprender fica mais fácil de manter.",
+    headline: "Com esse método, dá para continuar sem forçar.",
     paragraphs: [
-      "Quando forçamos algo de que não gostamos, fica estressante e fácil de desistir. Quando fazemos algo que já nos interessa, é mais fácil manter o hábito.",
+      "Quando insistimos em algo de que não gostamos, o próprio aprendizado pode virar um peso. Quando fazemos algo que já nos interessa, é mais fácil manter o hábito.",
       "Aqui você usa algo de que já gosta, jogar JOGOS, para melhorar seu inglês.",
     ],
   },
@@ -269,9 +269,9 @@ export const jpContent: LandingContent = {
   },
   metodo: {
     title: "メソッド",
-    headline: "このメソッドなら、続けやすくなります。",
+    headline: "このメソッドなら、無理なく続けられます。",
     paragraphs: [
-      "好きではないことを無理にやると、ストレスになってやめやすくなります。もともと興味のあることなら、習慣として続けやすくなります。",
+      "好きではないことを無理に続けようとすると、学ぶこと自体が負担になってしまうことがあります。もともと興味のあることなら、習慣として続けやすくなります。",
       "ここでは、好きな「ゲーム」を使って、英語を伸ばします。",
     ],
   },
@@ -322,9 +322,9 @@ export const jpContent: LandingContent = {
     popularBadge: "おすすめ",
     buyCta: "購入する",
     tiers: [
-      { name: "単発", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "jp"), features: ["50分レッスン × 1", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "jp"), "柔軟な予約"], footer: "契約なし。入会金なし。", featured: false, save: null },
-      { name: "5回パック", price: formatJpyPrice(CREDIT_PACKAGES.pack5.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.pack5.amountJpy, CREDIT_PACKAGES.pack5.credits, "jp"), save: formatSavePercent(CREDIT_PACKAGES.pack5.amountJpy, CREDIT_PACKAGES.pack5.credits, "jp"), features: ["50分レッスン × 5", formatExpiryDays(CREDIT_PACKAGES.pack5.expiryDays, "jp"), "柔軟な予約", "余裕を持って予定を組める"], footer: "まずは無料体験から。", featured: true },
-      { name: "10回パック", price: formatJpyPrice(CREDIT_PACKAGES.pack10.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.pack10.amountJpy, CREDIT_PACKAGES.pack10.credits, "jp"), save: formatSavePercent(CREDIT_PACKAGES.pack10.amountJpy, CREDIT_PACKAGES.pack10.credits, "jp"), features: ["50分レッスン × 10", formatExpiryDays(CREDIT_PACKAGES.pack10.expiryDays, "jp"), "柔軟な予約", "余裕を持って予定を組める"], footer: "契約なし。隠れた費用なし。", featured: false },
+      { name: "単発レッスン", price: formatJpyPrice(CREDIT_PACKAGES.single.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.single.amountJpy, CREDIT_PACKAGES.single.credits, "jp"), features: ["50分レッスン × 1", formatExpiryDays(CREDIT_PACKAGES.single.expiryDays, "jp"), "柔軟な予約"], footer: "契約なし。入会金なし。", featured: false, save: null },
+      { name: "5回コース", price: formatJpyPrice(CREDIT_PACKAGES.pack5.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.pack5.amountJpy, CREDIT_PACKAGES.pack5.credits, "jp"), save: formatSavePercent(CREDIT_PACKAGES.pack5.amountJpy, CREDIT_PACKAGES.pack5.credits, "jp"), features: ["50分レッスン × 5", formatExpiryDays(CREDIT_PACKAGES.pack5.expiryDays, "jp"), "柔軟な予約", "余裕を持って予定を組める"], footer: "まずは無料体験から。", featured: true },
+      { name: "10回コース", price: formatJpyPrice(CREDIT_PACKAGES.pack10.amountJpy), per: formatPricingPer(CREDIT_PACKAGES.pack10.amountJpy, CREDIT_PACKAGES.pack10.credits, "jp"), save: formatSavePercent(CREDIT_PACKAGES.pack10.amountJpy, CREDIT_PACKAGES.pack10.credits, "jp"), features: ["50分レッスン × 10", formatExpiryDays(CREDIT_PACKAGES.pack10.expiryDays, "jp"), "柔軟な予約", "余裕を持って予定を組める"], footer: "契約なし。隠れた費用なし。", featured: false },
     ],
   },
   requisitos: {
@@ -415,7 +415,7 @@ export const jpContent: LandingContent = {
               "をご覧ください。",
             ],
           },
-          { q: "クレジットが残っていても追加購入できますか?", a: "はい。いつでも新しいパックを購入できます。クレジットは加算され、それぞれのパックごとに有効期限が管理されます。" },
+          { q: "クレジットが残っていても追加購入できますか?", a: "はい。いつでも新しいコースを購入できます。クレジットは加算され、それぞれのコースごとに有効期限が管理されます。" },
         ],
       },
       {

@@ -19,6 +19,10 @@ const copy = {
     credit: "crédito",
     credits: "créditos",
     close: "Fechar",
+    saleNote:
+      "Sem reembolso em dinheiro, exceto erro de cobrança. Cancelar uma aula com 6 horas ou mais de antecedência devolve o crédito.",
+    saleLink: "Informações do vendedor e condições de venda",
+    saleLinkTo: "/ptbr/tokushoho",
     historyTitle: "Histórico de créditos",
     historyEmpty: "Você ainda não recebeu créditos.",
     kinds: {
@@ -43,7 +47,7 @@ const copy = {
   },
   jp: {
     title: "クレジット",
-    subtitle: "レッスンパックを購入",
+    subtitle: "レッスンコースを購入",
     current: "残りクレジット",
     buy: "購入",
     expires: "有効期限",
@@ -51,6 +55,10 @@ const copy = {
     credit: "クレジット",
     credits: "クレジット",
     close: "閉じる",
+    saleNote:
+      "現金での払い戻しは、請求の誤りがあった場合を除き、できません。レッスン開始の6時間以上前にキャンセルすると、クレジットが戻ります。",
+    saleLink: "特定商取引法に基づく表記",
+    saleLinkTo: "/tokushoho",
     historyTitle: "クレジット履歴",
     historyEmpty: "まだクレジットを受け取っていません。",
     kinds: {
@@ -69,8 +77,8 @@ const copy = {
     expiredOn: "期限切れ",
     packages: {
       single: { name: "単発レッスン", desc: "1クレジット" },
-      pack5: { name: "5回パック", desc: "お得な5レッスン" },
-      pack10: { name: "10回パック", desc: "最もお得な10レッスン" },
+      pack5: { name: "5回コース", desc: "お得な5レッスン" },
+      pack10: { name: "10回コース", desc: "最もお得な10レッスン" },
     },
   },
 } as const;
@@ -136,6 +144,13 @@ export function CreditsPage({ lang }: { lang: Lang }) {
             );
           })}
         </div>
+
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          {t.saleNote}{" "}
+          <a href={t.saleLinkTo} className="underline underline-offset-2">
+            {t.saleLink}
+          </a>
+        </p>
 
         <section className="mt-10">
           <div className="section-label mb-3">{t.historyTitle}</div>

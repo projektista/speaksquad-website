@@ -47,6 +47,15 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                     className="space-y-4"
                     onSubmit={(e) => {
                       e.preventDefault();
+                      // No server sends the message yet: open the visitor's e-mail app
+                      // with everything filled in. (To be replaced when e-mail sending exists.)
+                      const f = new FormData(e.currentTarget);
+                      const name = String(f.get("name") ?? "");
+                      const email = String(f.get("email") ?? "");
+                      const subject = String(f.get("subject") ?? "").trim() || "SpeakSquad";
+                      const message = String(f.get("message") ?? "");
+                      const body = `${message}\n\n--\n${name}\n${email}`;
+                      window.location.href = `mailto:contact@speaksquad.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                       setSent(true);
                     }}
                   >
@@ -57,6 +66,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                       <input
                         required
                         className="mt-2 w-full rounded-[4px] border border-hair bg-bg2 px-3 py-2 font-mono-alt text-sm text-foreground outline-none focus:border-cyan"
+                        name="name"
                         placeholder={content.fields.namePlaceholder}
                       />
                     </label>
@@ -68,6 +78,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                         type="email"
                         required
                         className="mt-2 w-full rounded-[4px] border border-hair bg-bg2 px-3 py-2 font-mono-alt text-sm text-foreground outline-none focus:border-cyan"
+                        name="email"
                         placeholder={content.fields.emailPlaceholder}
                       />
                     </label>
@@ -77,6 +88,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                       </span>
                       <input
                         className="mt-2 w-full rounded-[4px] border border-hair bg-bg2 px-3 py-2 font-mono-alt text-sm text-foreground outline-none focus:border-cyan"
+                        name="subject"
                         placeholder={content.fields.subjectPlaceholder}
                       />
                     </label>
@@ -88,6 +100,7 @@ export function ContactPage({ content, lang }: { content: ContactContent; lang: 
                         required
                         rows={6}
                         className="mt-2 w-full resize-y rounded-[4px] border border-hair bg-bg2 px-3 py-2 font-mono-alt text-sm text-foreground outline-none focus:border-cyan"
+                        name="message"
                         placeholder={content.fields.messagePlaceholder}
                       />
                     </label>

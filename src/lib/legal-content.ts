@@ -42,7 +42,7 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
         "blocks": [
           {
             "t": "p",
-            "text": "SpeakSquad (\"nós\", \"nosso\", \"a plataforma\") é um serviço de aulas particulares de inglês ministradas através de jogos (Minecraft, Fortnite), operado por Hugo Correia (ウーゴ コヘイヤ), com sede no Japão. O endereço completo é informado a quem pedir, sem demora. Contato: contact@speaksquad.co."
+            "text": "SpeakSquad (\"nós\", \"nosso\", \"a plataforma\") é um serviço de aulas particulares de inglês ministradas através de jogos (Minecraft, Fortnite), operado por Hugo Correia (ウーゴ コヘイヤ), que mora no Japão. O endereço completo é informado a quem entrar em contato e pedir, sem demora. Contato: contact@speaksquad.co."
           },
           {
             "t": "p",
@@ -374,7 +374,7 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "Conexões protegidas por HTTPS/SSL em toda a plataforma"
               },
               {
-                "text": "Controle de acesso restrito aos dados (apenas Hugo, como operador único, tem acesso administrativo)"
+                "text": "Controle de acesso restrito aos dados (apenas Hugo Correia, como operador único, tem acesso administrativo)"
               }
             ]
           },
@@ -432,7 +432,7 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
         "blocks": [
           {
             "t": "p",
-            "text": "SpeakSquad（以下「当サービス」）は、ゲーム（MinecraftやFortnite）を使って、マンツーマンで英語を学ぶオンラインレッスンです。運営者はHugo Correia（ウーゴ コヘイヤ）、所在地は日本です。詳しい住所は、ご請求があった場合に遅滞なくお知らせします。"
+            "text": "SpeakSquad（以下「当サービス」）は、ゲーム（MinecraftやFortnite）を使って、マンツーマンで英語を学ぶオンラインレッスンです。運営者はHugo Correia（ウーゴ コヘイヤ）、居住地は日本です。詳しい住所につきましては、お問い合わせいただいた方へ速やかにお知らせいたします。"
           },
           {
             "t": "p",
@@ -479,7 +479,7 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "レッスンのチャットでやり取りしたメッセージ（各レッスンに紐づけて保存します）"
               },
               {
-                "text": "お支払い：当サービスは、クレジットカードの情報（番号、有効期限、セキュリティコード）や銀行口座の情報を取得せず、受け取らず、保存しません。お支払いはすべてStripeで直接行われます。Stripeは世界中で使われている決済サービスで、決済業界のセキュリティ基準（PCI DSS）のレベル1の認証を受けています。当サービスが保存するのは、購入の記録（パック、金額、日付）だけです。"
+                "text": "お支払い：当サービスは、クレジットカードの情報（番号、有効期限、セキュリティコード）や銀行口座の情報を取得せず、受け取らず、保存しません。お支払いはすべてStripeで直接行われます。Stripeは世界中で使われている決済サービスで、決済業界のセキュリティ基準（PCI DSS）のレベル1の認証を受けています。当サービスが保存するのは、購入の記録（コース、金額、日付）だけです。"
               }
             ]
           },
@@ -534,35 +534,35 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
             "rows": [
               [
                 "お名前、メールアドレス、パスワード（またはGoogleアカウントの情報）",
-                "アカウントの作成と保護"
+                "アカウントの作成と保護のため"
               ],
               [
                 "ゲームタグ、希望するゲーム",
-                "レッスンを一人ひとりに合わせること、講師との連絡"
+                "レッスンを一人ひとりに合わせるため、講師と連絡をとるため"
               ],
               [
                 "生徒の生年月日",
-                "話し方や教え方を年齢に合わせること"
+                "話し方や教え方を年齢に合わせるため"
               ],
               [
                 "興味のあること、英語を学ぶ目的",
-                "レッスンを一人ひとりに合わせること"
+                "レッスンを一人ひとりに合わせるため"
               ],
               [
                 "お支払いの情報（Stripe）",
-                "クレジットの購入手続き"
+                "クレジットの購入手続きのため"
               ],
               [
                 "レッスンの履歴、チャットのメッセージ",
-                "学習を続けやすくすること（学んだ内容の記録、前回の振り返り）"
+                "学習を続けやすくするため（学んだ内容の記録、前回の振り返り）"
               ],
               [
                 "技術的な情報",
-                "サービスの安全の確保、不正利用の防止"
+                "サービスの安全の確保、不正利用の防止のため"
               ],
               [
                 "contact@speaksquad.co に送られたメッセージ",
-                "お問い合わせへの回答"
+                "お問い合わせに回答するため"
               ]
             ]
           }
@@ -774,7 +774,7 @@ export const privacyContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "サイトの通信は、すべてHTTPS（SSL）で保護します。"
               },
               {
-                "text": "個人情報へのアクセスは制限しています。管理者として扱えるのは、運営者のHugoだけです。"
+                "text": "個人情報へのアクセスは制限しています。管理者として扱えるのは、運営者のHugo Correia（ウーゴ コヘイヤ）だけです。"
               }
             ]
           },
@@ -910,7 +910,7 @@ export const termsContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "As aulas são conduzidas dentro do jogo escolhido (Minecraft ou Fortnite) combinado com uma videochamada"
               },
               {
-                "text": "É responsabilidade do aluno/responsável ter, antes do horário agendado, o jogo instalado e atualizado, um computador ou console, um dispositivo com câmera para a videochamada, conexão estável à internet e, de preferência, um headset"
+                "text": "Pedimos que o aluno ou responsável providencie, antes do início da aula, o jogo instalado e atualizado, um computador ou console, um dispositivo com câmera para a videochamada, conexão estável à internet e, de preferência, um headset"
               },
               {
                 "text": "Se a aula não puder acontecer por problema técnico do lado do professor ou do SpeakSquad, a aula é remarcada ou o crédito é devolvido. Instabilidades do lado do aluno (como queda de internet) ou da ferramenta de videochamada, fora do nosso controle, não geram devolução automática, mas buscaremos remarcar a aula de boa-fé"
@@ -1146,7 +1146,7 @@ export const termsContent: Record<"pt" | "jp", LegalContent> = {
             "items": [
               "1回のレッスンは50分で、1クレジットを使います。",
               "レッスンは、選んだゲーム（MinecraftまたはFortnite）の中で、ビデオ通話をつなぎながら行います。",
-              "レッスンの開始時刻までに、次のものをそろえておくことは、生徒または保護者の方の責任です：インストールして更新済みのゲーム、パソコンまたはゲーム機、ビデオ通話用のカメラ付きの機器、安定したインターネット接続。ヘッドセットがあることが望ましいです。",
+              "レッスン開始までに、次のものを生徒または保護者の方にてご準備くださいますようお願いいたします：インストールして更新済みのゲーム、パソコンまたはゲーム機、ビデオ通話用のカメラ付きの機器、安定したインターネット接続。ヘッドセットがあることが望ましいです。",
               "講師側または運営者側の技術的な問題でレッスンができなかった場合は、レッスンを振り替えるか、クレジットを返却します。生徒側の問題（インターネットの切断など）や、運営者がコントロールできないビデオ通話ツールの問題の場合、自動的にはクレジットを返却しませんが、できる限りレッスンの振り替えに誠意をもって対応します。",
               "地震や台風などの自然災害、システム全体の障害、そのほか運営者がコントロールできない事情でレッスンができなくなった場合は、生徒（または保護者の方）と相談のうえ、レッスンを振り替えるか、クレジットを返却します。"
             ]
@@ -1401,7 +1401,7 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "Créditos são consumidos automaticamente no momento em que você confirma o agendamento de uma aula"
               },
               {
-                "text": "Os créditos mais próximos de expirar são consumidos primeiro (ordem FIFO), para evitar perda desnecessária"
+                "text": "Os créditos mais próximos de expirar são usados primeiro, para evitar perda desnecessária"
               }
             ]
           }
@@ -1433,7 +1433,7 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
             "t": "ul",
             "items": [
               {
-                "text": "Enviamos um lembrete por e-mail antes da aula, mas ele é uma cortesia: a responsabilidade de comparecer no horário agendado é do aluno/responsável, mesmo que o e-mail não seja recebido"
+                "text": "Enviamos um lembrete por e-mail antes da aula. Mesmo que o e-mail não chegue, pedimos que o aluno ou responsável confirme por conta própria a data e o horário da aula"
               },
               {
                 "text": "O professor não entra em contato ativo com o aluno para avisar ou chamar para a aula (por videochamada, chat ou qualquer outro canal) além desse lembrete"
@@ -1670,19 +1670,19 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
             ],
             "rows": [
               [
-                "単発",
+                "単発レッスン",
                 "2,800円",
                 "1回",
                 "20日間"
               ],
               [
-                "5回パック",
+                "5回コース",
                 "13,000円",
                 "5回",
                 "45日間"
               ],
               [
-                "10回パック",
+                "10回コース",
                 "24,000円",
                 "10回",
                 "90日間"
@@ -1746,7 +1746,7 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
                 "text": "クレジットは、レッスンの予約を確定した時点で、自動的に使われます。"
               },
               {
-                "text": "有効期限が近いクレジットから先に使われます（先入れ先出し）。無駄に失効することを防ぐためです。"
+                "text": "有効期限が近いクレジットから優先的に使用されます。無駄に失効することを防ぐためです。"
               }
             ]
           }
@@ -1778,7 +1778,7 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
             "t": "ul",
             "items": [
               {
-                "text": "レッスンの前に、リマインドのメールをお送りしますが、これはあくまでも心遣いです。メールが届かなかった場合でも、予約した時間に参加する責任は、生徒または保護者の方にあります。"
+                "text": "レッスン前にリマインドメールをお送りしますが、メールの未着等にかかわらず、レッスン日時はご自身でご確認くださいますようお願いいたします。"
               },
               {
                 "text": "講師は、このリマインド以外に、ビデオ通話、チャット、そのほかの方法で、生徒に連絡したり、レッスンに呼びかけたりすることはしません。"
@@ -1982,6 +1982,195 @@ export const purchaseTermsContent: Record<"pt" | "jp", LegalContent> = {
         ]
       }
     ]
+  }
+};
+
+export const tokushohoContent: Record<"pt" | "jp", LegalContent> = {
+  "pt": {
+    "metaTitle": "Informações do vendedor — SpeakSquad",
+    "metaDescription": "Quem vende e em que condições: informações do vendedor e condições de venda dos créditos do SpeakSquad (lei japonesa de transações comerciais).",
+    "sectionCode": "08",
+    "sectionLabel": "vendedor",
+    "title": "Informações do vendedor (Lei de Transações Comerciais Específicas do Japão)",
+    "updatedLabel": "Última atualização",
+    "updatedAt": "13 de dezembro de 2026",
+    "intro": [
+      {
+        "t": "p",
+        "text": "Esta página reúne as informações sobre o vendedor e as condições de venda dos créditos de aula do SpeakSquad, conforme a Lei de Transações Comerciais Específicas do Japão (特定商取引法)."
+      },
+      {
+        "t": "table",
+        "head": [
+          "Item",
+          "Informação"
+        ],
+        "rows": [
+          [
+            "Vendedor",
+            "Hugo Correia（ウーゴ コヘイヤ）（nome do negócio: SpeakSquad）"
+          ],
+          [
+            "Responsável",
+            "Hugo Correia（ウーゴ コヘイヤ）"
+          ],
+          [
+            "Endereço",
+            "Informado sem demora a quem pedir. O pedido deve ser feito por e-mail para contact@speaksquad.co"
+          ],
+          [
+            "Telefone",
+            "Informado sem demora a quem pedir. O pedido deve ser feito por e-mail para contact@speaksquad.co"
+          ],
+          [
+            "E-mail",
+            "contact@speaksquad.co"
+          ],
+          [
+            "Site",
+            "https://www.speaksquad.co"
+          ],
+          [
+            "Serviço",
+            "Aulas particulares de inglês, uma pessoa por vez, usando jogos (Minecraft, Fortnite) e uma ferramenta de videochamada"
+          ],
+          [
+            "Preço",
+            "Aula avulsa ¥2.800, Pacote 5 aulas ¥13.000, Pacote 10 aulas ¥24.000. O valor exibido é o total a pagar"
+          ],
+          [
+            "Custos além do preço",
+            "Nenhum. A conexão com a internet, as tarifas de comunicação e a compra dos jogos ficam por conta do cliente"
+          ],
+          [
+            "Forma de pagamento",
+            "Cartão de crédito (pagamento processado pelo Stripe)"
+          ],
+          [
+            "Momento do pagamento",
+            "O pagamento é confirmado no momento da compra"
+          ],
+          [
+            "Quando o serviço é prestado",
+            "Os créditos ficam disponíveis logo depois da confirmação do pagamento. A aula é dada no dia e horário reservados"
+          ],
+          [
+            "Validade dos créditos",
+            "A partir da data da compra: aula avulsa 20 dias, Pacote 5 aulas 45 dias, Pacote 10 aulas 90 dias. Créditos fora do prazo expiram"
+          ],
+          [
+            "Cancelamento, devolução e reembolso",
+            "Cancelando uma aula com 6 horas ou mais de antecedência, o crédito volta por inteiro. Com menos de 6 horas, ele não volta. Se o professor cancelar, o crédito volta e a validade ganha 30 dias. Créditos comprados não são reembolsados em dinheiro, exceto em caso de erro na cobrança. Na venda pela internet não existe, pela lei, o direito de desistir em 8 dias (クーリング・オフ). Mais detalhes nos [Termos de Compra de Créditos](/ptbr/purchase-terms)(/ptbr/purchase-terms)"
+          ],
+          [
+            "O que é preciso para as aulas",
+            "O jogo instalado e atualizado, um computador ou console, um dispositivo com câmera para a videochamada e conexão estável à internet (headset recomendado)"
+          ],
+          [
+            "Contato e horário de atendimento",
+            "Por e-mail, contact@speaksquad.co. Segunda a sexta, das 10h às 17h (horário do Japão)"
+          ]
+        ]
+      },
+      {
+        "t": "p",
+        "text": "Esta página existe em português e em japonês. Em caso de diferença, vale a versão em japonês."
+      }
+    ],
+    "sections": []
+  },
+  "jp": {
+    "metaTitle": "特定商取引法に基づく表記 — SpeakSquad",
+    "metaDescription": "SpeakSquadのクレジットの販売者情報と販売条件（特定商取引法に基づく表記）。",
+    "sectionCode": "08",
+    "sectionLabel": "tokushoho",
+    "title": "特定商取引法に基づく表記",
+    "updatedLabel": "最終更新",
+    "updatedAt": "2026年12月13日",
+    "intro": [
+      {
+        "t": "p",
+        "text": "このページは、特定商取引法に基づき、SpeakSquadのクレジット（レッスン回数券）の販売者情報と販売条件をご案内するものです。"
+      },
+      {
+        "t": "table",
+        "head": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "販売業者",
+            "Hugo Correia（ウーゴ コヘイヤ）（屋号：SpeakSquad）"
+          ],
+          [
+            "運営責任者",
+            "Hugo Correia（ウーゴ コヘイヤ）"
+          ],
+          [
+            "所在地",
+            "ご請求があった場合、遅滞なくお知らせします。ご請求は、メール contact@speaksquad.co までお送りください"
+          ],
+          [
+            "電話番号",
+            "ご請求があった場合、遅滞なくお知らせします。ご請求は、メール contact@speaksquad.co までお送りください"
+          ],
+          [
+            "メールアドレス",
+            "contact@speaksquad.co"
+          ],
+          [
+            "サイトURL",
+            "https://www.speaksquad.co"
+          ],
+          [
+            "サービスの内容",
+            "ゲーム（Minecraft、Fortnite）とビデオ通話ツールを使った、マンツーマンのオンライン英語レッスン"
+          ],
+          [
+            "販売価格",
+            "単発レッスン 2,800円、5回コース 13,000円、10回コース 24,000円。表示の金額が、お支払いいただく総額です"
+          ],
+          [
+            "販売価格以外の必要料金",
+            "ありません。インターネット接続料金、通信料金、ゲームの購入費用は、お客様のご負担です"
+          ],
+          [
+            "お支払い方法",
+            "クレジットカード（Stripeによる決済）"
+          ],
+          [
+            "お支払い時期",
+            "購入の手続きの時点で、決済が確定します"
+          ],
+          [
+            "サービスの提供時期",
+            "決済の確定後すぐに、クレジットをご利用いただけます。レッスンは、ご予約いただいた日時に提供します"
+          ],
+          [
+            "クレジットの有効期限",
+            "購入日から、単発レッスンは20日間、5回コースは45日間、10回コースは90日間です。有効期限を過ぎたクレジットは失効します"
+          ],
+          [
+            "申込みの撤回・キャンセル・返金",
+            "レッスンの開始の6時間以上前にキャンセルした場合は、クレジットが全額戻ります。6時間前を過ぎた場合は戻りません。講師の都合でレッスンがキャンセルされた場合は、クレジットを返却し、有効期限を30日間延長します。購入したクレジットの現金での払い戻しは、請求の誤りがあった場合を除き、できません。通信販売には、法律上のクーリング・オフ制度はありません。詳しくは[クレジット購入規約](/purchase-terms)(/purchase-terms)をご覧ください"
+          ],
+          [
+            "レッスンに必要なもの",
+            "インストール・更新済みのゲーム、パソコンまたはゲーム機、ビデオ通話用のカメラ付きの機器、安定したインターネット接続（ヘッドセット推奨）"
+          ],
+          [
+            "お問い合わせ・受付時間",
+            "メール contact@speaksquad.co。月曜日から金曜日の10時から17時（日本時間）"
+          ]
+        ]
+      },
+      {
+        "t": "p",
+        "text": "このページには日本語版とポルトガル語版があります。内容に違いがある場合は、日本語版が優先します。"
+      }
+    ],
+    "sections": []
   }
 };
 
