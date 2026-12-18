@@ -93,10 +93,7 @@ export function LoginPage({ content, lang }: { content: LoginContent; lang: Lang
             onChange={(e) => setPassword(e.target.value)}
           />
         </Field>
-        <div className="flex items-center justify-between font-mono-alt text-xs">
-          <label className="flex items-center gap-2 text-muted">
-            <input type="checkbox" className="accent-[color:var(--cyan)]" /> {content.remember}
-          </label>
+        <div className="flex items-center justify-end font-mono-alt text-xs">
           <a href="#" className="text-cyan hover:text-magenta">
             {content.forgot}
           </a>

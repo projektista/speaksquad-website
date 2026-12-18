@@ -145,7 +145,6 @@ export type LoginContent = {
   passwordPlaceholder: string;
   show: string;
   hide: string;
-  remember: string;
   forgot: string;
   submit: string;
   noAccount: string;
@@ -164,7 +163,6 @@ export const loginContent: Record<Lang, LoginContent> = {
     passwordPlaceholder: "••••••••",
     show: "mostrar",
     hide: "ocultar",
-    remember: "lembrar de mim",
     forgot: "esqueci a senha",
     submit: "Entrar",
     noAccount: "Não tem conta?",
@@ -181,7 +179,6 @@ export const loginContent: Record<Lang, LoginContent> = {
     passwordPlaceholder: "••••••••",
     show: "表示",
     hide: "非表示",
-    remember: "ログイン状態を保持",
     forgot: "パスワードを忘れた",
     submit: "ログイン",
     noAccount: "アカウントをお持ちでない方は",

@@ -171,7 +171,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.durationLabel}</div>
           <div>{lesson.duration_min}{t.minutes}</div>
         </div>
-        {teacher?.zoom_link && (
+        {lesson.status === "scheduled" && teacher?.zoom_link && (
           <a href={teacher.zoom_link} target="_blank" rel="noreferrer" className="btn-primary inline-flex">
             {t.openZoom}
           </a>
@@ -190,12 +190,14 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
         )}
       </div>
 
-      <div className="card-hair space-y-2 p-5">
-        <div className="section-label">
-          {t.remindersTitle}
+      {lesson.status === "scheduled" && (
+        <div className="card-hair space-y-2 p-5">
+          <div className="section-label">
+            {t.remindersTitle}
+          </div>
+          <p className="text-sm text-muted">{t.remindersText}</p>
         </div>
-        <p className="text-sm text-muted">{t.remindersText}</p>
-      </div>
+      )}
 
       <div className="card-hair space-y-3 p-5">
         {teacher && (
@@ -260,7 +262,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
             <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.durationLabel}</div>
             <div>{lesson.duration_min} {t.minutes}</div>
           </div>
-          {teacher?.zoom_link && (
+          {lesson.status === "scheduled" && teacher?.zoom_link && (
             <a href={teacher.zoom_link} target="_blank" rel="noreferrer" className="btn-primary inline-flex">
               {t.openZoom}
             </a>
