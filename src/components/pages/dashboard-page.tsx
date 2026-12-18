@@ -129,7 +129,10 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
               {lowCredits && <span className="badge-pulse">{content.lowCreditsAlert}</span>}
             </div>
             <div className={CARD_ACTION}>
-              <Link to={p("/credits")} className="btn-primary w-full">
+              <Link
+                to={p("/credits")}
+                className="btn-primary w-full !bg-[#9adbc0] hover:!bg-[#8ad3b5]"
+              >
                 {content.buyCreditsCta}
               </Link>
             </div>
