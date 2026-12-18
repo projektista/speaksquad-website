@@ -149,36 +149,38 @@ export function TeacherSchedulePage() {
     >
       <div className="mb-4 grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
         <button
-          className="btn-outline !py-2 text-xs whitespace-nowrap"
+          type="button"
+          className="btn-outline whitespace-nowrap"
           disabled={weekOffset <= 0}
           onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
         >
           ← Semana anterior
         </button>
         <button
-          className="btn-outline !py-2 text-xs whitespace-nowrap sm:order-3"
+          type="button"
+          className="btn-outline whitespace-nowrap sm:order-3"
           disabled={weekOffset >= maxOffset}
           onClick={() => setWeekOffset((w) => Math.min(maxOffset, w + 1))}
         >
           Próxima semana →
         </button>
-        <div className="col-span-2 text-center font-mono-alt text-sm text-muted sm:order-2 sm:col-span-1">
+        <div className="col-span-2 text-center font-display text-xl sm:order-2 sm:col-span-1">
           {fmtRange(weekStart, addDays(weekEnd, -1))}
         </div>
       </div>
 
       <div className="card-hair p-3 md:p-5">
         {loading && (
-          <div className="p-6 text-center text-sm text-muted">Carregando...</div>
+          <div className="p-6 text-center text-base text-muted" role="status">Carregando...</div>
         )}
 
         {!loading && loadError && (
-          <div className="p-6 text-center text-sm text-muted">
+          <div className="p-6 text-center text-base text-muted">
             <div>Não foi possível carregar os dados.</div>
             <button
               type="button"
               onClick={() => setAttempt((n) => n + 1)}
-              className="btn-outline mt-4 !py-1 !px-2 text-xs"
+              className="btn-outline mt-4"
             >
               Tentar de novo
             </button>
@@ -186,14 +188,14 @@ export function TeacherSchedulePage() {
         )}
 
         {!loading && !loadError && saveError && (
-          <div className="mb-3 text-center text-sm text-magenta" role="alert">
+          <div className="mb-3 text-center text-base text-magenta" role="alert">
             {saveError}
           </div>
         )}
 
         {!loading && !loadError && (
         <>
-        <div className="mb-3 flex flex-wrap gap-4 font-mono-alt text-[11px]">
+        <div className="mb-3 flex flex-wrap gap-4 text-sm">
           <span><span className="inline-block h-3 w-3 border border-[color:var(--cyan)] bg-[color:var(--cyan)]/30 align-middle" /> disponível</span>
           <span><span className="inline-block h-3 w-3 border border-[color:var(--violet)] bg-[color:var(--violet)]/30 align-middle" /> bloqueado</span>
           <span><span className="inline-block h-3 w-3 border border-[color:var(--magenta)] bg-[color:var(--magenta)]/40 align-middle" /> reservado</span>
@@ -212,12 +214,12 @@ export function TeacherSchedulePage() {
                   type="button"
                   onClick={() => setPickedDay(di)}
                   aria-pressed={active}
-                  className={`border-2 px-0.5 py-1.5 text-center font-mono-alt text-[11px] leading-tight transition-colors ${
+                  className={`border-2 px-0.5 py-1.5 text-center text-sm leading-tight transition-colors ${
                     active ? "border-ink bg-sky text-ink" : "border-hair bg-bg2 text-muted"
                   }`}
                 >
                   <span className="block font-bold">{DAYS[d.getDay()]}</span>
-                  <span className={`mt-0.5 block text-[10px] ${isToday && !active ? "text-cyan" : "opacity-80"}`}>
+                  <span className={`mt-0.5 block text-xs ${isToday && !active ? "text-cyan" : "opacity-80"}`}>
                     {fmtDay(d)}
                   </span>
                 </button>
@@ -242,8 +244,8 @@ export function TeacherSchedulePage() {
                     s !== "booked" && !isPast ? "active:scale-95" : ""
                   }`}
                 >
-                  <span className="text-[13px] font-bold">{String(hour).padStart(2, "0")}:00</span>
-                  <span className="text-[10px] opacity-80">{STATE_LABEL[s]}</span>
+                  <span className="text-base font-bold">{String(hour).padStart(2, "0")}:00</span>
+                  <span className="text-xs opacity-80">{STATE_LABEL[s]}</span>
                 </button>
               );
             })}
@@ -252,7 +254,7 @@ export function TeacherSchedulePage() {
 
         {/* Desktop: grade da semana. */}
         <div className="hidden overflow-hidden md:block">
-        <table className="w-full table-fixed border-collapse font-mono-alt text-[13px]">
+        <table className="w-full table-fixed border-collapse text-sm">
           <thead>
             <tr>
               {days.map((d, i) => {
@@ -260,10 +262,10 @@ export function TeacherSchedulePage() {
                 return (
                   <th
                     key={i}
-                    className={`whitespace-nowrap border-b border-hair p-1 text-[12px] sm:p-2 sm:text-[13px] ${isToday ? "text-cyan" : "text-muted"}`}
+                    className={`whitespace-nowrap border-b border-hair p-1 text-sm sm:p-2 ${isToday ? "text-cyan" : "text-muted"}`}
                   >
-                    <div>{DAYS[d.getDay()]}</div>
-                    <div className="text-[11px] opacity-80 sm:text-[12px]">{fmtDay(d)}</div>
+                    <div className="font-bold">{DAYS[d.getDay()]}</div>
+                    <div className="text-xs opacity-80">{fmtDay(d)}</div>
                   </th>
                 );
               })}
@@ -291,7 +293,7 @@ export function TeacherSchedulePage() {
                         }`}
                         aria-label={`${DAYS[day.getDay()]} ${fmtDay(day)} ${String(hour).padStart(2, "0")}:00`}
                       >
-                        <span className="text-[11px] sm:text-[13px]">
+                        <span className="text-sm">
                           {String(hour).padStart(2, "0")}:00
                         </span>
                       </button>

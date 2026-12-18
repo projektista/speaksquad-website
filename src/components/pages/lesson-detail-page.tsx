@@ -194,12 +194,12 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
         <div className="card-hair space-y-4 p-5">
           <h2 className={cardTitle}>{t.remindersTitle}</h2>
           <p className="text-base text-soft">{t.remindersText}</p>
-          <label className="flex w-fit cursor-pointer items-center gap-2 text-base font-bold text-ink">
+          <label className="flex w-fit cursor-pointer items-center gap-3 py-1 text-base font-bold text-ink">
             <input
               type="checkbox"
               checked={checked}
               onChange={(e) => setChecked(e.target.checked)}
-              className="h-5 w-5 accent-[color:var(--cyan)]"
+              className="h-6 w-6 flex-none accent-[color:var(--cyan)]"
             />
             {t.remindersChecked}
           </label>
@@ -317,7 +317,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                       finalizeLesson({ data: { lessonId: id, feedback, vocabulary: vocab } }),
                     )
                   }
-                  className="btn-primary !py-1 text-xs"
+                  className="btn-primary"
                 >
                   {t.finalize}
                 </button>
@@ -329,7 +329,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                       run: () => teacherCancelLesson({ data: { lessonId: id } }),
                     })
                   }
-                  className="btn-outline !py-1 text-xs"
+                  className="btn-outline"
                 >
                   {t.cancelMine}
                 </button>
@@ -341,7 +341,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                       run: () => teacherMarkNoShow({ data: { lessonId: id } }),
                     })
                   }
-                  className="btn-outline !py-1 text-xs border-magenta text-magenta"
+                  className="btn-outline border-magenta text-magenta"
                 >
                   {t.markNoShow}
                 </button>

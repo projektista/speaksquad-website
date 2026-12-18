@@ -126,17 +126,17 @@ function TeacherStudentDetailPage() {
       subtitle={data?.email || undefined}
     >
       <div className="mb-4">
-        <Link to="/teacher/students" className="font-mono-alt text-xs text-muted hover:text-cyan">
+        <Link to="/teacher/students" className="text-sm font-bold text-cyan hover:underline">
           ← voltar
         </Link>
       </div>
-      {err && <div className="card-hair p-4 text-magenta">{err}</div>}
-      {!data && !err && <div className="text-muted">carregando...</div>}
+      {err && <div className="card-hair p-4 text-base text-magenta" role="alert">{err}</div>}
+      {!data && !err && <div className="text-base text-muted" role="status">carregando...</div>}
       {data && (
         <div className="grid gap-6 md:grid-cols-3">
           <section className="card-hair p-4 md:col-span-1">
-            <div className="section-label mb-3">Resumo</div>
-            <dl className="space-y-2 text-sm">
+            <h2 className="card-title mb-3">Resumo</h2>
+            <dl className="space-y-2 text-base">
               <Info k="Disponíveis" v={String(data.summary.available ?? 0)} />
               <Info k="Reservados" v={String(data.summary.reserved ?? 0)} />
               <Info
@@ -156,7 +156,7 @@ function TeacherStudentDetailPage() {
           </section>
 
           <section className="card-hair p-4 md:col-span-2">
-            <div className="section-label mb-3">Conceder crédito manual</div>
+            <h2 className="card-title mb-3">Conceder crédito manual</h2>
             <form onSubmit={onGrant} className="space-y-3">
               <div className="grid gap-3 md:grid-cols-2">
                 <Field label="Quantidade">
@@ -191,13 +191,17 @@ function TeacherStudentDetailPage() {
                 <button type="submit" className="btn-primary" disabled={saving}>
                   {saving ? "..." : "Conceder"}
                 </button>
-                {flash && <span className="text-sm text-cyan">{flash}</span>}
+                {flash && (
+                  <span className="text-base font-bold text-cyan" role="status">
+                    {flash}
+                  </span>
+                )}
               </div>
             </form>
           </section>
 
           <section className="card-hair p-4 md:col-span-3">
-            <div className="section-label mb-3">Histórico de lotes</div>
+            <h2 className="card-title mb-3">Histórico de lotes</h2>
 
             {/* Celular: um lote por cartão, sem rolagem horizontal. */}
             {lotRows.length === 0 ? (
@@ -208,10 +212,10 @@ function TeacherStudentDetailPage() {
                   <div key={l.key} className="border-2 border-ink bg-bg p-4 text-sm">
                     <dl className="space-y-2">
                       <div className="flex items-center justify-between gap-3">
-                        <dt className="font-mono-alt text-xs text-muted">Status</dt>
+                        <dt className="text-sm text-muted">Status</dt>
                         <dd className="text-right">
                           {l.total > 1 ? (
-                            <span className="font-mono-alt text-xs text-muted">
+                            <span className="text-sm text-muted">
                               {l.used}/{l.total} usados
                             </span>
                           ) : (
@@ -220,19 +224,19 @@ function TeacherStudentDetailPage() {
                         </dd>
                       </div>
                       <div className="flex items-baseline justify-between gap-3">
-                        <dt className="font-mono-alt text-xs text-muted">Origem</dt>
+                        <dt className="text-sm text-muted">Origem</dt>
                         <dd className="break-words text-right">{LOT_SOURCE_LABEL[l.source] ?? l.source}</dd>
                       </div>
                       <div className="flex items-baseline justify-between gap-3">
-                        <dt className="font-mono-alt text-xs text-muted">Criado</dt>
+                        <dt className="text-sm text-muted">Criado</dt>
                         <dd>{new Date(l.created_at).toLocaleDateString("pt-BR")}</dd>
                       </div>
                       <div className="flex items-baseline justify-between gap-3">
-                        <dt className="font-mono-alt text-xs text-muted">Expira</dt>
+                        <dt className="text-sm text-muted">Expira</dt>
                         <dd>{new Date(l.expires_at).toLocaleDateString("pt-BR")}</dd>
                       </div>
                       <div className="border-t border-hair pt-2">
-                        <dt className="font-mono-alt text-xs text-muted">Nota</dt>
+                        <dt className="text-sm text-muted">Nota</dt>
                         <dd className="mt-1 break-words text-muted">{l.note ?? "—"}</dd>
                       </div>
                     </dl>
@@ -244,13 +248,13 @@ function TeacherStudentDetailPage() {
             {/* Desktop: tabela. */}
             <div className="hidden overflow-hidden md:block">
               <table className="w-full text-sm">
-                <thead className="bg-bg2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">
+                <thead className="border-b-2 border-hair text-muted">
                   <tr>
-                    <th className="px-3 py-2 text-left">Criado</th>
-                    <th className="px-3 py-2 text-left">Status</th>
-                    <th className="px-3 py-2 text-left">Origem</th>
-                    <th className="px-3 py-2 text-left">Expira</th>
-                    <th className="px-3 py-2 text-left">Nota</th>
+                    <th className="px-3 py-3 text-left font-bold">Criado</th>
+                    <th className="px-3 py-3 text-left font-bold">Status</th>
+                    <th className="px-3 py-3 text-left font-bold">Origem</th>
+                    <th className="px-3 py-3 text-left font-bold">Expira</th>
+                    <th className="px-3 py-3 text-left font-bold">Nota</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -261,7 +265,7 @@ function TeacherStudentDetailPage() {
                       </td>
                       <td className="px-3 py-2">
                         {l.total > 1 ? (
-                          <span className="font-mono-alt text-xs text-muted">
+                          <span className="text-sm text-muted">
                             {l.used}/{l.total} usados
                           </span>
                         ) : (
@@ -327,5 +331,5 @@ function StatusPill({ status }: { status: string }) {
           : status === "expired"
             ? "text-muted line-through"
             : "text-muted";
-  return <span className={`font-mono-alt text-xs ${cls}`}>{LOT_STATUS_LABEL[status] ?? status}</span>;
+  return <span className={`text-sm font-bold ${cls}`}>{LOT_STATUS_LABEL[status] ?? status}</span>;
 }

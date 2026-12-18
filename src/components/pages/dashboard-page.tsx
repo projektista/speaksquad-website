@@ -142,11 +142,15 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
 
       {/* Suggested slots card */}
       <Reveal delay={200}>
-        <div className="card-hair mt-8 p-5 md:p-6">
+        <div
+          className="card-hair mt-8 p-5 md:p-6"
+          role="region"
+          aria-labelledby="suggested-slots-title"
+        >
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
               <div className="section-label">{content.nextStepCode}</div>
-              <h2 className="mt-2 font-display text-2xl">{content.nextStepTitle}</h2>
+              <h2 id="suggested-slots-title" className="mt-2 font-display text-2xl">{content.nextStepTitle}</h2>
               <p className="mt-1 text-sm text-muted">
                 {suggestions.data?.pattern ? content.nextStepLead : content.nextStepLeadNew}
               </p>
@@ -160,20 +164,29 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
           </div>
 
           {suggestions.isLoading ? (
-            <div className="mt-5 flex items-center gap-2 font-mono-alt text-sm text-muted">
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-5 flex items-center gap-2 text-sm text-muted"
+            >
               <Spinner className="h-5 w-5" />{" "}
               {lang === "jp" ? "読み込み中…" : "Carregando…"}
             </div>
           ) : suggested.length === 0 ? (
-            <p className="mt-5 text-sm text-muted">{content.noSuggestedSlots}</p>
+            <p className="mt-5 text-base text-muted">{content.noSuggestedSlots}</p>
           ) : (
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {suggested.map((slot) => {
                 const fmt = formatDateTime(slot.starts_at, lang);
+                const label =
+                  lang === "jp"
+                    ? `${fmt.date} ${fmt.time} を予約`
+                    : `${fmt.date} ${fmt.time} — agendar aula`;
                 return (
                   <button
                     key={slot.id}
                     type="button"
+                    aria-label={label}
                     onClick={() => pickSlot(slot)}
                     className="btn-primary w-full"
                   >

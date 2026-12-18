@@ -121,41 +121,44 @@ export function CreditsPage({ lang }: { lang: Lang }) {
             const pkg = CREDIT_PACKAGES[code];
             const info = t.packages[code];
             return (
-              <Reveal key={code} delay={i * 80}>
+              <Reveal key={code} delay={i * 80} className="h-full">
                 <div className="card-hair flex h-full flex-col p-5">
                   <div className="section-label">{`0${i + 1}`}</div>
-                  <h3 className="mt-2 font-display text-xl">{info.name}</h3>
+                  <h3 className="mt-2 card-title">{info.name}</h3>
                   <p className="mt-1 text-sm text-muted">{info.desc}</p>
-                  <div className="mt-4 font-display text-3xl text-cyan">
+                  <div className="mt-4 font-display text-4xl text-cyan">
                     {formatJpy(pkg.amountJpy, lang)}
                   </div>
-                  <div className="mt-1 font-mono-alt text-xs text-muted">
+                  <div className="mt-1 text-sm text-muted">
                     {pkg.credits} {pkg.credits === 1 ? t.credit : t.credits} · {t.expires}{" "}
                     {pkg.expiryDays} {t.days}
                   </div>
-                  <button
-                    className="btn-primary mt-6 w-full"
-                    onClick={() => setActive(code)}
-                  >
-                    {t.buy}
-                  </button>
+                  <div className="mt-auto pt-5">
+                    <button
+                      type="button"
+                      className="btn-primary w-full"
+                      onClick={() => setActive(code)}
+                    >
+                      {t.buy}
+                    </button>
+                  </div>
                 </div>
               </Reveal>
             );
           })}
         </div>
 
-        <p className="mt-4 text-xs leading-relaxed text-muted">
+        <p className="mt-4 text-sm leading-relaxed text-muted">
           {t.saleNote}{" "}
-          <a href={t.saleLinkTo} className="underline underline-offset-2">
+          <a href={t.saleLinkTo} className="font-bold text-cyan underline underline-offset-2">
             {t.saleLink}
           </a>
         </p>
 
         <section className="mt-10">
-          <div className="section-label mb-3">{t.historyTitle}</div>
+          <h2 className="card-title mb-3">{t.historyTitle}</h2>
           {historyLoading ? null : !history || history.length === 0 ? (
-            <div className="card-hair p-5 text-sm text-muted">{t.historyEmpty}</div>
+            <div className="card-hair p-5 text-base text-muted">{t.historyEmpty}</div>
           ) : (
             <div className="grid gap-3">
               {history.map((e) => {
@@ -179,20 +182,20 @@ export function CreditsPage({ lang }: { lang: Lang }) {
                     className="card-hair flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <div className="font-display text-base">
+                      <div className="font-display text-lg">
                         {t.kinds[e.kind]}
                         {pkgName ? ` · ${pkgName}` : ""}
                         {e.amountJpy != null ? ` · ${formatJpy(e.amountJpy, lang)}` : ""}
                       </div>
-                      <div className="font-mono-alt text-xs text-muted">
+                      <div className="text-sm text-muted">
                         {dateFmt.format(new Date(e.at))}
                       </div>
                     </div>
                     <div className="sm:text-right">
-                      <div className="font-display text-lg text-cyan">
+                      <div className="font-display text-xl text-cyan">
                         +{e.total} {e.total === 1 ? t.credit : t.credits}
                       </div>
-                      <div className="font-mono-alt text-xs text-muted">{parts.join(" · ")}</div>
+                      <div className="text-sm text-muted">{parts.join(" · ")}</div>
                     </div>
                   </div>
                 );
@@ -207,15 +210,19 @@ export function CreditsPage({ lang }: { lang: Lang }) {
             onClick={() => setActive(null)}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.packages[active].name}
               className="card-hair mt-8 w-full max-w-2xl bg-background p-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between">
-                <div className="font-display text-lg">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 className="card-title">
                   {t.packages[active].name}
-                </div>
+                </h2>
                 <button
-                  className="btn-outline !py-1 !px-3 text-xs"
+                  type="button"
+                  className="btn-outline"
                   onClick={() => setActive(null)}
                 >
                   {t.close}

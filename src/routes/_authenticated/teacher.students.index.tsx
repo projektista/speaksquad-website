@@ -31,8 +31,8 @@ function TeacherStudentsPage() {
 
   return (
     <AppShell lang="pt" title="Alunos" subtitle="Gestão de alunos e créditos.">
-      {err && <div className="card-hair p-4 text-magenta">{err}</div>}
-      {!rows && !err && <div className="text-muted">carregando...</div>}
+      {err && <div className="card-hair p-4 text-base text-magenta" role="alert">{err}</div>}
+      {!rows && !err && <div className="text-base text-muted" role="status">carregando...</div>}
       {rows && (
         <div className="space-y-4">
           <input
@@ -54,13 +54,13 @@ function TeacherStudentsPage() {
                     {r.name || <span className="text-muted">—</span>}
                   </Link>
                   {r.profileComplete ? (
-                    <span className="shrink-0 text-xs text-cyan">completo</span>
+                    <span className="shrink-0 text-sm text-cyan">completo</span>
                   ) : (
-                    <span className="shrink-0 text-xs text-magenta">incompleto</span>
+                    <span className="shrink-0 text-sm text-magenta">incompleto</span>
                   )}
                 </div>
                 <div className="mt-1 break-all text-muted">{r.email || "—"}</div>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-hair pt-2 font-mono-alt text-xs">
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-hair pt-2 text-sm">
                   <span>
                     Créditos: <strong>{r.available}</strong>
                     {r.reserved > 0 && (
@@ -84,13 +84,13 @@ function TeacherStudentsPage() {
           {/* Desktop: tabela. */}
           <div className="card-hair hidden overflow-hidden md:block">
             <table className="w-full text-sm">
-              <thead className="bg-bg2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">
+              <thead className="border-b-2 border-hair text-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left">Nome</th>
-                  <th className="px-3 py-2 text-left">E-mail</th>
-                  <th className="px-3 py-2 text-right">Créditos</th>
-                  <th className="px-3 py-2 text-left">Última aula</th>
-                  <th className="px-3 py-2 text-left">Perfil</th>
+                  <th className="px-3 py-3 text-left font-bold">Nome</th>
+                  <th className="px-3 py-3 text-left font-bold">E-mail</th>
+                  <th className="px-3 py-3 text-right font-bold">Créditos</th>
+                  <th className="px-3 py-3 text-left font-bold">Última aula</th>
+                  <th className="px-3 py-3 text-left font-bold">Perfil</th>
                 </tr>
               </thead>
               <tbody>
@@ -106,10 +106,10 @@ function TeacherStudentsPage() {
                       </Link>
                     </td>
                     <td className="px-3 py-2 text-muted">{r.email || "—"}</td>
-                    <td className="px-3 py-2 text-right font-mono-alt">
+                    <td className="px-3 py-2 text-right">
                       {r.available}
                       {r.reserved > 0 && (
-                        <span className="ml-1 text-xs text-muted">
+                        <span className="ml-1 text-sm text-muted">
                           (+{r.reserved} res.)
                         </span>
                       )}
@@ -121,9 +121,9 @@ function TeacherStudentsPage() {
                     </td>
                     <td className="px-3 py-2">
                       {r.profileComplete ? (
-                        <span className="text-cyan text-xs">completo</span>
+                        <span className="text-sm text-cyan">completo</span>
                       ) : (
-                        <span className="text-magenta text-xs">incompleto</span>
+                        <span className="text-sm text-magenta">incompleto</span>
                       )}
                     </td>
                   </tr>

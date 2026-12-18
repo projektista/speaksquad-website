@@ -47,7 +47,7 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
 
   return (
     <AppShell lang={lang} title={content.title} subtitle={content.subtitle}>
-      <div className="mb-4 flex flex-wrap gap-2 font-mono-alt text-xs">
+      <div className="mb-4 flex flex-wrap gap-2">
         {(
           [
             ["upcoming", content.filterUpcoming],
@@ -57,12 +57,10 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
         ).map(([k, l]) => (
           <button
             key={k}
+            type="button"
+            aria-pressed={filter === k}
             onClick={() => setFilter(k)}
-            className={`rounded border px-3 py-1 transition-colors ${
-              filter === k
-                ? "border-cyan text-cyan bg-[color:var(--bg3)]"
-                : "border-hair text-muted hover:text-foreground"
-            }`}
+            className={`chip-filter ${filter === k ? "chip-filter-active" : ""}`}
           >
             {l}
           </button>
@@ -70,22 +68,22 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
       </div>
 
       {error && (
-        <div className="card-hair p-6 text-sm text-muted">
+        <div className="card-hair p-6 text-base text-muted">
           <div>{content.loadError}</div>
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="btn-outline mt-4 text-xs"
+            className="btn-outline mt-4"
           >
             {content.retry}
           </button>
         </div>
       )}
 
-      {!error && lessons === null && <div className="text-muted">...</div>}
+      {!error && lessons === null && <div className="text-base text-muted">...</div>}
 
       {!error && lessons && filtered.length === 0 && (
-        <div className="card-hair p-6 text-sm text-muted">
+        <div className="card-hair p-6 text-base text-muted">
           <div>{content.empty}</div>
           <Link to={p("/schedule")} className="btn-primary mt-4 inline-flex">
             {content.scheduleCta}
@@ -101,8 +99,8 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
                 to={p(`/lessons/${l.id}`)}
                 className="card-hair flex items-center justify-between p-4 transition-colors hover:border-cyan"
               >
-                <div>
-                  <div className="font-mono-alt text-xs text-muted">
+                <div className="min-w-0">
+                  <div className="font-display text-lg">
                     {new Date(l.scheduled_at).toLocaleString(locale, {
                       weekday: "short",
                       day: "2-digit",
@@ -112,14 +110,11 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
                       timeZone: "Asia/Tokyo",
                     })}
                   </div>
-                  <div className="mt-1 text-sm">
-                    <span className="capitalize">{l.mode}</span> ·{" "}
-                    <span className="text-muted">
-                      {content.statusLabels[l.status] ?? l.status}
-                    </span>
+                  <div className="mt-1 text-base text-muted">
+                    {content.statusLabels[l.status] ?? l.status}
                   </div>
                 </div>
-                <span className="font-mono-alt text-xs text-cyan">{content.open} →</span>
+                <span className="ml-3 shrink-0 text-base font-bold text-cyan">{content.open} →</span>
               </Link>
             </li>
           ))}

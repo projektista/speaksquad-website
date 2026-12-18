@@ -42,13 +42,15 @@ export function TeacherLessonsPage() {
 
   return (
     <AppShell lang="pt" title="Todas as aulas" subtitle="Últimas 200 aulas.">
-      <div className="mb-4 flex flex-wrap gap-2 font-mono-alt text-xs">
+      <div className="mb-4 flex flex-wrap gap-2">
         {["all", "scheduled", "completed", "student_cancelled", "teacher_cancelled", "no_show", "late_cancel"].map(
           (s) => (
             <button
               key={s}
+              type="button"
+              aria-pressed={filter === s}
               onClick={() => setFilter(s)}
-              className={`btn-outline !py-1 !px-2 ${filter === s ? "border-cyan text-cyan" : ""}`}
+              className={`chip-filter ${filter === s ? "chip-filter-active" : ""}`}
             >
               {s === "all" ? "Todas" : lessonStatusLabel(s, "pt")}
             </button>
@@ -57,16 +59,16 @@ export function TeacherLessonsPage() {
       </div>
 
       {loading && (
-        <div className="card-hair p-6 text-center text-sm text-muted">Carregando...</div>
+        <div className="card-hair p-6 text-center text-base text-muted" role="status">Carregando...</div>
       )}
 
       {error && (
-        <div className="card-hair p-6 text-center text-sm text-muted">
+        <div className="card-hair p-6 text-center text-base text-muted">
           <div>Não foi possível carregar os dados.</div>
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="btn-outline mt-4 !py-1 !px-2 text-xs"
+            className="btn-outline mt-4"
           >
             Tentar de novo
           </button>
@@ -78,19 +80,19 @@ export function TeacherLessonsPage() {
       {/* Celular: uma aula por cartão, sem rolagem horizontal. */}
       <ul className="space-y-3 md:hidden">
         {filtered.map((l) => (
-          <li key={l.id} className="card-hair p-4 font-mono-alt text-xs">
+          <li key={l.id} className="card-hair p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-sm font-bold text-foreground">{fmtLessonDate(l.scheduled_at)}</div>
-                <div className="mt-1 text-muted">
-                  <span className="capitalize">{l.mode}</span> · {lessonStatusLabel(l.status, "pt")}
+                <div className="font-display text-lg">{fmtLessonDate(l.scheduled_at)}</div>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base">
+                  {l.student_name && <span className="font-bold">{l.student_name}</span>}
+                  <span className="text-sm text-muted">· {lessonStatusLabel(l.status, "pt")}</span>
                 </div>
-                {l.student_name && <div className="mt-1 break-words text-muted">{l.student_name}</div>}
               </div>
               <Link
                 to="/ptbr/lessons/$id"
                 params={{ id: l.id }}
-                className="shrink-0 whitespace-nowrap text-cyan hover:underline"
+                className="shrink-0 whitespace-nowrap text-base font-bold text-cyan hover:underline"
               >
                 abrir →
               </Link>
@@ -98,31 +100,31 @@ export function TeacherLessonsPage() {
           </li>
         ))}
         {filtered.length === 0 && (
-          <li className="card-hair p-6 text-center text-sm text-muted">Nenhuma aula com esse filtro.</li>
+          <li className="card-hair p-6 text-center text-base text-muted">Nenhuma aula com esse filtro.</li>
         )}
       </ul>
 
       {/* Desktop: tabela. */}
       <div className="card-hair hidden overflow-hidden md:block">
-        <table className="w-full font-mono-alt text-xs">
+        <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-hair text-muted">
-              <th className="p-2 text-left">quando</th>
-              <th className="p-2 text-left">modo</th>
-              <th className="p-2 text-left">status</th>
-              <th className="p-2 text-left">aluno</th>
-              <th className="p-2 text-left"></th>
+            <tr className="border-b-2 border-hair text-muted">
+              <th className="p-3 text-left font-bold">Quando</th>
+              <th className="p-3 text-left font-bold">Aluno</th>
+              <th className="p-3 text-left font-bold">Status</th>
+              <th className="p-3 text-left font-bold">Modo</th>
+              <th className="p-3 text-left"></th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((l) => (
               <tr key={l.id} className="border-b border-hair last:border-0">
-                <td className="p-2">{fmtLessonDate(l.scheduled_at)}</td>
-                <td className="p-2 capitalize">{l.mode}</td>
-                <td className="p-2">{lessonStatusLabel(l.status, "pt")}</td>
-                <td className="p-2 text-muted">{l.student_name}</td>
-                <td className="p-2">
-                  <Link to="/ptbr/lessons/$id" params={{ id: l.id }} className="text-cyan hover:underline">
+                <td className="p-3 font-display text-lg">{fmtLessonDate(l.scheduled_at)}</td>
+                <td className="p-3 font-bold">{l.student_name}</td>
+                <td className="p-3 text-muted">{lessonStatusLabel(l.status, "pt")}</td>
+                <td className="p-3 capitalize text-muted">{l.mode}</td>
+                <td className="p-3">
+                  <Link to="/ptbr/lessons/$id" params={{ id: l.id }} className="font-bold text-cyan hover:underline">
                     abrir
                   </Link>
                 </td>

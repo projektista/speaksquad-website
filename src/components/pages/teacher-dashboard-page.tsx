@@ -73,8 +73,8 @@ function Section({
   onRetry?: () => void;
 }) {
   return (
-    <div className="card-hair card-lift p-4">
-      <div className="section-label mb-3">{title}</div>
+    <div className="card-hair card-lift p-5">
+      <h2 className="card-title mb-3">{title}</h2>
       {loading && (
         <div className="space-y-2" aria-busy="true" aria-live="polite">
           {[0, 1, 2].map((i) => (
@@ -92,16 +92,16 @@ function Section({
           className="flex flex-col items-start gap-3 rounded-[var(--radius)] border border-[color:var(--magenta)]/50 bg-[color:var(--magenta)]/10 p-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <div className="text-sm text-magenta">Não foi possível carregar esta seção.</div>
-            <div className="mt-1 font-mono-alt text-[11px] break-words text-muted">{error}</div>
+            <div className="text-base text-magenta">Não foi possível carregar esta seção.</div>
+            <div className="mt-1 text-sm break-words text-muted">{error}</div>
           </div>
-          <button type="button" onClick={onRetry} className="btn-outline press !py-2 text-xs">
+          <button type="button" onClick={onRetry} className="btn-outline">
             Tentar novamente
           </button>
         </div>
       )}
       {!loading && !error && (items?.length ?? 0) === 0 && (
-        <div className="text-sm text-muted">{empty}</div>
+        <div className="text-base text-muted">{empty}</div>
       )}
       <ul className="space-y-2">
         {!loading && !error &&

@@ -257,17 +257,19 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
         <div className="card-hair p-5">
           <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:justify-between sm:gap-3">
             <button
-              className="btn-outline whitespace-nowrap !py-1 text-xs"
+              type="button"
+              className="btn-outline whitespace-nowrap"
               disabled={weekOffset <= 0}
               onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
             >
               ← {lang === "jp" ? "前週" : "Semana anterior"}
             </button>
-            <div className="section-label order-last col-span-2 !text-center sm:order-none sm:col-span-1">
+            <div className="order-last col-span-2 text-center font-display text-xl sm:order-none sm:col-span-1">
               {rangeLabel}
             </div>
             <button
-              className="btn-outline whitespace-nowrap !py-1 text-xs"
+              type="button"
+              className="btn-outline whitespace-nowrap"
               disabled={weekOffset >= 13}
               onClick={() => setWeekOffset((w) => Math.min(13, w + 1))}
             >
@@ -286,12 +288,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                 <button
                   key={k}
                   type="button"
+                  aria-pressed={mode === k}
                   onClick={() => setMode(k)}
-                  className={`rounded-[4px] border px-3 py-2 font-mono-alt text-xs transition-colors ${
-                    mode === k
-                      ? "border-[color:var(--cyan)] bg-[color:var(--bg3)] text-cyan"
-                      : "border-hair text-muted hover:text-foreground"
-                  }`}
+                  className={`chip-filter ${mode === k ? "chip-filter-active" : ""}`}
                 >
                   {content.modes[k]}
                 </button>
@@ -303,13 +302,16 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
 
       <Reveal delay={160}>
         <div className="card-hair mt-6 p-5">
-          <div className="section-label">{content.slotsLabel}</div>
+          <h2 className="card-title">{content.slotsLabel}</h2>
           {slotsLoading ? (
-            <div className="mt-6 flex items-center justify-center gap-2 py-8 font-mono-alt text-sm text-muted">
+            <div
+              role="status"
+              className="mt-6 flex items-center justify-center gap-2 py-8 text-base text-muted"
+            >
               <Spinner className="h-5 w-5" /> {lang === "jp" ? "読み込み中…" : "Carregando…"}
             </div>
           ) : hours.length === 0 ? (
-            <p className="mt-4 font-mono-alt text-sm text-muted">{content.noSlots}</p>
+            <p className="mt-4 text-base text-muted">{content.noSlots}</p>
           ) : (
             <>
               {/* Celular: um cartão por dia, sem rolagem horizontal. */}
@@ -319,10 +321,10 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                   return (
                     <div key={di} className="border-2 border-ink bg-bg p-4">
                       <div className="flex items-baseline justify-between gap-2 border-b-2 border-border pb-2">
-                        <span className="font-display text-base text-foreground">
+                        <span className="font-display text-lg text-foreground">
                           {d.toLocaleDateString(locale, { weekday: "short" })}
                         </span>
-                        <span className="font-mono-alt text-xs text-muted">
+                        <span className="text-sm text-muted">
                           {d.toLocaleDateString(locale, { month: "short", day: "numeric" })}
                         </span>
                       </div>
@@ -343,7 +345,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                           })}
                         </div>
                       ) : (
-                        <p className="mt-2 font-mono-alt text-xs text-muted">{content.noSlots}</p>
+                        <p className="mt-2 text-sm text-muted">{content.noSlots}</p>
                       )}
                     </div>
                   );
@@ -355,9 +357,9 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                 <thead>
                   <tr>
                     {days.map((d, i) => (
-                      <th key={i} className="border-b border-hair p-1 text-center text-[12px] text-muted sm:p-2 sm:text-[13px]">
+                      <th key={i} className="border-b border-hair p-1 text-center text-sm text-muted sm:p-2">
                         <div>{d.toLocaleDateString(locale, { weekday: "short" })}</div>
-                        <div className="mt-1 font-display text-base text-foreground">{d.getDate()}</div>
+                        <div className="mt-1 font-display text-lg text-foreground">{d.getDate()}</div>
                       </th>
                     ))}
                   </tr>
@@ -373,7 +375,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                               <button
                                 type="button"
                                 onClick={() => setPickedSlot(s)}
-                                className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-xs text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95 sm:h-10 sm:text-sm"
+                                className="block h-9 w-full rounded-[4px] border border-hair font-mono-alt text-sm text-muted transition-all duration-200 hover:scale-[1.04] hover:border-[color:var(--cyan)] hover:bg-[color:var(--sky)] hover:text-cyan active:scale-95 sm:h-10"
                               >
                                 {String(h).padStart(2, "0")}:00
                               </button>
@@ -392,20 +394,26 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
         </div>
       </Reveal>
 
-      {err && !pickedSlot && <div className="mt-4 text-sm text-magenta">{err}</div>}
+      {err && !pickedSlot && <div className="mt-4 text-base text-magenta" role="alert">{err}</div>}
 
       {pickedSlot && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--ink)]/50 p-4"
           onClick={() => !busy && !bookedLessonId && !slotTaken && setPickedSlot(null)}
         >
-          <div className="card-hair w-full max-w-md bg-bg2 p-6" onClick={(e) => e.stopPropagation()}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={m.title}
+            className="card-hair w-full max-w-md bg-bg2 p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             {slotTaken ? (
               <>
-                <h2 className="font-display text-xl text-magenta">{m.slotTakenTitle}</h2>
-                <p className="mt-3 text-sm text-muted">{m.slotTakenBody}</p>
+                <h2 className="card-title text-magenta">{m.slotTakenTitle}</h2>
+                <p className="mt-3 text-base text-muted">{m.slotTakenBody}</p>
                 <div className="mt-6 flex justify-end">
-                  <button type="button" onClick={pickAnotherTime} className="btn-primary !py-2 text-xs">
+                  <button type="button" onClick={pickAnotherTime} className="btn-primary">
                     {m.pickAnother}
                   </button>
                 </div>
@@ -413,16 +421,16 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
             ) : bookedLessonId ? (
               <>
                 <div className="section-label">{lang === "jp" ? "予約完了" : "AULA CONFIRMADA"}</div>
-                <h2 className="mt-2 font-display text-xl text-cyan">✓ {m.successTitle}</h2>
-                <p className="mt-3 text-sm text-muted">{m.successBody}</p>
-                <p className="mt-2 font-mono-alt text-xs text-cyan">{m.successCredits(available)}</p>
+                <h2 className="card-title mt-2 text-cyan">✓ {m.successTitle}</h2>
+                <p className="mt-3 text-base text-muted">{m.successBody}</p>
+                <p className="mt-2 text-sm text-cyan">{m.successCredits(available)}</p>
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
-                  <button type="button" onClick={bookAnother} className="btn-outline !py-2 text-xs">
+                  <button type="button" onClick={bookAnother} className="btn-outline">
                     {m.bookAnother}
                   </button>
                   <button
                     type="button"
-                    className="btn-primary !py-2 text-xs"
+                    className="btn-primary"
                     onClick={() => {
                       const path = lang === "jp" ? `/lessons/${bookedLessonId}` : `/ptbr/lessons/${bookedLessonId}`;
                       navigate({ to: path });
@@ -435,7 +443,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
             ) : (
               <>
                 <div className="section-label">{m.title}</div>
-                <h2 className="mt-2 font-display text-xl">
+                <h2 className="card-title mt-2">
                   {new Date(pickedSlot.starts_at).toLocaleString(locale, {
                     weekday: "long",
                     day: "2-digit",
@@ -444,21 +452,21 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
                     minute: "2-digit",
                   })}
                 </h2>
-                <div className="mt-1 font-mono-alt text-xs text-muted">
+                <div className="mt-1 text-sm text-muted">
                   {content.modes[mode]} · 50 min
                 </div>
-                <p className="mt-3 text-sm">{m.p1}</p>
+                <p className="mt-3 text-base">{m.p1}</p>
                 <p className="mt-2 text-sm text-muted">{m.p2}</p>
-                {err && <div className="mt-3 text-sm text-magenta">{err}</div>}
-                <div className="mt-6 flex justify-end gap-2">
-                  <button type="button" disabled={busy} onClick={() => setPickedSlot(null)} className="btn-outline !py-2 text-xs">
+                {err && <div className="mt-3 text-base text-magenta" role="alert">{err}</div>}
+                <div className="mt-6 flex flex-wrap justify-end gap-2">
+                  <button type="button" disabled={busy} onClick={() => setPickedSlot(null)} className="btn-outline">
                     {m.cancel}
                   </button>
                   <button
                     type="button"
                     disabled={busy || available < 1}
                     onClick={confirmBooking}
-                    className="btn-primary !py-2 text-xs disabled:opacity-40"
+                    className="btn-primary disabled:opacity-40"
                   >
                     {busy ? (
                       <span className="flex items-center justify-center gap-2">
@@ -479,13 +487,18 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
 
       {needsProfile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--ink)]/50 p-4">
-          <div className="card-hair w-full max-w-md bg-bg2 p-6">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={pc.title}
+            className="card-hair w-full max-w-md bg-bg2 p-6"
+          >
             <div className="section-label">{pc.title}</div>
-            <p className="mt-3 text-sm text-muted">{pc.body}</p>
-            <div className="mt-6 flex justify-end gap-2">
+            <p className="mt-3 text-base text-muted">{pc.body}</p>
+            <div className="mt-6 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
-                className="btn-outline !py-2 text-xs"
+                className="btn-outline"
                 onClick={() => {
                   sessionStorage.removeItem(PENDING_KEY);
                   setNeedsProfile(false);
@@ -495,7 +508,7 @@ export function SchedulePage({ content, lang }: { content: ScheduleContent; lang
               </button>
               <button
                 type="button"
-                className="btn-primary !py-2 text-xs"
+                className="btn-primary"
                 onClick={() => navigate({ to: completeProfileTo })}
               >
                 {pc.go}

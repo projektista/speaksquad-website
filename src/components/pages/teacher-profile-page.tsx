@@ -79,7 +79,7 @@ export function TeacherProfilePage() {
               onChange={(e) => setZoom(e.target.value)}
             />
           </Field>
-          <p className="font-mono-alt text-[11px] text-muted">
+          <p className="text-sm text-muted">
             Este link fixo é usado como sala de todas as suas aulas.
           </p>
           <Field label="Idioma preferido">
@@ -92,14 +92,20 @@ export function TeacherProfilePage() {
               <option value="pt">Português</option>
             </select>
           </Field>
-          <p className="font-mono-alt text-[11px] text-muted">
+          <p className="text-sm text-muted">
             Define em qual idioma você vê as páginas do site depois de entrar (o painel do
             professor permanece em português). Só é aplicado ao salvar.
           </p>
-          <button type="submit" disabled={saving} className="btn-primary">
-            {saving ? "..." : "Salvar"}
-          </button>
-          {saved && <span className="ml-3 text-cyan">✓ salvo</span>}
+          <div className="flex items-center gap-3">
+            <button type="submit" disabled={saving} className="btn-primary">
+              {saving ? "..." : "Salvar"}
+            </button>
+            {saved && (
+              <span className="text-base font-bold text-cyan" role="status">
+                ✓ salvo
+              </span>
+            )}
+          </div>
         </form>
       )}
     </AppShell>
