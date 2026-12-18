@@ -14,12 +14,26 @@ type Lesson = {
 export function LessonsListPage({ content, lang }: { content: LessonsListContent; lang: Lang }) {
   const p = (path: string) => (lang === "jp" ? path : `/ptbr${path}`);
   const [lessons, setLessons] = useState<Lesson[] | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState<"all" | "upcoming" | "past">("upcoming");
   const locale = lang === "jp" ? "ja-JP" : "pt-BR";
 
   useEffect(() => {
-    getMyLessons().then((rows) => setLessons(rows as Lesson[]));
-  }, []);
+    let cancelled = false;
+    setLessons(null);
+    setError(false);
+    getMyLessons()
+      .then((rows) => {
+        if (!cancelled) setLessons(rows as Lesson[]);
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
 
   const filtered = useMemo(() => {
     if (!lessons) return [];
@@ -55,9 +69,22 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
         ))}
       </div>
 
-      {lessons === null && <div className="text-muted">...</div>}
+      {error && (
+        <div className="card-hair p-6 text-sm text-muted">
+          <div>{content.loadError}</div>
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className="btn-outline mt-4 text-xs"
+          >
+            {content.retry}
+          </button>
+        </div>
+      )}
 
-      {lessons && filtered.length === 0 && (
+      {!error && lessons === null && <div className="text-muted">...</div>}
+
+      {!error && lessons && filtered.length === 0 && (
         <div className="card-hair p-6 text-sm text-muted">
           <div>{content.empty}</div>
           <Link to={p("/schedule")} className="btn-primary mt-4 inline-flex">
@@ -66,7 +93,7 @@ export function LessonsListPage({ content, lang }: { content: LessonsListContent
         </div>
       )}
 
-      {filtered.length > 0 && (
+      {!error && filtered.length > 0 && (
         <ul className="space-y-2">
           {filtered.map((l) => (
             <li key={l.id}>

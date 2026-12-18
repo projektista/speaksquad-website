@@ -15,14 +15,30 @@ function fmtLessonDate(iso: string) {
 }
 
 export function TeacherLessonsPage() {
-  const [lessons, setLessons] = useState<any[]>([]);
+  const [lessons, setLessons] = useState<any[] | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState<string>("all");
 
   useEffect(() => {
-    getTeacherAllLessons().then(setLessons);
-  }, []);
+    let cancelled = false;
+    setLessons(null);
+    setError(false);
+    getTeacherAllLessons()
+      .then((rows) => {
+        if (!cancelled) setLessons(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
 
-  const filtered = filter === "all" ? lessons : lessons.filter((l) => l.status === filter);
+  const loading = lessons === null && !error;
+  const loaded = lessons ?? [];
+  const filtered = filter === "all" ? loaded : loaded.filter((l) => l.status === filter);
 
   return (
     <AppShell lang="pt" title="Todas as aulas" subtitle="Histórico completo.">
@@ -40,6 +56,25 @@ export function TeacherLessonsPage() {
         )}
       </div>
 
+      {loading && (
+        <div className="card-hair p-6 text-center text-sm text-muted">Carregando...</div>
+      )}
+
+      {error && (
+        <div className="card-hair p-6 text-center text-sm text-muted">
+          <div>Não foi possível carregar os dados.</div>
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className="btn-outline mt-4 !py-1 !px-2 text-xs"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && (
+      <>
       {/* Celular: uma aula por cartão, sem rolagem horizontal. */}
       <ul className="space-y-3 md:hidden">
         {filtered.map((l) => (
@@ -103,6 +138,8 @@ export function TeacherLessonsPage() {
           </tbody>
         </table>
       </div>
+      </>
+      )}
     </AppShell>
   );
 }

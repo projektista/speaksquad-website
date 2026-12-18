@@ -524,6 +524,8 @@ export type LessonsListContent = {
   filterUpcoming: string;
   filterPast: string;
   open: string;
+  loadError: string;
+  retry: string;
   statusLabels: Record<string, string>;
 };
 
@@ -573,6 +575,8 @@ export const lessonsListContent: Record<Lang, LessonsListContent> = {
     filterUpcoming: "Próximas",
     filterPast: "Anteriores",
     open: "Abrir",
+    loadError: "Não foi possível carregar as aulas.",
+    retry: "Tentar de novo",
     statusLabels: lessonStatusLabels.pt,
   },
   jp: {
@@ -585,6 +589,8 @@ export const lessonsListContent: Record<Lang, LessonsListContent> = {
     filterUpcoming: "今後",
     filterPast: "過去",
     open: "開く",
+    loadError: "読み込めませんでした。もう一度お試しください。",
+    retry: "再読み込み",
     statusLabels: lessonStatusLabels.jp,
   },
 };

@@ -61,6 +61,10 @@ export function TeacherSchedulePage() {
   const [slotMap, setSlotMap] = useState<Record<string, "available" | "blocked">>({});
   const [bookedSet, setBookedSet] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   // Celular: um dia por vez, com os horários em grade de 3 colunas.
   // Sem escolha manual, abre no dia de hoje (ou no domingo, em outra semana).
@@ -84,9 +88,25 @@ export function TeacherSchedulePage() {
   }
 
   useEffect(() => {
-    refresh().catch(() => {});
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
+    setSaveError(null);
+    refresh()
+      .then(() => {
+        if (!cancelled) setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError(true);
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weekOffset]);
+  }, [weekOffset, attempt]);
 
   function cellState(day: Date, hour: number): State {
     const iso = toIso(day, hour);
@@ -97,13 +117,22 @@ export function TeacherSchedulePage() {
   async function toggle(day: Date, hour: number) {
     const iso = toIso(day, hour);
     const cur = cellState(day, hour);
+    if (loading || loadError) return;
     if (cur === "booked") return;
     if (new Date(iso).getTime() <= Date.now()) return;
     const next = nextState(cur) as "off" | "available" | "blocked";
     setBusy(iso);
+    setSaveError(null);
     try {
       await setSlot({ data: { starts_at: iso, state: next } });
       await refresh();
+    } catch {
+      setSaveError("Não foi possível salvar o horário. Tente de novo.");
+      try {
+        await refresh();
+      } catch {
+        setLoadError(true);
+      }
     } finally {
       setBusy(null);
     }
@@ -139,6 +168,31 @@ export function TeacherSchedulePage() {
       </div>
 
       <div className="card-hair p-3 md:p-5">
+        {loading && (
+          <div className="p-6 text-center text-sm text-muted">Carregando...</div>
+        )}
+
+        {!loading && loadError && (
+          <div className="p-6 text-center text-sm text-muted">
+            <div>Não foi possível carregar os dados.</div>
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="btn-outline mt-4 !py-1 !px-2 text-xs"
+            >
+              Tentar de novo
+            </button>
+          </div>
+        )}
+
+        {!loading && !loadError && saveError && (
+          <div className="mb-3 text-center text-sm text-magenta" role="alert">
+            {saveError}
+          </div>
+        )}
+
+        {!loading && !loadError && (
+        <>
         <div className="mb-3 flex flex-wrap gap-4 font-mono-alt text-[11px]">
           <span><span className="inline-block h-3 w-3 border border-[color:var(--cyan)] bg-[color:var(--cyan)]/30 align-middle" /> disponível</span>
           <span><span className="inline-block h-3 w-3 border border-[color:var(--violet)] bg-[color:var(--violet)]/30 align-middle" /> bloqueado</span>
@@ -179,7 +233,7 @@ export function TeacherSchedulePage() {
                 <button
                   key={hour}
                   type="button"
-                  disabled={busy === iso || s === "booked" || isPast}
+                  disabled={loading || loadError || busy === iso || s === "booked" || isPast}
                   onClick={() => toggle(mobileDate, hour)}
                   aria-label={`${DAYS[mobileDate.getDay()]} ${fmtDay(mobileDate)} ${String(hour).padStart(2, "0")}:00`}
                   className={`flex min-h-12 flex-col items-center justify-center border-2 px-1 py-1.5 font-mono-alt leading-tight transition-colors disabled:cursor-not-allowed ${stateColor(s)} ${
@@ -226,7 +280,7 @@ export function TeacherSchedulePage() {
                     <td key={di} className="border-b border-hair p-1">
                       <button
                         type="button"
-                        disabled={busy === iso || s === "booked" || isPast}
+                        disabled={loading || loadError || busy === iso || s === "booked" || isPast}
                         onClick={() => toggle(day, hour)}
                         className={`block h-9 w-full border transition-all duration-200 sm:h-10 ${stateColor(s)} ${
                           busy === iso ? "opacity-50" : ""
@@ -249,6 +303,8 @@ export function TeacherSchedulePage() {
           </tbody>
         </table>
         </div>
+        </>
+        )}
       </div>
     </AppShell>
   );
