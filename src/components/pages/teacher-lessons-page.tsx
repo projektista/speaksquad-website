@@ -41,7 +41,7 @@ export function TeacherLessonsPage() {
   const filtered = filter === "all" ? loaded : loaded.filter((l) => l.status === filter);
 
   return (
-    <AppShell lang="pt" title="Todas as aulas" subtitle="Histórico completo.">
+    <AppShell lang="pt" title="Todas as aulas" subtitle="Últimas 200 aulas.">
       <div className="mb-4 flex flex-wrap gap-2 font-mono-alt text-xs">
         {["all", "scheduled", "completed", "student_cancelled", "teacher_cancelled", "no_show", "late_cancel"].map(
           (s) => (

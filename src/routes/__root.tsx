@@ -158,8 +158,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useSiteLang();
   return (
-    <html lang="ja">
+    <html lang={lang === "pt" ? "pt-BR" : "ja"}>
       <head>
         <HeadContent />
       </head>

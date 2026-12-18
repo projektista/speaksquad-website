@@ -41,6 +41,28 @@ async function resolveOrCreateCustomer(
   return created.id;
 }
 
+const ALLOWED_RETURN_ORIGINS = [
+  "https://www.speaksquad.co",
+  "https://speaksquad.co",
+  "https://speaksquad.vercel.app",
+];
+
+function isAllowedReturnUrl(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  const originOk =
+    ALLOWED_RETURN_ORIGINS.includes(url.origin) ||
+    (process.env.NODE_ENV !== "production" &&
+      url.protocol === "http:" &&
+      url.hostname === "localhost");
+  if (!originOk) return false;
+  return url.pathname.startsWith("/checkout/return") || url.pathname.startsWith("/ptbr/checkout/return");
+}
+
 export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: {
@@ -49,6 +71,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     environment?: StripeEnv;
   }) => {
     if (!CREDIT_PACKAGES[data.packageCode]) throw new Error("Invalid package");
+    if (!isAllowedReturnUrl(data.returnUrl)) throw new Error("Invalid returnUrl");
     return data;
   })
   .handler(async ({ data, context }): Promise<CheckoutResult> => {
