@@ -20,7 +20,7 @@ function addDays(d: Date, n: number) {
 
 type Slot = { id: string; starts_at: string; teacher_id: string };
 
-const PENDING_KEY = "speaksquad_pending_booking";
+export const PENDING_KEY = "speaksquad_pending_booking";
 export type PendingBooking = { slot: Slot; mode: "minecraft" | "fortnite" };
 
 export function SchedulePage({ content, lang }: { content: ScheduleContent; lang: Lang }) {

@@ -375,6 +375,8 @@ export type DashboardContent = {
   nextStepCode: string;
   nextStepTitle: string;
   nextStepLead: string;
+  nextStepLeadNew: string;
+  noSuggestedSlots: string;
   scheduleCta: string;
   noNextLesson: string;
   noNextLessonTitle: string;
@@ -408,10 +410,12 @@ export const dashboardContent: Record<Lang, DashboardContent> = {
     scheduleNowCta: "Agendar agora",
     totalLabel: "Total de aulas",
     history: "Histórico",
-    nextStepCode: "Próximo passo",
-    nextStepTitle: "Pronto para agendar sua próxima aula?",
-    nextStepLead: "Escolha um horário aberto pelo Hugo esta semana.",
-    scheduleCta: "Agendar aula",
+    nextStepCode: "Horários sugeridos",
+    nextStepTitle: "Sugestões para sua próxima aula",
+    nextStepLead: "Baseado nos horários que você costuma agendar.",
+    nextStepLeadNew: "Horários abertos pelo Hugo nos próximos dias.",
+    noSuggestedSlots: "Nenhum horário aberto nos próximos dias.",
+    scheduleCta: "Ver agenda completa",
     noNextLesson: "Nenhuma aula agendada",
     noNextLessonTitle: "Nenhuma aula agendada",
     noNextLessonLead: "Escolha um horário e agende sua próxima aula.",
@@ -442,10 +446,12 @@ export const dashboardContent: Record<Lang, DashboardContent> = {
     scheduleNowCta: "今すぐ予約",
     totalLabel: "合計レッスン数",
     history: "履歴",
-    nextStepCode: "次のステップ",
-    nextStepTitle: "次のレッスンを予約しますか?",
-    nextStepLead: "今週の空き時間からお選びください。",
-    scheduleCta: "レッスンを予約",
+    nextStepCode: "おすすめの空き時間",
+    nextStepTitle: "次のレッスンのおすすめ時間",
+    nextStepLead: "いつもの予約パターンに合わせた時間です。",
+    nextStepLeadNew: "Hugo先生の空き時間からお選びください。",
+    noSuggestedSlots: "近日の空き時間はありません。",
+    scheduleCta: "予約カレンダーを見る",
     noNextLesson: "予約されたレッスンはありません",
     noNextLessonTitle: "予約されたレッスンはありません",
     noNextLessonLead: "空き時間を選んで次のレッスンを予約しましょう。",

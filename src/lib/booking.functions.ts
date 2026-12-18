@@ -334,6 +334,86 @@ export const getAvailableSlotsRange = createServerFn({ method: "POST" })
     return slots as Array<{ id: string; starts_at: string; teacher_id: string; status: string }>;
   });
 
+export type SuggestedSlot = { id: string; starts_at: string; teacher_id: string };
+
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+function jstWeekdayHour(iso: string): { weekday: number; hour: number } {
+  const d = new Date(new Date(iso).getTime() + JST_OFFSET_MS);
+  return { weekday: d.getUTCDay(), hour: d.getUTCHours() };
+}
+
+/**
+ * Suggests up to 3 open slots for the current student. Students with a
+ * booking pattern get slots that match their usual weekday/hour; students
+ * without enough history get the next open slots from the teacher's agenda.
+ */
+export const getSuggestedSlots = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ slots: SuggestedSlot[]; pattern: boolean }> => {
+    const { supabase, userId } = context;
+    const now = new Date();
+    const from = now.toISOString();
+    const to = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+    const [historyRes, slotsRes, takenRes] = await Promise.all([
+      supabase
+        .from("lessons")
+        .select("scheduled_at")
+        .eq("student_id", userId)
+        .order("scheduled_at", { ascending: false })
+        .limit(200),
+      supabase
+        .from("teacher_availability_slots")
+        .select("id, starts_at, teacher_id")
+        .eq("status", "available")
+        .gte("starts_at", from)
+        .lt("starts_at", to)
+        .order("starts_at", { ascending: true })
+        .limit(300),
+      supabaseAdmin
+        .from("lessons")
+        .select("scheduled_at")
+        .in("status", ["scheduled"])
+        .gte("scheduled_at", from)
+        .lt("scheduled_at", to),
+    ]);
+
+    const taken = new Set((takenRes.data ?? []).map((l) => l.scheduled_at));
+    const available = ((slotsRes.data ?? []) as SuggestedSlot[]).filter(
+      (s) => !taken.has(s.starts_at),
+    );
+    const history = historyRes.data ?? [];
+
+    if (history.length < 3) {
+      return { slots: available.slice(0, 3), pattern: false };
+    }
+
+    const weekdayCounts = new Map<number, number>();
+    const hourCounts = new Map<number, number>();
+    for (const h of history) {
+      const { weekday, hour } = jstWeekdayHour(h.scheduled_at);
+      weekdayCounts.set(weekday, (weekdayCounts.get(weekday) ?? 0) + 1);
+      hourCounts.set(hour, (hourCounts.get(hour) ?? 0) + 1);
+    }
+
+    const scored = available.map((slot) => {
+      const { weekday, hour } = jstWeekdayHour(slot.starts_at);
+      const wd = weekdayCounts.get(weekday) ?? 0;
+      const hr = hourCounts.get(hour) ?? 0;
+      const near = (hourCounts.get(hour - 1) ?? 0) + (hourCounts.get(hour + 1) ?? 0);
+      return { slot, score: wd * 3 + hr * 3 + near };
+    });
+    scored.sort(
+      (a, b) => b.score - a.score || a.slot.starts_at.localeCompare(b.slot.starts_at),
+    );
+    const slots = scored
+      .slice(0, 3)
+      .map((x) => x.slot)
+      .sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    return { slots, pattern: true };
+  });
+
 /**
  * Books a lesson at a specific available slot. Reserves 1 credit (FIFO).
  */
