@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ location }) => {
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) {
-      throw redirect({ to: "/login" });
+      throw redirect({ to: location.pathname.startsWith("/ptbr") ? "/ptbr/login" : "/login" });
     }
 
     const path = location.pathname;
@@ -19,6 +19,10 @@ export const Route = createFileRoute("/_authenticated")({
     // Student-only areas: staff (teacher/admin) never belong here.
     const studentOnly = ["/dashboard", "/schedule", "/credits"];
     const bare = path.startsWith("/ptbr") ? path.slice("/ptbr".length) : path;
+    // Teacher panel is staff-only.
+    if (!isStaff && bare.startsWith("/teacher")) {
+      throw redirect({ to: path.startsWith("/ptbr") ? "/ptbr/dashboard" : "/dashboard" });
+    }
     if (isStaff && studentOnly.includes(bare)) {
       throw redirect({ to: "/teacher/dashboard" });
     }
