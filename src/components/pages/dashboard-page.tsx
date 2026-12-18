@@ -76,8 +76,7 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
             {next && nextFmt ? (
               <>
                 <div className={CARD_TITLE}>{nextFmt.date}</div>
-                <div className="font-mono-alt text-sm text-cyan">{nextFmt.time} JST</div>
-                <div className="mt-1 font-mono-alt text-sm text-muted capitalize">{next.mode}</div>
+                <div className="font-mono-alt text-sm text-cyan">{nextFmt.time}</div>
                 <div className={CARD_ACTION}>
                   <Link to={p(`/lessons/${next.id}`)} className="btn-primary w-full">
                     {content.viewLessonDetailsCta}
@@ -176,7 +175,7 @@ export function DashboardPage({ content, lang }: { content: DashboardContent; la
                     className="btn-primary w-full"
                   >
                     <span>
-                      {fmt.date} · {fmt.time} JST
+                      {fmt.date} · {fmt.time}
                     </span>
                   </button>
                 );
