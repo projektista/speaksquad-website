@@ -163,12 +163,7 @@ function Fluxo({ content }: { content: LandingContent }) {
           {fluxo.items.map((it, i) => (
             <Reveal key={it.t} delay={i * 80}>
               <div className="card-hair h-full p-5">
-                <div className="inline-flex h-14 w-16 items-center justify-center border-[3px] border-ink bg-lav text-center font-display text-sm leading-tight">
-                  {fluxo.partWord}
-                  <br />
-                  {i + 1}
-                </div>
-                <h3 className="mt-3 font-display text-xl">{it.t}</h3>
+                <h3 className="font-display text-xl">{it.t}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{it.d}</p>
               </div>
             </Reveal>
