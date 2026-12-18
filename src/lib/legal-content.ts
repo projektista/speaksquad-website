@@ -2060,7 +2060,7 @@ export const tokushohoContent: Record<"pt" | "jp", LegalContent> = {
           ],
           [
             "Cancelamento, devolução e reembolso",
-            "Cancelando uma aula com 6 horas ou mais de antecedência, o crédito volta por inteiro. Com menos de 6 horas, ele não volta. Se o professor cancelar, o crédito volta e a validade ganha 30 dias. Créditos comprados não são reembolsados em dinheiro, exceto em caso de erro na cobrança. Na venda pela internet não existe, pela lei, o direito de desistir em 8 dias (クーリング・オフ). Mais detalhes nos [Termos de Compra de Créditos](/ptbr/purchase-terms)(/ptbr/purchase-terms)"
+            "Cancelando uma aula com 6 horas ou mais de antecedência, o crédito volta por inteiro. Com menos de 6 horas, ele não volta. Se o professor cancelar, o crédito volta e a validade ganha 30 dias. Créditos comprados não são reembolsados em dinheiro, exceto em caso de erro na cobrança. Na venda pela internet não existe, pela lei, o direito de desistir em 8 dias (クーリング・オフ). Mais detalhes nos [Termos de Compra de Créditos](/ptbr/purchase-terms)"
           ],
           [
             "O que é preciso para as aulas",
@@ -2153,7 +2153,7 @@ export const tokushohoContent: Record<"pt" | "jp", LegalContent> = {
           ],
           [
             "申込みの撤回・キャンセル・返金",
-            "レッスンの開始の6時間以上前にキャンセルした場合は、クレジットが全額戻ります。6時間前を過ぎた場合は戻りません。講師の都合でレッスンがキャンセルされた場合は、クレジットを返却し、有効期限を30日間延長します。購入したクレジットの現金での払い戻しは、請求の誤りがあった場合を除き、できません。通信販売には、法律上のクーリング・オフ制度はありません。詳しくは[クレジット購入規約](/purchase-terms)(/purchase-terms)をご覧ください"
+            "レッスンの開始の6時間以上前にキャンセルした場合は、クレジットが全額戻ります。6時間前を過ぎた場合は戻りません。講師の都合でレッスンがキャンセルされた場合は、クレジットを返却し、有効期限を30日間延長します。購入したクレジットの現金での払い戻しは、請求の誤りがあった場合を除き、できません。通信販売には、法律上のクーリング・オフ制度はありません。詳しくは[クレジット購入規約](/purchase-terms)をご覧ください"
           ],
           [
             "レッスンに必要なもの",
