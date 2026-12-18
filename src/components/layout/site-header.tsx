@@ -57,7 +57,10 @@ export function SiteHeader({ lang = "pt" }: { lang?: Lang }) {
           ))}
           <span className="mx-1.5 h-5 w-[3px] bg-ink" />
           <LangSwitcher lang={lang} />
-          <Link to={lang === "jp" ? "/login" : "/ptbr/login"} className="btn-ghost link-underline ml-1 !px-2.5 whitespace-nowrap">
+          <Link
+            to={lang === "jp" ? "/login" : "/ptbr/login"}
+            className="btn-primary ml-2 !bg-[#9adbc0] !px-4 !py-2 text-sm whitespace-nowrap hover:!bg-[#8ad3b5]"
+          >
             {lang === "jp" ? "ログイン" : "Entrar"}
           </Link>
           <Link to={lang === "jp" ? "/signup" : "/ptbr/signup"} className="btn-primary ml-2 !px-4 !py-2 text-sm whitespace-nowrap">
@@ -93,7 +96,11 @@ export function SiteHeader({ lang = "pt" }: { lang?: Lang }) {
             <div className="px-1">
               <LangSwitcher lang={lang} variant="mobile" />
             </div>
-            <Link to={lang === "jp" ? "/login" : "/ptbr/login"} className="btn-outline mt-2 justify-center" onClick={closeMenu}>
+            <Link
+              to={lang === "jp" ? "/login" : "/ptbr/login"}
+              className="btn-primary mt-2 justify-center !bg-[#9adbc0] hover:!bg-[#8ad3b5]"
+              onClick={closeMenu}
+            >
               {lang === "jp" ? "ログイン" : "Entrar"}
             </Link>
             <Link to={lang === "jp" ? "/signup" : "/ptbr/signup"} className="btn-primary mt-1 justify-center" onClick={closeMenu}>
