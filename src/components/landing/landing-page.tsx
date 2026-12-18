@@ -85,14 +85,8 @@ function Hero({ content }: { content: LandingContent }) {
             </a>
           </p>
         </div>
-        <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
-          <img
-            src="/hero-controllers.webp"
-            alt={hero.imageAlt}
-            width={1152}
-            height={864}
-            className="block h-auto w-full"
-          />
+        <div className="px-shadow flex aspect-[4/3] items-center justify-center border-[3px] border-ink bg-[#e8f5fd] p-4 text-center">
+          <span className="font-display text-lg md:text-2xl">(NEED A PICTURE HERE)</span>
         </div>
       </div>
     </section>
@@ -103,8 +97,19 @@ function Metodo({ content }: { content: LandingContent }) {
   const { metodo } = content;
   return (
     <section id="method" className="border-b-[3px] border-ink bg-mint">
-      <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
         <Reveal>
+          <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
+            <img
+              src="/hero-controllers.webp"
+              alt={content.hero.imageAlt}
+              width={1152}
+              height={864}
+              className="block h-auto w-full"
+            />
+          </div>
+        </Reveal>
+        <Reveal delay={80}>
           <h2 className="font-display text-3xl md:text-5xl">{metodo.title}</h2>
           <p className="mt-4 font-display text-xl md:text-2xl">{metodo.headline}</p>
           <div className="mt-5 space-y-4 text-base leading-relaxed md:text-lg">
