@@ -38,7 +38,7 @@ async function assertLessonTeacher(
   if (!isAdmin && !roles.includes("teacher")) throw new Error("Forbidden");
   const { data: lesson, error } = await context.supabase
     .from("lessons")
-    .select("id, teacher_id")
+    .select("id, teacher_id, status")
     .eq("id", lessonId)
     .maybeSingle();
   if (error) throw error;
@@ -147,9 +147,13 @@ export const finalizeLesson = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { lessonId: string; feedback?: string; vocabulary?: string }) => data)
   .handler(async ({ data, context }) => {
-    await assertLessonTeacher(context, data.lessonId);
+    const lesson = await assertLessonTeacher(context, data.lessonId);
+    if (["student_cancelled", "teacher_cancelled", "late_cancel"].includes(lesson.status)) {
+      throw new Error("Não é possível concluir uma aula cancelada.");
+    }
     // service_role-only RPC — role already checked above with the user's client.
-    await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
+    const { error: rpcErr } = await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
+    if (rpcErr) throw new Error(rpcErr.message);
     const patch: { status: "completed"; feedback?: string | null; vocabulary_notes?: string | null } = { status: "completed" };
     if (data.feedback !== undefined) patch.feedback = data.feedback || null;
     if (data.vocabulary !== undefined) patch.vocabulary_notes = data.vocabulary || null;
@@ -162,13 +166,17 @@ export const teacherCancelLesson = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { lessonId: string }) => data)
   .handler(async ({ data, context }) => {
-    await assertLessonTeacher(context, data.lessonId);
+    const lesson = await assertLessonTeacher(context, data.lessonId);
+    if (lesson.status !== "scheduled") {
+      throw new Error("Só é possível cancelar uma aula agendada.");
+    }
     // Release credit and extend expiration by 30 days as compensation.
     // service_role-only RPC — role already checked above with the user's client.
-    await supabaseAdmin.rpc("release_credit_lot", {
+    const { error: rpcErr } = await supabaseAdmin.rpc("release_credit_lot", {
       _lesson_id: data.lessonId,
       _extend_days: 30,
     });
+    if (rpcErr) throw new Error(rpcErr.message);
     const { error } = await context.supabase
       .from("lessons")
       .update({ status: "teacher_cancelled", cancelled_at: new Date().toISOString(), cancelled_by: "teacher" })
@@ -181,10 +189,14 @@ export const teacherMarkNoShow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { lessonId: string }) => data)
   .handler(async ({ data, context }) => {
-    await assertLessonTeacher(context, data.lessonId);
+    const lesson = await assertLessonTeacher(context, data.lessonId);
+    if (["completed", "student_cancelled", "teacher_cancelled", "late_cancel"].includes(lesson.status)) {
+      throw new Error("Não é possível marcar falta em uma aula concluída ou cancelada.");
+    }
     // Consume the credit (student pays). service_role-only RPC — role
     // already checked above with the user's client.
-    await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
+    const { error: rpcErr } = await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
+    if (rpcErr) throw new Error(rpcErr.message);
     const { error } = await context.supabase
       .from("lessons")
       .update({ status: "no_show", cancelled_at: new Date().toISOString(), cancelled_by: "teacher" })
@@ -213,7 +225,6 @@ export const studentCancelLesson = createServerFn({ method: "POST" })
       // see 20260715093907 migration) — ownership/status/timing were already
       // validated above with the user's own client, so it's safe to use the
       // admin client here just for this privileged RPC call.
-      await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
       const { data: lateUpdated, error: lateErr } = await supabaseAdmin
         .from("lessons")
         .update({ status: "late_cancel", cancelled_at: new Date().toISOString(), cancelled_by: "student" })
@@ -223,11 +234,21 @@ export const studentCancelLesson = createServerFn({ method: "POST" })
         .select("id");
       if (lateErr) throw new Error(lateErr.message);
       if (!lateUpdated || lateUpdated.length === 0) throw new Error("Falha ao cancelar a aula");
+      const { error: rpcErr } = await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
+      if (rpcErr) {
+        const { error: revertErr } = await supabaseAdmin
+          .from("lessons")
+          .update({ status: "scheduled", cancelled_at: null, cancelled_by: null })
+          .eq("id", data.lessonId)
+          .eq("student_id", context.userId)
+          .eq("status", "late_cancel");
+        if (revertErr) console.error("Failed to revert lesson status", data.lessonId, revertErr.message);
+        throw new Error(rpcErr.message);
+      }
       return { ok: true, refunded: false };
     }
     // Normal cancel — credit released, no extension.
     // Same reasoning as above: release_credit_lot is service_role-only.
-    await supabaseAdmin.rpc("release_credit_lot", { _lesson_id: data.lessonId, _extend_days: 0 });
     const { data: normalUpdated, error: normalErr } = await supabaseAdmin
       .from("lessons")
       .update({ status: "student_cancelled", cancelled_at: new Date().toISOString(), cancelled_by: "student" })
@@ -237,5 +258,16 @@ export const studentCancelLesson = createServerFn({ method: "POST" })
       .select("id");
     if (normalErr) throw new Error(normalErr.message);
     if (!normalUpdated || normalUpdated.length === 0) throw new Error("Falha ao cancelar a aula");
+    const { error: rpcErr } = await supabaseAdmin.rpc("release_credit_lot", { _lesson_id: data.lessonId, _extend_days: 0 });
+    if (rpcErr) {
+      const { error: revertErr } = await supabaseAdmin
+        .from("lessons")
+        .update({ status: "scheduled", cancelled_at: null, cancelled_by: null })
+        .eq("id", data.lessonId)
+        .eq("student_id", context.userId)
+        .eq("status", "student_cancelled");
+      if (revertErr) console.error("Failed to revert lesson status", data.lessonId, revertErr.message);
+      throw new Error(rpcErr.message);
+    }
     return { ok: true, refunded: true };
   });

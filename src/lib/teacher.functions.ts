@@ -123,7 +123,8 @@ export const updateTeacherProfile = createServerFn({ method: "POST" })
       patch.fortnite_nickname = data.fortnite_nickname || null;
     if (data.zoom_link !== undefined) patch.zoom_link = data.zoom_link.trim() || null;
     if (data.preferred_lang !== undefined) patch.preferred_lang = data.preferred_lang || null;
-    await context.supabase.from("profiles").update(patch).eq("id", context.userId);
+    const { error } = await context.supabase.from("profiles").update(patch).eq("id", context.userId);
+    if (error) throw error;
     return { ok: true };
   });
 
@@ -171,24 +172,26 @@ export const setSlot = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertTeacher(context);
     // If a lesson exists on this slot, block changes.
-    const { data: lesson } = await context.supabase
+    const { data: lesson, error: lessonErr } = await context.supabase
       .from("lessons")
       .select("id, status")
       .eq("scheduled_at", data.starts_at)
       .in("status", ["scheduled"])
       .maybeSingle();
+    if (lessonErr) throw lessonErr;
     if (lesson) throw new Error("Slot já reservado por uma aula.");
 
     if (data.state === "off") {
-      await context.supabase
+      const { error: delErr } = await context.supabase
         .from("teacher_availability_slots")
         .delete()
         .eq("teacher_id", context.userId)
         .eq("starts_at", data.starts_at);
+      if (delErr) throw delErr;
       return { ok: true };
     }
 
-    await context.supabase
+    const { error: upsertErr } = await context.supabase
       .from("teacher_availability_slots")
       .upsert(
         {
@@ -199,6 +202,7 @@ export const setSlot = createServerFn({ method: "POST" })
         },
         { onConflict: "teacher_id,starts_at" },
       );
+    if (upsertErr) throw upsertErr;
     return { ok: true };
   });
 
