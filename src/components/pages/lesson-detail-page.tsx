@@ -41,6 +41,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
   const [feedback, setFeedback] = useState("");
   const [vocab, setVocab] = useState("");
   const [acting, setActing] = useState(false);
+  const [checked, setChecked] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; run: () => Promise<any> }>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -144,7 +145,6 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
       ? `${parts["year"]}/${parts["month"]}/${parts["day"]}`
       : `${parts["day"]}/${parts["month"]}/${parts["year"]}`;
   const hhmm = `${parts["hour"]}:${parts["minute"]}`;
-  const topLabel = `${ymd} · ${hhmm}`;
   const weekday = new Intl.DateTimeFormat(locale, {
     timeZone: "Asia/Tokyo",
     weekday: lang === "jp" ? "narrow" : "long",
@@ -152,78 +152,62 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
   const teacherProfileHref =
     lang === "jp" ? "/teacher-profile/$id" : "/ptbr/teacher-profile/$id";
 
+  const fieldLabel = "section-label w-28 shrink-0";
+  const fieldValue = "font-display text-xl";
+  const cardTitle = "font-display text-2xl";
+
   const detailCards = viewerIsTeacher ? null : (
     <>
-      <div className="card-hair space-y-3 p-5">
-        <div>
-          <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.statusLabel}</div>
-          <div className="text-lg">{lessonStatusLabel(lesson.status, lang)}</div>
+      <div className="card-hair space-y-4 p-5">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldLabel}>{t.statusLabel}</div>
+          <div className={fieldValue}>{lessonStatusLabel(lesson.status, lang)}</div>
         </div>
-        <div>
-          <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.dateLabel}</div>
-          <div>{ymd} ({weekday})</div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldLabel}>{t.dateLabel}</div>
+          <div className={fieldValue}>{ymd} ({weekday})</div>
         </div>
-        <div>
-          <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.timeLabel}</div>
-          <div>{hhmm}</div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldLabel}>{t.timeLabel}</div>
+          <div className={fieldValue}>{hhmm}</div>
         </div>
-        <div>
-          <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.durationLabel}</div>
-          <div>{lesson.duration_min}{t.minutes}</div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldLabel}>{t.durationLabel}</div>
+          <div className={fieldValue}>{lesson.duration_min}{t.minutes}</div>
         </div>
-        {lesson.status === "scheduled" && teacher?.zoom_link && (
-          <a href={teacher.zoom_link} target="_blank" rel="noreferrer" className="btn-primary inline-flex">
-            {t.openZoom}
-          </a>
-        )}
         {lesson.feedback && (
-          <div className="divider-top pt-3">
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.feedbackLabel}</div>
-            <div className="text-sm whitespace-pre-wrap">{lesson.feedback}</div>
+          <div className="divider-top space-y-1 pt-3">
+            <div className="section-label">{t.feedbackLabel}</div>
+            <div className="text-base whitespace-pre-wrap">{lesson.feedback}</div>
           </div>
         )}
         {lesson.vocabulary_notes && (
-          <div className="divider-top pt-3">
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.vocabularyLabel}</div>
-            <div className="text-sm whitespace-pre-wrap">{lesson.vocabulary_notes}</div>
+          <div className="divider-top space-y-1 pt-3">
+            <div className="section-label">{t.vocabularyLabel}</div>
+            <div className="text-base whitespace-pre-wrap">{lesson.vocabulary_notes}</div>
           </div>
         )}
       </div>
 
-      {lesson.status === "scheduled" && (
-        <div className="card-hair space-y-2 p-5">
-          <div className="section-label">
-            {t.remindersTitle}
-          </div>
-          <p className="text-sm text-muted">{t.remindersText}</p>
-        </div>
-      )}
-
-      <div className="card-hair space-y-3 p-5">
-        {teacher && (
-          <div>
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.teacherLabel}</div>
-            <Link
-              to={teacherProfileHref}
-              params={{ id: teacher.id }}
-              className="text-cyan underline underline-offset-4"
-            >
-              {teacher.name}
-            </Link>
-            <div className="mt-1 text-xs text-muted whitespace-pre-wrap">{teacher.bio || t.bioMissing}</div>
-          </div>
-        )}
-        {student && (
-          <div className="divider-top pt-3">
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.studentLabel}</div>
-            <div>{student.name}</div>
-            {student.minecraft_gamertag && <div className="text-xs text-muted">MC: {student.minecraft_gamertag}</div>}
-            {student.fortnite_nickname && <div className="text-xs text-muted">FN: {student.fortnite_nickname}</div>}
-          </div>
-        )}
-        {!isFinished && (
-          <div className="divider-top pt-3 space-y-2">
-            <div className="text-xs text-muted">{t.cancelPolicy}</div>
+      {!isFinished && (
+        <div className="card-hair space-y-4 p-5">
+          <h2 className={cardTitle}>{t.remindersTitle}</h2>
+          <p className="text-base text-soft">{t.remindersText}</p>
+          <label className="flex w-fit cursor-pointer items-center gap-2 text-base font-bold text-ink">
+            <input
+              type="checkbox"
+              checked={checked}
+              onChange={(e) => setChecked(e.target.checked)}
+              className="h-5 w-5 accent-[color:var(--cyan)]"
+            />
+            {t.remindersChecked}
+          </label>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {lesson.status === "scheduled" && teacher?.zoom_link && (
+              <a href={teacher.zoom_link} target="_blank" rel="noreferrer" className="btn-primary flex-1">
+                {t.openZoom}
+              </a>
+            )}
             <button
               disabled={acting}
               onClick={() =>
@@ -232,10 +216,27 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                   run: () => studentCancelLesson({ data: { lessonId: id } }),
                 })
               }
-              className="btn-outline !py-1 text-xs"
+              className="btn-outline flex-1"
+              style={{ backgroundColor: "var(--lav)" }}
             >
               {t.studentCancel}
             </button>
+          </div>
+        </div>
+      )}
+
+      <div className="card-hair space-y-3 p-5">
+        {teacher && (
+          <div>
+            <div className="section-label">{t.teacherLabel}</div>
+            <Link
+              to={teacherProfileHref}
+              params={{ id: teacher.id }}
+              className="mt-1 inline-block font-display text-xl text-cyan underline underline-offset-4"
+            >
+              {teacher.name}
+            </Link>
+            <div className="mt-1 text-sm text-muted whitespace-pre-wrap">{teacher.bio || t.bioMissing}</div>
           </div>
         )}
         {err && <div className="text-magenta text-sm">{err}</div>}
@@ -244,23 +245,23 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
   );
 
   return (
-    <AppShell lang={lang} title={t.pageTitle} label={topLabel}>
+    <AppShell lang={lang} title={t.pageTitle}>
       <div className="grid items-stretch gap-6 md:grid-cols-2">
         <div className="space-y-6">
         {detailCards}
         {viewerIsTeacher && (
-        <div className="card-hair space-y-3 p-5">
-          <div>
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.statusLabel}</div>
-            <div className="text-lg">{lessonStatusLabel(lesson.status, lang)}</div>
+        <div className="card-hair space-y-4 p-5">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <div className={fieldLabel}>{t.statusLabel}</div>
+            <div className={fieldValue}>{lessonStatusLabel(lesson.status, lang)}</div>
           </div>
-          <div>
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.modeLabel}</div>
-            <div className="capitalize">{lesson.mode}</div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <div className={fieldLabel}>{t.modeLabel}</div>
+            <div className={`${fieldValue} capitalize`}>{lesson.mode}</div>
           </div>
-          <div>
-            <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.durationLabel}</div>
-            <div>{lesson.duration_min} {t.minutes}</div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <div className={fieldLabel}>{t.durationLabel}</div>
+            <div className={fieldValue}>{lesson.duration_min} {t.minutes}</div>
           </div>
           {lesson.status === "scheduled" && teacher?.zoom_link && (
             <a href={teacher.zoom_link} target="_blank" rel="noreferrer" className="btn-primary inline-flex">
@@ -268,23 +269,23 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
             </a>
           )}
           {student && (
-            <div className="divider-top pt-3">
-              <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.studentLabel}</div>
-              <div>{student.name}</div>
-              {student.minecraft_gamertag && <div className="text-xs text-muted">MC: {student.minecraft_gamertag}</div>}
-              {student.fortnite_nickname && <div className="text-xs text-muted">FN: {student.fortnite_nickname}</div>}
+            <div className="divider-top space-y-1 pt-3">
+              <div className="section-label">{t.studentLabel}</div>
+              <div className="font-display text-xl">{student.name}</div>
+              {student.minecraft_gamertag && <div className="text-sm text-muted">MC: {student.minecraft_gamertag}</div>}
+              {student.fortnite_nickname && <div className="text-sm text-muted">FN: {student.fortnite_nickname}</div>}
             </div>
           )}
           {lesson.feedback && (
-            <div className="divider-top pt-3">
-              <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.feedbackLabel}</div>
-              <div className="text-sm whitespace-pre-wrap">{lesson.feedback}</div>
+            <div className="divider-top space-y-1 pt-3">
+              <div className="section-label">{t.feedbackLabel}</div>
+              <div className="text-base whitespace-pre-wrap">{lesson.feedback}</div>
             </div>
           )}
           {lesson.vocabulary_notes && (
-            <div>
-              <div className="font-mono-alt text-[11px] uppercase tracking-widest text-muted">{t.vocabularyLabel}</div>
-              <div className="text-sm whitespace-pre-wrap">{lesson.vocabulary_notes}</div>
+            <div className="divider-top space-y-1 pt-3">
+              <div className="section-label">{t.vocabularyLabel}</div>
+              <div className="text-base whitespace-pre-wrap">{lesson.vocabulary_notes}</div>
             </div>
           )}
 
@@ -353,7 +354,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
         </div>
 
         <div className="card-hair flex h-full min-h-[24rem] flex-col p-4">
-          <div className="mb-2 font-mono-alt text-[11px] uppercase tracking-widest text-muted">
+          <div className="section-label mb-3">
             {t.chatTitle}
           </div>
           <div
@@ -363,13 +364,13 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
             aria-label={t.chatLogLabel}
             tabIndex={0}
           >
-            {messages.length === 0 && <div className="text-sm text-muted">{t.chatEmpty}</div>}
+            {messages.length === 0 && <div className="text-base text-muted">{t.chatEmpty}</div>}
             {messages.map((m) => {
               const mine = m.sender_id === user?.id;
               return (
                 <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[85%] rounded px-3 py-2 text-sm ${
+                    className={`max-w-[85%] rounded px-3 py-2 text-base ${
                       mine ? "bg-[color:var(--cyan)]/20 border border-[color:var(--cyan)]" : "border border-hair bg-bg2"
                     }`}
                   >
@@ -404,10 +405,10 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
               className="w-full resize-none rounded border border-hair bg-transparent px-3 py-2 text-sm leading-5"
             />
             <div className="flex items-center justify-between gap-3">
-              <p id={`chat-hint-${id}`} className="text-[11px] text-muted">
+              <p id={`chat-hint-${id}`} className="text-sm text-muted">
                 {t.chatKeyboardHint}
               </p>
-              <button type="submit" className="btn-primary !py-2 text-xs" disabled={!text.trim()}>
+              <button type="submit" className="btn-primary" disabled={!text.trim()}>
                 {t.send}
               </button>
             </div>
@@ -420,7 +421,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
           {t.historyTitle}
         </div>
         {prev.length === 0 ? (
-          <div className="text-sm text-muted">{t.historyEmpty}</div>
+          <div className="text-base text-muted">{t.historyEmpty}</div>
         ) : (
           <ul className="space-y-2">
             {prev.map((h) => {
@@ -432,7 +433,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                     onClick={() => setExpanded((s) => ({ ...s, [h.id]: !s[h.id] }))}
                     className="flex w-full items-center justify-between p-3 text-left"
                   >
-                    <span className="font-mono-alt text-xs text-muted">
+                    <span className="font-mono-alt text-sm text-muted">
                       {new Date(h.scheduled_at).toLocaleString(locale, {
                         day: "2-digit",
                         month: "short",
@@ -442,21 +443,21 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                       })}{" "}
                       · <span className="capitalize">{h.mode}</span>
                     </span>
-                    <span className="font-mono-alt text-[11px] text-cyan">
+                    <span className="font-mono-alt text-sm font-bold text-cyan">
                       {isOpen ? t.collapse : t.expand}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="divider-top p-3 space-y-2 text-sm">
+                    <div className="divider-top p-3 space-y-2 text-base">
                       {h.feedback && (
                         <div>
-                          <div className="font-mono-alt text-[10px] uppercase text-muted">{t.feedbackLabel}</div>
+                          <div className="section-label">{t.feedbackLabel}</div>
                           <div className="whitespace-pre-wrap">{h.feedback}</div>
                         </div>
                       )}
                       {h.vocabulary_notes && (
                         <div>
-                          <div className="font-mono-alt text-[10px] uppercase text-muted">{t.vocabularyLabel}</div>
+                          <div className="section-label">{t.vocabularyLabel}</div>
                           <div className="whitespace-pre-wrap">{h.vocabulary_notes}</div>
                         </div>
                       )}

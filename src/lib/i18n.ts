@@ -726,6 +726,7 @@ export type LessonDetailContent = {
   timeLabel: string;
   remindersTitle: string;
   remindersText: string;
+  remindersChecked: string;
   viewTeacherProfile: string;
   loading: string;
   statusLabel: string;
@@ -771,9 +772,10 @@ export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
     pageTitle: "Detalhes da aula",
     dateLabel: "data",
     timeLabel: "horário",
-    remindersTitle: "Lembretes",
+    remindersTitle: "Antes da aula",
     remindersText:
       "Confira sua conexão e se o jogo está atualizado. Entre na sala um pouco antes do início da aula. Lembre-se: o professor espera apenas 10 minutos após o horário agendado — se você não entrar nesse período, o crédito será consumido.",
+    remindersChecked: "Conferido",
     viewTeacherProfile: "ver perfil",
     loading: "carregando...",
     statusLabel: "status",
@@ -817,9 +819,10 @@ export const lessonDetailContent: Record<Lang, LessonDetailContent> = {
     pageTitle: "レッスン詳細",
     dateLabel: "日付",
     timeLabel: "時刻",
-    remindersTitle: "リマインダー",
+    remindersTitle: "レッスン前",
     remindersText:
       "接続環境とゲームが最新かどうかを確認してください。レッスン開始の少し前に入室しましょう。先生が待つのは開始時刻から10分間だけです。その間に入室しない場合、クレジットは消費されます。",
+    remindersChecked: "確認済み",
     viewTeacherProfile: "プロフィールを見る",
     loading: "読み込み中...",
     statusLabel: "ステータス",
