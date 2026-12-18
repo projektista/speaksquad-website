@@ -182,23 +182,63 @@ export const getMyProfile = createServerFn({ method: "GET" })
     return data;
   });
 
+const PROFILE_FIELDS = [
+  "name",
+  "bio",
+  "english_level",
+  "minecraft_gamertag",
+  "fortnite_nickname",
+  "birth_date",
+  "interests",
+  "learning_goal",
+  "preferred_lang",
+] as const;
+
+type ProfileField = (typeof PROFILE_FIELDS)[number];
+type MyProfileUpdateInput = Partial<Record<ProfileField, string>>;
+
+const PROFILE_FIELD_MAX_LENGTH: Record<ProfileField, number> = {
+  name: 200,
+  bio: 2000,
+  english_level: 200,
+  minecraft_gamertag: 200,
+  fortnite_nickname: 200,
+  birth_date: 200,
+  interests: 2000,
+  learning_goal: 2000,
+  preferred_lang: 200,
+};
+
 export const updateMyProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: {
-    name?: string;
-    bio?: string;
-    english_level?: string;
-    minecraft_gamertag?: string;
-    fortnite_nickname?: string;
-    birth_date?: string;
-    interests?: string;
-    learning_goal?: string;
-    preferred_lang?: string;
-  }) => data)
+  .inputValidator((raw: unknown): MyProfileUpdateInput => {
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      throw new Error("Dados inválidos.");
+    }
+    const data = raw as Record<string, unknown>;
+    const clean: MyProfileUpdateInput = {};
+    for (const key of PROFILE_FIELDS) {
+      const value = data[key];
+      if (value === undefined) continue;
+      if (typeof value !== "string") throw new Error(`Campo inválido: ${key}`);
+      if (value.length > PROFILE_FIELD_MAX_LENGTH[key]) throw new Error(`Campo muito longo: ${key}`);
+      clean[key] = value;
+    }
+    if (
+      clean.preferred_lang !== undefined &&
+      clean.preferred_lang !== "" &&
+      clean.preferred_lang !== "pt" &&
+      clean.preferred_lang !== "jp"
+    ) {
+      throw new Error("Idioma inválido.");
+    }
+    return clean;
+  })
   .handler(async ({ data, context }) => {
     const patch: ProfilesUpdate = {};
-    for (const [k, v] of Object.entries(data)) {
-      if (v !== undefined) (patch as Record<string, string | null>)[k] = v || null;
+    for (const key of PROFILE_FIELDS) {
+      const value = data[key];
+      if (value !== undefined) (patch as Record<string, string | null>)[key] = value || null;
     }
     const { error } = await context.supabase
       .from("profiles")
