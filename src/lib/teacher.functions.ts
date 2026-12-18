@@ -45,10 +45,26 @@ export const getTeacherOverview = createServerFn({ method: "GET" })
         .limit(5),
     ]);
 
+    const all = [...(todayRes.data ?? []), ...(upcomingRes.data ?? []), ...(recentRes.data ?? [])];
+    const studentIds = [...new Set(all.map((l: any) => l.student_id).filter(Boolean))];
+    const nameById = new Map<string, string>();
+    if (studentIds.length > 0) {
+      const { data: profiles } = await context.supabase
+        .from("profiles")
+        .select("id, name")
+        .in("id", studentIds);
+      for (const p of profiles ?? []) nameById.set(p.id, p.name);
+    }
+    const withStudent = (rows: any[] | null) =>
+      (rows ?? []).map((l: any) => ({
+        ...l,
+        student_name: nameById.get(l.student_id) ?? "",
+      }));
+
     return {
-      today: todayRes.data ?? [],
-      upcoming: upcomingRes.data ?? [],
-      recent: recentRes.data ?? [],
+      today: withStudent(todayRes.data),
+      upcoming: withStudent(upcomingRes.data),
+      recent: withStudent(recentRes.data),
     };
   });
 

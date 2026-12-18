@@ -112,17 +112,20 @@ function Section({
               params={{ id: l.id }}
               className="block rounded-[var(--radius)] px-2 py-1 -mx-2 transition-all duration-200 hover:translate-x-1 hover:bg-[color:var(--cyan)]/8 hover:text-cyan"
             >
-              <div className="font-mono-alt text-xs text-muted">
-                {new Date(l.scheduled_at).toLocaleString("pt-BR", {
-                  weekday: "short",
-                  day: "2-digit",
-                  month: "2-digit",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </div>
-              <div className="text-sm">
-                <span className="capitalize">{l.mode}</span> · <span className="text-muted">{lessonStatusLabel(l.status, "pt")}</span>
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="font-display text-lg">
+                  {new Date(l.scheduled_at).toLocaleString("pt-BR", {
+                    weekday: "short",
+                    day: "2-digit",
+                    month: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+                {l.student_name && (
+                  <span className="text-base font-bold">· {l.student_name}</span>
+                )}
+                <span className="text-sm text-muted">· {lessonStatusLabel(l.status, "pt")}</span>
               </div>
             </Link>
           </li>
