@@ -152,26 +152,27 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
   const teacherProfileHref =
     lang === "jp" ? "/teacher-profile/$id" : "/ptbr/teacher-profile/$id";
 
-  const fieldLabel = "section-label w-28 shrink-0";
-  const fieldValue = "font-display text-xl";
+  const fieldLabel = "section-label w-24 shrink-0 sm:w-28";
+  const fieldValue = "min-w-0 flex-1 font-display text-xl";
+  const fieldRow = "flex items-baseline gap-x-3 sm:gap-x-4";
   const cardTitle = "font-display text-2xl";
 
   const detailCards = viewerIsTeacher ? null : (
     <>
       <div className="card-hair space-y-4 p-5">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className={fieldRow}>
           <div className={fieldLabel}>{t.statusLabel}</div>
           <div className={fieldValue}>{lessonStatusLabel(lesson.status, lang)}</div>
         </div>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className={fieldRow}>
           <div className={fieldLabel}>{t.dateLabel}</div>
           <div className={fieldValue}>{ymd} ({weekday})</div>
         </div>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className={fieldRow}>
           <div className={fieldLabel}>{t.timeLabel}</div>
           <div className={fieldValue}>{hhmm}</div>
         </div>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className={fieldRow}>
           <div className={fieldLabel}>{t.durationLabel}</div>
           <div className={fieldValue}>{lesson.duration_min}{t.minutes}</div>
         </div>
@@ -251,15 +252,15 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
         {detailCards}
         {viewerIsTeacher && (
         <div className="card-hair space-y-4 p-5">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldRow}>
             <div className={fieldLabel}>{t.statusLabel}</div>
             <div className={fieldValue}>{lessonStatusLabel(lesson.status, lang)}</div>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldRow}>
             <div className={fieldLabel}>{t.modeLabel}</div>
             <div className={`${fieldValue} capitalize`}>{lesson.mode}</div>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className={fieldRow}>
             <div className={fieldLabel}>{t.durationLabel}</div>
             <div className={fieldValue}>{lesson.duration_min} {t.minutes}</div>
           </div>
@@ -375,7 +376,7 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
                     }`}
                   >
                     <div className="whitespace-pre-wrap">{m.content}</div>
-                    <div className="mt-1 text-[10px] text-muted">
+                    <div className="mt-1 text-xs text-muted">
                       {new Date(m.created_at).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>
@@ -404,8 +405,8 @@ export function LessonDetailPage({ id, lang = "pt" }: { id: string; lang?: Lang 
               placeholder={t.chatPlaceholder}
               className="w-full resize-none rounded border border-hair bg-transparent px-3 py-2 text-sm leading-5"
             />
-            <div className="flex items-center justify-between gap-3">
-              <p id={`chat-hint-${id}`} className="text-sm text-muted">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p id={`chat-hint-${id}`} className="min-w-0 flex-1 text-sm text-muted">
                 {t.chatKeyboardHint}
               </p>
               <button type="submit" className="btn-primary" disabled={!text.trim()}>
