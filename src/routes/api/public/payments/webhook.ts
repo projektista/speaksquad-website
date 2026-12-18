@@ -32,32 +32,40 @@ async function handleCheckoutCompleted(session: any) {
 
   const supabase = getSupabase();
 
-  const { data: existing } = await supabase
+  const { data: existing, error: findErr } = await supabase
     .from("credit_purchases")
-    .select("id, status")
+    .select("id, status, paid_at")
     .eq("stripe_session_id", session.id)
     .maybeSingle();
-
-  if (existing && (existing as any).status === "paid") {
-    console.log("Purchase already processed", session.id);
-    return;
+  if (findErr) {
+    console.error("Failed to load purchase", findErr);
+    throw new Error(`Failed to load purchase: ${findErr.message}`);
   }
 
-  const paidAt = new Date().toISOString();
-  const expiresAt = new Date(Date.now() + expiryDays * 24 * 60 * 60 * 1000).toISOString();
-
   let purchaseId: string;
+  let paidAt: string;
   if (existing) {
     purchaseId = (existing as any).id;
-    await supabase
-      .from("credit_purchases")
-      .update({
-        status: "paid",
-        paid_at: paidAt,
-        stripe_payment_intent: session.payment_intent ?? null,
-      })
-      .eq("id", purchaseId);
+    if ((existing as any).status === "paid") {
+      paidAt = (existing as any).paid_at ?? new Date().toISOString();
+      console.log("Purchase already paid, ensuring credits", session.id);
+    } else {
+      paidAt = (existing as any).paid_at ?? new Date().toISOString();
+      const { error: updErr } = await supabase
+        .from("credit_purchases")
+        .update({
+          status: "paid",
+          paid_at: paidAt,
+          stripe_payment_intent: session.payment_intent ?? null,
+        })
+        .eq("id", purchaseId);
+      if (updErr) {
+        console.error("Failed to update purchase", updErr);
+        throw new Error(`Failed to update purchase: ${updErr.message}`);
+      }
+    }
   } else {
+    const now = new Date().toISOString();
     const { data: created, error } = await supabase
       .from("credit_purchases")
       .insert({
@@ -69,43 +77,86 @@ async function handleCheckoutCompleted(session: any) {
         status: "paid",
         stripe_session_id: session.id,
         stripe_payment_intent: session.payment_intent ?? null,
-        paid_at: paidAt,
+        paid_at: now,
       })
-      .select("id")
+      .select("id, paid_at")
       .single();
-    if (error || !created) {
+    if (error) {
+      if (error.code === "23505") {
+        console.log("Purchase insert conflict, another delivery is processing", session.id);
+        return;
+      }
       console.error("Failed to insert purchase", error);
-      return;
+      throw new Error(`Failed to insert purchase: ${error.message}`);
     }
+    if (!created) throw new Error("Failed to insert purchase");
     purchaseId = (created as any).id;
+    paidAt = (created as any).paid_at ?? now;
   }
 
-  const lots = Array.from({ length: credits }, () => ({
-    user_id: userId,
-    purchase_id: purchaseId,
-    expires_at: expiresAt,
-    source: "purchase",
-  }));
-  const { error: lotErr } = await supabase.from("credit_lots").insert(lots);
-  if (lotErr) {
-    console.error("Failed to insert lots", lotErr);
-    return;
+  const { count, error: countErr } = await supabase
+    .from("credit_lots")
+    .select("id", { count: "exact", head: true })
+    .eq("purchase_id", purchaseId);
+  if (countErr) {
+    console.error("Failed to count credit lots", countErr);
+    throw new Error(`Failed to count credit lots: ${countErr.message}`);
   }
 
-  await supabase.from("credit_transactions").insert({
-    user_id: userId,
-    type: "purchase",
-    amount: credits,
-    note: `Stripe ${session.id}`,
-  });
+  const missing = Math.max(0, credits - (count ?? 0));
+  if (missing > 0) {
+    const expiresAt = new Date(new Date(paidAt).getTime() + expiryDays * 24 * 60 * 60 * 1000).toISOString();
+    const lots = Array.from({ length: missing }, () => ({
+      user_id: userId,
+      purchase_id: purchaseId,
+      expires_at: expiresAt,
+      source: "purchase",
+    }));
+    const { error: lotErr } = await supabase.from("credit_lots").insert(lots);
+    if (lotErr) {
+      console.error("Failed to insert lots", lotErr);
+      throw new Error(`Failed to insert lots: ${lotErr.message}`);
+    }
+  }
+
+  const note = `Stripe ${session.id}`;
+  const { data: existingTx, error: txFindErr } = await supabase
+    .from("credit_transactions")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("type", "purchase")
+    .eq("note", note)
+    .maybeSingle();
+  if (txFindErr) {
+    console.error("Failed to load credit transaction", txFindErr);
+    throw new Error(`Failed to load credit transaction: ${txFindErr.message}`);
+  }
+  if (!existingTx) {
+    const { error: txErr } = await supabase.from("credit_transactions").insert({
+      user_id: userId,
+      type: "purchase",
+      amount: credits,
+      note,
+    });
+    if (txErr) {
+      console.error("Failed to insert credit transaction", txErr);
+      throw new Error(`Failed to insert credit transaction: ${txErr.message}`);
+    }
+  }
 }
 
 export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        let event: { type: string; data: { object: any } };
         try {
-          const event = await verifyWebhook(request);
+          event = await verifyWebhook(request);
+        } catch (e) {
+          console.error("Webhook signature error:", e);
+          return new Response("Invalid signature", { status: 400 });
+        }
+        try {
           switch (event.type) {
             case "checkout.session.completed":
             case "checkout.session.async_payment_succeeded":
@@ -117,7 +168,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
           return Response.json({ received: true });
         } catch (e) {
           console.error("Webhook error:", e);
-          return new Response("Webhook error", { status: 400 });
+          return new Response("Webhook error", { status: 500 });
         }
       },
     },
