@@ -356,7 +356,7 @@ export const bookLesson = createServerFn({ method: "POST" })
       mode: data.mode,
       status: "scheduled",
     };
-    const { data: lesson, error: insErr } = await supabase
+    const { data: lesson, error: insErr } = await supabaseAdmin
       .from("lessons")
       .insert(insertRow)
       .select("id")

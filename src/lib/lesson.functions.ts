@@ -214,18 +214,28 @@ export const studentCancelLesson = createServerFn({ method: "POST" })
       // validated above with the user's own client, so it's safe to use the
       // admin client here just for this privileged RPC call.
       await supabaseAdmin.rpc("consume_credit_lot", { _lesson_id: data.lessonId });
-      await context.supabase
+      const { data: lateUpdated, error: lateErr } = await supabaseAdmin
         .from("lessons")
         .update({ status: "late_cancel", cancelled_at: new Date().toISOString(), cancelled_by: "student" })
-        .eq("id", data.lessonId);
+        .eq("id", data.lessonId)
+        .eq("student_id", context.userId)
+        .eq("status", "scheduled")
+        .select("id");
+      if (lateErr) throw new Error(lateErr.message);
+      if (!lateUpdated || lateUpdated.length === 0) throw new Error("Falha ao cancelar a aula");
       return { ok: true, refunded: false };
     }
     // Normal cancel — credit released, no extension.
     // Same reasoning as above: release_credit_lot is service_role-only.
     await supabaseAdmin.rpc("release_credit_lot", { _lesson_id: data.lessonId, _extend_days: 0 });
-    await context.supabase
+    const { data: normalUpdated, error: normalErr } = await supabaseAdmin
       .from("lessons")
       .update({ status: "student_cancelled", cancelled_at: new Date().toISOString(), cancelled_by: "student" })
-      .eq("id", data.lessonId);
+      .eq("id", data.lessonId)
+      .eq("student_id", context.userId)
+      .eq("status", "scheduled")
+      .select("id");
+    if (normalErr) throw new Error(normalErr.message);
+    if (!normalUpdated || normalUpdated.length === 0) throw new Error("Falha ao cancelar a aula");
     return { ok: true, refunded: true };
   });
