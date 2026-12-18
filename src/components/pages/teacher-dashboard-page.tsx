@@ -73,14 +73,14 @@ function Section({
   onRetry?: () => void;
 }) {
   return (
-    <div className="card-hair card-lift p-5">
+    <div className="card-hair card-lift p-4 sm:p-5">
       <h2 className="card-title mb-3">{title}</h2>
       {loading && (
         <div className="space-y-2" aria-busy="true" aria-live="polite">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="divider-bottom pb-2 last:border-0">
-              <div className="h-3 w-32 animate-pulse rounded bg-[color:var(--hair)]" />
-              <div className="mt-2 h-3 w-24 animate-pulse rounded bg-[color:var(--hair)]" />
+            <div key={i} className="divider-bottom pb-3 last:border-0">
+              <div className="h-4 w-40 animate-pulse rounded bg-[color:var(--border)]" />
+              <div className="mt-2 h-4 w-28 animate-pulse rounded bg-[color:var(--border)]" />
             </div>
           ))}
           <span className="sr-only">carregando...</span>
@@ -103,17 +103,17 @@ function Section({
       {!loading && !error && (items?.length ?? 0) === 0 && (
         <div className="text-base text-muted">{empty}</div>
       )}
-      <ul className="space-y-2">
+      <ul>
         {!loading && !error &&
           (items ?? []).map((l) => (
-          <li key={l.id} className="divider-bottom pb-2 last:border-0">
+          <li key={l.id} className="divider-bottom pb-3 last:border-0 last:pb-0">
             <Link
               to="/ptbr/lessons/$id"
               params={{ id: l.id }}
-              className="block rounded-[var(--radius)] px-2 py-1 -mx-2 transition-all duration-200 hover:translate-x-1 hover:bg-[color:var(--cyan)]/8 hover:text-cyan"
+              className="block rounded-[var(--radius)] px-2 py-2 -mx-2 transition-all duration-200 hover:translate-x-1 hover:bg-[color:var(--cyan)]/8 hover:text-cyan"
             >
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-display text-lg">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
+                <span className="font-display text-lg leading-snug">
                   {new Date(l.scheduled_at).toLocaleString("pt-BR", {
                     weekday: "short",
                     day: "2-digit",
@@ -123,9 +123,15 @@ function Section({
                   })}
                 </span>
                 {l.student_name && (
-                  <span className="text-base font-bold">· {l.student_name}</span>
+                  <span className="min-w-0 break-words text-base font-bold">
+                    <span aria-hidden="true" className="mr-2 text-muted">·</span>
+                    {l.student_name}
+                  </span>
                 )}
-                <span className="text-sm text-muted">· {lessonStatusLabel(l.status, "pt")}</span>
+                <span className="min-w-0 break-words text-sm text-muted">
+                  <span aria-hidden="true" className="mr-2">·</span>
+                  {lessonStatusLabel(l.status, "pt")}
+                </span>
               </div>
             </Link>
           </li>
