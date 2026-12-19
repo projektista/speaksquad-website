@@ -30,7 +30,9 @@ export function LandingPage({ content, lang }: { content: LandingContent; lang: 
       <Gratis content={content} />
       <CTA content={content} />
       <FAQ content={content} />
-      <SiteFooter lang={lang} />
+      <div className="[&>footer]:border-t-0">
+        <SiteFooter lang={lang} />
+      </div>
     </div>
   );
 }
@@ -47,7 +49,7 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
 function Hero({ content }: { content: LandingContent }) {
   const { hero, signupPath } = content;
   return (
-    <section id="hero" className="border-b-[3px] border-ink bg-sky">
+    <section id="hero" className="bg-sky">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_0.95fr] md:py-20">
         <div>
           <h1 className="font-display text-[2.75rem] leading-[1.15] md:text-7xl">
@@ -96,7 +98,7 @@ function Hero({ content }: { content: LandingContent }) {
 function Metodo({ content }: { content: LandingContent }) {
   const { metodo } = content;
   return (
-    <section id="method" className="border-b-[3px] border-ink bg-mint">
+    <section id="method" className="bg-[linear-gradient(to_bottom,var(--sky)_0,var(--mint)_2.5rem)]">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
         <Reveal>
           <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
@@ -126,7 +128,7 @@ function Metodo({ content }: { content: LandingContent }) {
 function Features({ content }: { content: LandingContent }) {
   const { features } = content;
   return (
-    <section id="features" className="border-b-[3px] border-ink">
+    <section id="features" className="bg-[linear-gradient(to_bottom,var(--mint)_0,var(--bg)_2.5rem)]">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
           <SectionTitle sub={features.intro}>{features.title}</SectionTitle>
@@ -154,7 +156,7 @@ function Features({ content }: { content: LandingContent }) {
 function Fluxo({ content }: { content: LandingContent }) {
   const { fluxo } = content;
   return (
-    <section id="flow" className="border-b-[3px] border-ink bg-lav">
+    <section id="flow" className="bg-[linear-gradient(to_bottom,var(--bg)_0,var(--lav)_2.5rem)]">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
           <SectionTitle sub={fluxo.intro}>{fluxo.title}</SectionTitle>
@@ -177,7 +179,7 @@ function Fluxo({ content }: { content: LandingContent }) {
 function Games({ content }: { content: LandingContent }) {
   const { games } = content;
   return (
-    <section id="games" className="border-b-[3px] border-ink bg-sky">
+    <section id="games" className="bg-[linear-gradient(to_bottom,var(--lav)_0,var(--sky)_2.5rem)]">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
           <SectionTitle sub={games.intro}>{games.title}</SectionTitle>
@@ -207,7 +209,7 @@ function Games({ content }: { content: LandingContent }) {
 function Sobre({ content }: { content: LandingContent }) {
   const { sobre } = content;
   return (
-    <section id="about" className="border-b-[3px] border-ink">
+    <section id="about" className="bg-[linear-gradient(to_bottom,var(--sky)_0,var(--bg)_2.5rem)]">
       <div className="mx-auto max-w-5xl px-5 py-16 md:py-20">
         <Reveal>
           <h2 className="font-display text-3xl md:text-5xl">{sobre.title}</h2>
@@ -246,7 +248,7 @@ function Sobre({ content }: { content: LandingContent }) {
 function Pricing({ content }: { content: LandingContent }) {
   const { pricing, signupPath } = content;
   return (
-    <section id="pricing" className="border-b-[3px] border-ink bg-lav">
+    <section id="pricing" className="bg-[linear-gradient(to_bottom,var(--bg)_0,var(--lav)_2.5rem)]">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
           <SectionTitle sub={pricing.intro}>{pricing.title}</SectionTitle>
@@ -293,7 +295,7 @@ function Pricing({ content }: { content: LandingContent }) {
 function Requisitos({ content }: { content: LandingContent }) {
   const { requisitos, hero, signupPath } = content;
   return (
-    <section id="requirements" className="border-b-[3px] border-ink">
+    <section id="requirements" className="bg-[linear-gradient(to_bottom,var(--lav)_0,var(--bg)_2.5rem)]">
       <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
         <Reveal>
           <h2 className="font-display text-3xl md:text-5xl">{requisitos.title}</h2>
@@ -325,7 +327,7 @@ function Requisitos({ content }: { content: LandingContent }) {
 function Gratis({ content }: { content: LandingContent }) {
   const { gratis } = content;
   return (
-    <section id="how" className="border-b-[3px] border-ink bg-mint">
+    <section id="how" className="bg-[linear-gradient(to_bottom,var(--bg)_0,var(--mint)_2.5rem)]">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
           <SectionTitle sub={gratis.banner}>{gratis.title}</SectionTitle>
@@ -353,7 +355,7 @@ function Gratis({ content }: { content: LandingContent }) {
 function CTA({ content }: { content: LandingContent }) {
   const { cta, signupPath } = content;
   return (
-    <section id="cta" className="border-b-[3px] border-ink bg-sky">
+    <section id="cta" className="bg-[linear-gradient(to_bottom,var(--mint)_0,var(--sky)_2.5rem)]">
       <div className="mx-auto max-w-3xl px-5 pt-16 text-center md:pt-20">
         <Reveal>
           <h2 className="font-display text-4xl leading-tight md:text-6xl">{cta.title}</h2>
@@ -403,7 +405,7 @@ function FAQ({ content }: { content: LandingContent }) {
   };
 
   return (
-    <section id="faq">
+    <section id="faq" className="bg-[linear-gradient(to_bottom,var(--sky)_0,var(--bg)_2.5rem)]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
         <Reveal>
