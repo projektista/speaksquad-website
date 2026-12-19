@@ -10,7 +10,21 @@ async function getRoles(ctx: { supabase: any; userId: string }) {
   return (data ?? []).map((r: { role: string }) => r.role as string);
 }
 
-/** Ensures the caller participates in the lesson (student owner, teacher or admin). */
+/**
+ * Lesson access: the student owner, the lesson's own teacher, or an admin.
+ * `viewerIsTeacher` is true only for the lesson's teacher or an admin.
+ */
+function lessonAccess(
+  roles: string[],
+  lesson: { student_id: string; teacher_id: string | null },
+  userId: string,
+) {
+  const isAdmin = roles.includes("admin");
+  const isLessonTeacher = roles.includes("teacher") && lesson.teacher_id === userId;
+  const allowed = isAdmin || isLessonTeacher || lesson.student_id === userId;
+  return { allowed, viewerIsTeacher: isAdmin || isLessonTeacher };
+}
+
 async function assertParticipant(
   context: { supabase: any; userId: string },
   lessonId: string,
@@ -23,8 +37,7 @@ async function assertParticipant(
   if (error) throw error;
   if (!lesson) throw new Error("Not found");
   const roles = await getRoles(context);
-  const isStaff = roles.includes("teacher") || roles.includes("admin");
-  if (!isStaff && lesson.student_id !== context.userId) throw new Error("Forbidden");
+  if (!lessonAccess(roles, lesson, context.userId).allowed) throw new Error("Forbidden");
   return lesson;
 }
 
@@ -60,10 +73,9 @@ export const getLessonDetail = createServerFn({ method: "POST" })
     if (!lesson) throw new Error("Not found");
 
     const roles = await getRoles(context);
-    const isTeacher = roles.includes("teacher") || roles.includes("admin");
-    if (!isTeacher && lesson.student_id !== context.userId) {
-      throw new Error("Forbidden");
-    }
+    const access = lessonAccess(roles, lesson, context.userId);
+    if (!access.allowed) throw new Error("Forbidden");
+    const isTeacher = access.viewerIsTeacher;
 
     const { data: student } = await context.supabase
       .from("profiles")
@@ -98,14 +110,19 @@ export const getPreviousLessonsNotes = createServerFn({ method: "POST" })
     const roles = await getRoles(context);
     const isTeacher = roles.includes("teacher") || roles.includes("admin");
     if (!isTeacher && data.studentId !== context.userId) throw new Error("Forbidden");
-    const limit = Math.min(data.limit ?? 3, 20);
-    const offset = data.offset ?? 0;
-    const { data: rows } = await context.supabase
+    const rawLimit = Number(data.limit ?? 3);
+    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(1, Math.floor(rawLimit)), 20) : 3;
+    const rawOffset = Number(data.offset ?? 0);
+    const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.floor(rawOffset)) : 0;
+    const query = context.supabase
       .from("lessons")
       .select("id, scheduled_at, mode, feedback, vocabulary_notes")
       .eq("student_id", data.studentId)
       .eq("status", "completed")
-      .neq("id", data.excludeLessonId)
+      .neq("id", data.excludeLessonId);
+    // Note: teachers may read the student's full history (incl. notes from
+    // other teachers) from a lesson page they have access to.
+    const { data: rows } = await query
       .order("scheduled_at", { ascending: false })
       .range(offset, offset + limit - 1);
     return rows ?? [];

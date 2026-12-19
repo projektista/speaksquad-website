@@ -11,39 +11,46 @@ async function assertTeacher(ctx: { supabase: any; userId: string }) {
   if (!roles.includes("teacher") && !roles.includes("admin")) {
     throw new Error("Forbidden");
   }
+  return roles;
 }
 
 export const getTeacherOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertTeacher(context);
+    const roles = await assertTeacher(context);
+    const isAdmin = roles.includes("admin");
     const nowIso = new Date().toISOString();
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
     const endOfToday = new Date();
     endOfToday.setHours(23, 59, 59, 999);
 
-    const [todayRes, upcomingRes, recentRes] = await Promise.all([
-      context.supabase
-        .from("lessons")
-        .select("id, scheduled_at, mode, status, student_id")
-        .gte("scheduled_at", startOfToday.toISOString())
-        .lte("scheduled_at", endOfToday.toISOString())
-        .order("scheduled_at", { ascending: true }),
-      context.supabase
-        .from("lessons")
-        .select("id, scheduled_at, mode, status, student_id")
-        .gt("scheduled_at", nowIso)
-        .eq("status", "scheduled")
-        .order("scheduled_at", { ascending: true })
-        .limit(5),
-      context.supabase
-        .from("lessons")
-        .select("id, scheduled_at, mode, status, student_id, feedback")
-        .in("status", ["completed", "student_cancelled", "teacher_cancelled", "late_cancel", "no_show"])
-        .order("scheduled_at", { ascending: false })
-        .limit(5),
-    ]);
+    let todayQ = context.supabase
+      .from("lessons")
+      .select("id, scheduled_at, mode, status, student_id")
+      .gte("scheduled_at", startOfToday.toISOString())
+      .lte("scheduled_at", endOfToday.toISOString())
+      .order("scheduled_at", { ascending: true });
+    let upcomingQ = context.supabase
+      .from("lessons")
+      .select("id, scheduled_at, mode, status, student_id")
+      .gt("scheduled_at", nowIso)
+      .eq("status", "scheduled")
+      .order("scheduled_at", { ascending: true })
+      .limit(5);
+    let recentQ = context.supabase
+      .from("lessons")
+      .select("id, scheduled_at, mode, status, student_id, feedback")
+      .in("status", ["completed", "student_cancelled", "teacher_cancelled", "late_cancel", "no_show"])
+      .order("scheduled_at", { ascending: false })
+      .limit(5);
+    // Non-admin teachers only see their own lessons.
+    if (!isAdmin) {
+      todayQ = todayQ.eq("teacher_id", context.userId);
+      upcomingQ = upcomingQ.eq("teacher_id", context.userId);
+      recentQ = recentQ.eq("teacher_id", context.userId);
+    }
+    const [todayRes, upcomingRes, recentRes] = await Promise.all([todayQ, upcomingQ, recentQ]);
 
     const all = [...(todayRes.data ?? []), ...(upcomingRes.data ?? []), ...(recentRes.data ?? [])];
     const studentIds = [...new Set(all.map((l: any) => l.student_id).filter(Boolean))];
@@ -71,12 +78,16 @@ export const getTeacherOverview = createServerFn({ method: "GET" })
 export const getTeacherAllLessons = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertTeacher(context);
-    const { data } = await context.supabase
+    const roles = await assertTeacher(context);
+    const isAdmin = roles.includes("admin");
+    let query = context.supabase
       .from("lessons")
       .select("id, scheduled_at, mode, status, student_id, feedback")
       .order("scheduled_at", { ascending: false })
       .limit(200);
+    // Non-admin teachers only see their own lessons.
+    if (!isAdmin) query = query.eq("teacher_id", context.userId);
+    const { data } = await query;
     const lessons = data ?? [];
 
     const studentIds = [...new Set(lessons.map((l: any) => l.student_id).filter(Boolean))];
@@ -156,7 +167,16 @@ export const getTeacherAvailabilityRange = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { from: string; to: string }) => data)
   .handler(async ({ data, context }) => {
-    await assertTeacher(context);
+    const roles = await assertTeacher(context);
+    const isAdmin = roles.includes("admin");
+    let lessonsQ = context.supabase
+      .from("lessons")
+      .select("id, scheduled_at, status, student_id")
+      .in("status", ["scheduled"])
+      .gte("scheduled_at", data.from)
+      .lt("scheduled_at", data.to);
+    // Non-admin teachers only see their own booked lessons.
+    if (!isAdmin) lessonsQ = lessonsQ.eq("teacher_id", context.userId);
     const [slotsRes, lessonsRes] = await Promise.all([
       context.supabase
         .from("teacher_availability_slots")
@@ -164,12 +184,7 @@ export const getTeacherAvailabilityRange = createServerFn({ method: "POST" })
         .eq("teacher_id", context.userId)
         .gte("starts_at", data.from)
         .lt("starts_at", data.to),
-      context.supabase
-        .from("lessons")
-        .select("id, scheduled_at, status, student_id")
-        .in("status", ["scheduled"])
-        .gte("scheduled_at", data.from)
-        .lt("scheduled_at", data.to),
+      lessonsQ,
     ]);
     return {
       slots: (slotsRes.data ?? []) as Array<{ id: string; starts_at: string; status: string }>,
@@ -257,7 +272,7 @@ export const listStudents = createServerFn({ method: "GET" })
         .order("scheduled_at", { ascending: false }),
     ]);
 
-    // Fetch emails via admin API (privileged operation, teacher/admin only).
+    // Fetch emails via admin API (teachers and admins may see student info).
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const emails: Record<string, string> = {};
     // getUserById one at a time is fine for small lists; keep parallel.
@@ -303,6 +318,7 @@ export const getStudentDetail = createServerFn({ method: "POST" })
     await assertTeacher(context);
     const { supabase } = context;
     const studentId = data.studentId;
+    if (typeof studentId !== "string" || !studentId) throw new Error("Invalid studentId");
 
     const [profileRes, summaryRes, lotsRes, lessonsRes] = await Promise.all([
       supabase
@@ -334,10 +350,11 @@ export const getStudentDetail = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: userData } = await supabaseAdmin.auth.admin.getUserById(studentId);
+    const email = userData?.user?.email ?? "";
 
     return {
       profile: profileRes.data ?? null,
-      email: userData?.user?.email ?? "",
+      email,
       summary: summaryRes.data ?? { available: 0, reserved: 0, next_expiration: null },
       lots: lotsRes.data ?? [],
       lessons: lessonsRes.data ?? [],
