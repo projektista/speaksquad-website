@@ -1,32 +1,90 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import { verifyWebhook } from "@/lib/stripe.server";
+import { createStripeClient, verifyWebhook } from "@/lib/stripe.server";
+import { CREDIT_PACKAGES, type PackageCode } from "@/lib/pricing";
 import type { Database } from "@/integrations/supabase/types";
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null;
 function getSupabase() {
   if (!_supabase) {
-    _supabase = createClient<Database>(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    );
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) {
+      throw new Error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+    }
+    _supabase = createClient<Database>(url, key);
   }
   return _supabase;
 }
 
-async function handleCheckoutCompleted(session: any) {
+type CheckoutSession = {
+  id: string;
+  payment_intent?: string | null;
+  metadata?: Record<string, string | undefined> | null;
+};
+
+type PurchaseRow = { id: string; status: string; paid_at: string | null };
+
+async function handleCheckoutCompleted(session: CheckoutSession) {
   const userId = session.metadata?.userId;
   const packageCode = session.metadata?.packageCode;
-  const credits = Number(session.metadata?.credits);
-  const expiryDays = Number(session.metadata?.expiryDays);
-  const amountJpy = Number(session.metadata?.amountJpy);
 
-  if (!userId || !packageCode || !credits || !expiryDays) {
+  if (!userId || !packageCode) {
     console.error("Missing metadata in checkout session", session.id);
     return;
   }
-  if (session.payment_status !== "paid") {
-    console.log("Skipping unpaid session", session.id, session.payment_status);
+  if (!Object.hasOwn(CREDIT_PACKAGES, packageCode)) {
+    console.error("Unknown package in checkout session", session.id, packageCode);
+    return;
+  }
+
+  // Package data comes from the server-side price table, not from metadata.
+  const packageKey = packageCode as PackageCode;
+  const pkg = CREDIT_PACKAGES[packageKey];
+  const credits = pkg.credits;
+  const expiryDays = pkg.expiryDays;
+  const amountJpy = pkg.amountJpy;
+
+  // Verify the amount charged against the real Stripe price on the session
+  // (not against our local table), and check the price belongs to the package.
+  const stripe = createStripeClient();
+  const realSession = await stripe.checkout.sessions.retrieve(session.id, {
+    expand: ["line_items.data.price"],
+  });
+  const lineItems = realSession.line_items?.data ?? [];
+  const price = lineItems.length === 1 ? lineItems[0].price : null;
+  const quantity = lineItems.length === 1 ? (lineItems[0].quantity ?? 1) : 0;
+  if (!price || typeof price === "string" || price.unit_amount == null) {
+    throw new Error(`Unexpected line items for session ${session.id}`);
+  }
+  if (price.lookup_key !== pkg.lookupKey) {
+    throw new Error(
+      `Price mismatch for session ${session.id}: got ${price.lookup_key ?? price.id}, expected ${pkg.lookupKey}`,
+    );
+  }
+  if ((realSession.currency ?? "").toLowerCase() !== "jpy" || price.currency.toLowerCase() !== "jpy") {
+    console.error(
+      "Unexpected currency for session",
+      session.id,
+      realSession.amount_subtotal,
+      realSession.currency,
+    );
+    throw new Error(`Unexpected currency for session ${session.id}: ${realSession.currency}`);
+  }
+  const subtotal = realSession.amount_subtotal;
+  if (subtotal !== amountJpy * quantity) {
+    console.error(
+      "Amount mismatch for session",
+      session.id,
+      subtotal,
+      realSession.currency,
+    );
+    throw new Error(
+      `Amount mismatch for session ${session.id}: got ${subtotal} ${realSession.currency}, expected ${amountJpy * quantity}`,
+    );
+  }
+  if (realSession.payment_status !== "paid") {
+    console.log("Skipping session not paid on Stripe", session.id, realSession.payment_status);
     return;
   }
 
@@ -45,12 +103,10 @@ async function handleCheckoutCompleted(session: any) {
   let purchaseId: string;
   let paidAt: string;
   if (existing) {
-    purchaseId = (existing as any).id;
-    if ((existing as any).status === "paid") {
-      paidAt = (existing as any).paid_at ?? new Date().toISOString();
-      console.log("Purchase already paid, ensuring credits", session.id);
-    } else {
-      paidAt = (existing as any).paid_at ?? new Date().toISOString();
+    const row = existing as PurchaseRow;
+    purchaseId = row.id;
+    paidAt = row.paid_at ?? new Date().toISOString();
+    if (row.status !== "paid") {
       const { error: updErr } = await supabase
         .from("credit_purchases")
         .update({
@@ -70,7 +126,7 @@ async function handleCheckoutCompleted(session: any) {
       .from("credit_purchases")
       .insert({
         user_id: userId,
-        package_code: packageCode,
+        package_code: packageKey,
         credits,
         amount_jpy: amountJpy,
         expiry_days: expiryDays,
@@ -83,65 +139,55 @@ async function handleCheckoutCompleted(session: any) {
       .single();
     if (error) {
       if (error.code === "23505") {
-        console.log("Purchase insert conflict, another delivery is processing", session.id);
-        return;
+        // Another delivery created the purchase first. Load it and ensure it is paid.
+        const { data: conflictRow, error: conflictErr } = await supabase
+          .from("credit_purchases")
+          .select("id, status, paid_at")
+          .eq("stripe_session_id", session.id)
+          .maybeSingle();
+        if (conflictErr) {
+          throw new Error(`Failed to load conflicting purchase: ${conflictErr.message}`);
+        }
+        if (!conflictRow) {
+          throw new Error("Purchase conflict but no existing purchase found");
+        }
+        const row = conflictRow as PurchaseRow;
+        purchaseId = row.id;
+        paidAt = row.paid_at ?? now;
+        if (row.status !== "paid") {
+          const { error: updErr } = await supabase
+            .from("credit_purchases")
+            .update({
+              status: "paid",
+              paid_at: paidAt,
+              stripe_payment_intent: session.payment_intent ?? null,
+            })
+            .eq("id", purchaseId);
+          if (updErr) {
+            console.error("Failed to update purchase", updErr);
+            throw new Error(`Failed to update purchase: ${updErr.message}`);
+          }
+        }
+      } else {
+        console.error("Failed to insert purchase", error);
+        throw new Error(`Failed to insert purchase: ${error.message}`);
       }
-      console.error("Failed to insert purchase", error);
-      throw new Error(`Failed to insert purchase: ${error.message}`);
-    }
-    if (!created) throw new Error("Failed to insert purchase");
-    purchaseId = (created as any).id;
-    paidAt = (created as any).paid_at ?? now;
-  }
-
-  const { count, error: countErr } = await supabase
-    .from("credit_lots")
-    .select("id", { count: "exact", head: true })
-    .eq("purchase_id", purchaseId);
-  if (countErr) {
-    console.error("Failed to count credit lots", countErr);
-    throw new Error(`Failed to count credit lots: ${countErr.message}`);
-  }
-
-  const missing = Math.max(0, credits - (count ?? 0));
-  if (missing > 0) {
-    const expiresAt = new Date(new Date(paidAt).getTime() + expiryDays * 24 * 60 * 60 * 1000).toISOString();
-    const lots = Array.from({ length: missing }, () => ({
-      user_id: userId,
-      purchase_id: purchaseId,
-      expires_at: expiresAt,
-      source: "purchase",
-    }));
-    const { error: lotErr } = await supabase.from("credit_lots").insert(lots);
-    if (lotErr) {
-      console.error("Failed to insert lots", lotErr);
-      throw new Error(`Failed to insert lots: ${lotErr.message}`);
+    } else {
+      if (!created) throw new Error("Failed to insert purchase");
+      const row = created as PurchaseRow;
+      purchaseId = row.id;
+      paidAt = row.paid_at ?? now;
     }
   }
 
-  const note = `Stripe ${session.id}`;
-  const { data: existingTx, error: txFindErr } = await supabase
-    .from("credit_transactions")
-    .select("id")
-    .eq("user_id", userId)
-    .eq("type", "purchase")
-    .eq("note", note)
-    .maybeSingle();
-  if (txFindErr) {
-    console.error("Failed to load credit transaction", txFindErr);
-    throw new Error(`Failed to load credit transaction: ${txFindErr.message}`);
-  }
-  if (!existingTx) {
-    const { error: txErr } = await supabase.from("credit_transactions").insert({
-      user_id: userId,
-      type: "purchase",
-      amount: credits,
-      note,
-    });
-    if (txErr) {
-      console.error("Failed to insert credit transaction", txErr);
-      throw new Error(`Failed to insert credit transaction: ${txErr.message}`);
-    }
+  // RPC is not in the generated database types yet.
+  const { error: rpcErr } = await (supabase as any).rpc("deliver_credit_purchase", {
+    p_purchase_id: purchaseId,
+    p_note: `Stripe ${session.id}`,
+  });
+  if (rpcErr) {
+    console.error("Failed to deliver credit purchase", rpcErr.code ?? "unknown");
+    throw new Error("Failed to deliver credit purchase");
   }
 }
 
@@ -149,7 +195,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        let event: { type: string; data: { object: any } };
+        let event: { type: string; data: { object: unknown } };
         try {
           event = await verifyWebhook(request);
         } catch (e) {
@@ -160,7 +206,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
           switch (event.type) {
             case "checkout.session.completed":
             case "checkout.session.async_payment_succeeded":
-              await handleCheckoutCompleted(event.data.object);
+              await handleCheckoutCompleted(event.data.object as CheckoutSession);
               break;
             default:
               console.log("Unhandled event:", event.type);

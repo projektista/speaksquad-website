@@ -11,7 +11,12 @@ import { LEGAL_VERSION } from "@/lib/legal-version";
 export const acceptTerms = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
-    (data: { version: string; via: "signup" | "google_signup" | "gate" }) => data,
+    (data: { version: string; via: "signup" | "google_signup" | "gate" }) => {
+      if (!data || typeof data.version !== "string") throw new Error("Invalid input");
+      const allowedVia = ["signup", "google_signup", "gate"] as const;
+      if (!allowedVia.includes(data.via)) throw new Error("Invalid via");
+      return { version: data.version, via: data.via };
+    },
   )
   .handler(async ({ context, data }) => {
     if (data.version !== LEGAL_VERSION) {

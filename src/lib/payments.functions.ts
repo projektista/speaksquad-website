@@ -70,8 +70,15 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     returnUrl: string;
     environment?: StripeEnv;
   }) => {
-    if (!CREDIT_PACKAGES[data.packageCode]) throw new Error("Invalid package");
-    if (!isAllowedReturnUrl(data.returnUrl)) throw new Error("Invalid returnUrl");
+    if (!data || typeof data.packageCode !== "string" || !Object.hasOwn(CREDIT_PACKAGES, data.packageCode)) {
+      throw new Error("Invalid package");
+    }
+    if (data.environment !== undefined && data.environment !== "sandbox" && data.environment !== "live") {
+      throw new Error("Invalid environment");
+    }
+    if (typeof data.returnUrl !== "string" || !isAllowedReturnUrl(data.returnUrl)) {
+      throw new Error("Invalid returnUrl");
+    }
     return data;
   })
   .handler(async ({ data, context }): Promise<CheckoutResult> => {
