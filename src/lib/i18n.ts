@@ -186,6 +186,85 @@ export const loginContent: Record<Lang, LoginContent> = {
   },
 };
 
+export type ForgotContent = {
+  metaTitle: string;
+  metaDescription: string;
+  title: string;
+  subtitle: string;
+  submit: string;
+  sent: string;
+  error: string;
+  back: string;
+};
+
+export const forgotContent: Record<Lang, ForgotContent> = {
+  pt: {
+    metaTitle: "Recuperar senha — SpeakSquad",
+    metaDescription: "Peça um link para criar uma nova senha.",
+    title: "Recuperar senha",
+    subtitle:
+      "Digite o e-mail da sua conta. Enviaremos um link para criar uma nova senha.",
+    submit: "Enviar link",
+    sent: "Se existir uma conta com esse e-mail, enviamos um link. Confira também a caixa de spam.",
+    error: "Não foi possível enviar agora. Tente de novo em alguns minutos.",
+    back: "Voltar para o login",
+  },
+  jp: {
+    metaTitle: "パスワードの再設定 — SpeakSquad",
+    metaDescription: "新しいパスワードを作成するためのリンクをリクエストします。",
+    title: "パスワードの再設定",
+    subtitle:
+      "アカウントのメールアドレスを入力してください。新しいパスワードを作成するためのリンクをお送りします。",
+    submit: "リンクを送信",
+    sent: "該当するアカウントがある場合は、メールでリンクをお送りしました。迷惑メールフォルダもご確認ください。",
+    error: "現在送信できません。しばらくしてからもう一度お試しください。",
+    back: "ログインに戻る",
+  },
+};
+
+export type ResetContent = {
+  metaTitle: string;
+  metaDescription: string;
+  title: string;
+  newPassword: string;
+  repeatPassword: string;
+  submit: string;
+  done: string;
+  expired: string;
+  expiredAction: string;
+  saveError: string;
+  back: string;
+};
+
+export const resetContent: Record<Lang, ResetContent> = {
+  pt: {
+    metaTitle: "Criar nova senha — SpeakSquad",
+    metaDescription: "Crie uma nova senha para a sua conta.",
+    title: "Criar nova senha",
+    newPassword: "Nova senha",
+    repeatPassword: "Repetir a senha",
+    submit: "Salvar nova senha",
+    done: "Senha alterada. Você já pode entrar.",
+    expired: "Este link expirou ou já foi usado.",
+    expiredAction: "Peça um novo link.",
+    saveError: "Não foi possível salvar a senha. Tente de novo ou peça um novo link.",
+    back: "Voltar para o login",
+  },
+  jp: {
+    metaTitle: "新しいパスワードの作成 — SpeakSquad",
+    metaDescription: "アカウントの新しいパスワードを作成します。",
+    title: "新しいパスワードの作成",
+    newPassword: "新しいパスワード",
+    repeatPassword: "パスワードをもう一度入力",
+    submit: "新しいパスワードを保存",
+    done: "パスワードを変更しました。ログインできます。",
+    expired: "このリンクは有効期限が切れているか、すでに使用されています。",
+    expiredAction: "新しいリンクをリクエストしてください。",
+    saveError: "パスワードを保存できませんでした。もう一度お試しいただくか、新しいリンクをリクエストしてください。",
+    back: "ログインに戻る",
+  },
+};
+
 export type SignupContent = {
   metaTitle: string;
   metaDescription: string;

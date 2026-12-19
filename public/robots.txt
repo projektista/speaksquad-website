@@ -2,6 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /login
 Disallow: /ptbr/login
+Disallow: /forgot-password
+Disallow: /ptbr/forgot-password
+Disallow: /reset-password
+Disallow: /ptbr/reset-password
 Disallow: /signup
 Disallow: /ptbr/signup
 Disallow: /complete-profile

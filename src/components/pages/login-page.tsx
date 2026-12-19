@@ -14,6 +14,7 @@ export function LoginPage({ content, lang }: { content: LoginContent; lang: Lang
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const signupTo = lang === "jp" ? "/signup" : "/ptbr/signup";
+  const forgotTo = lang === "jp" ? "/forgot-password" : "/ptbr/forgot-password";
   const dashTo = lang === "jp" ? "/dashboard" : "/ptbr/dashboard";
 
   async function onSubmit(e: React.FormEvent) {
@@ -94,9 +95,9 @@ export function LoginPage({ content, lang }: { content: LoginContent; lang: Lang
           />
         </Field>
         <div className="flex items-center justify-end font-mono-alt text-xs">
-          <a href="#" className="text-cyan hover:text-magenta">
+          <Link to={forgotTo} className="text-cyan hover:text-magenta">
             {content.forgot}
-          </a>
+          </Link>
         </div>
         {error && (
           <div className="rounded-[3px] border border-[color:var(--magenta)] bg-[color:var(--bg3)] p-2 font-mono-alt text-xs text-magenta">

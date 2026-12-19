@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PurchaseTermsRouteImport } from './routes/purchase-terms'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TokushohoRouteImport } from './routes/tokushoho'
@@ -28,9 +30,11 @@ import { Route as JpIndexRouteImport } from './routes/jp.index'
 import { Route as JpSplatRouteImport } from './routes/jp.$'
 import { Route as PtbrIndexRouteImport } from './routes/ptbr.index'
 import { Route as PtbrContactRouteImport } from './routes/ptbr.contact'
+import { Route as PtbrForgotPasswordRouteImport } from './routes/ptbr.forgot-password'
 import { Route as PtbrLoginRouteImport } from './routes/ptbr.login'
 import { Route as PtbrPrivacyRouteImport } from './routes/ptbr.privacy'
 import { Route as PtbrPurchaseTermsRouteImport } from './routes/ptbr.purchase-terms'
+import { Route as PtbrResetPasswordRouteImport } from './routes/ptbr.reset-password'
 import { Route as PtbrSignupRouteImport } from './routes/ptbr.signup'
 import { Route as PtbrTermsRouteImport } from './routes/ptbr.terms'
 import { Route as PtbrTokushohoRouteImport } from './routes/ptbr.tokushoho'
@@ -70,6 +74,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -83,6 +92,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const PurchaseTermsRoute = PurchaseTermsRouteImport.update({
   id: '/purchase-terms',
   path: '/purchase-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -152,6 +166,11 @@ const PtbrContactRoute = PtbrContactRouteImport.update({
   path: '/ptbr/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PtbrForgotPasswordRoute = PtbrForgotPasswordRouteImport.update({
+  id: '/ptbr/forgot-password',
+  path: '/ptbr/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PtbrLoginRoute = PtbrLoginRouteImport.update({
   id: '/ptbr/login',
   path: '/ptbr/login',
@@ -165,6 +184,11 @@ const PtbrPrivacyRoute = PtbrPrivacyRouteImport.update({
 const PtbrPurchaseTermsRoute = PtbrPurchaseTermsRouteImport.update({
   id: '/ptbr/purchase-terms',
   path: '/ptbr/purchase-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PtbrResetPasswordRoute = PtbrResetPasswordRouteImport.update({
+  id: '/ptbr/reset-password',
+  path: '/ptbr/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PtbrSignupRoute = PtbrSignupRouteImport.update({
@@ -311,9 +335,11 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/purchase-terms': typeof PurchaseTermsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tokushoho': typeof TokushohoRoute
@@ -325,9 +351,11 @@ export interface FileRoutesByFullPath {
   '/schedule': typeof AuthenticatedScheduleRoute
   '/jp/$': typeof JpSplatRoute
   '/ptbr/contact': typeof PtbrContactRoute
+  '/ptbr/forgot-password': typeof PtbrForgotPasswordRoute
   '/ptbr/login': typeof PtbrLoginRoute
   '/ptbr/privacy': typeof PtbrPrivacyRoute
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
+  '/ptbr/reset-password': typeof PtbrResetPasswordRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
   '/ptbr/tokushoho': typeof PtbrTokushohoRoute
@@ -358,9 +386,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/purchase-terms': typeof PurchaseTermsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tokushoho': typeof TokushohoRoute
@@ -372,9 +402,11 @@ export interface FileRoutesByTo {
   '/schedule': typeof AuthenticatedScheduleRoute
   '/jp/$': typeof JpSplatRoute
   '/ptbr/contact': typeof PtbrContactRoute
+  '/ptbr/forgot-password': typeof PtbrForgotPasswordRoute
   '/ptbr/login': typeof PtbrLoginRoute
   '/ptbr/privacy': typeof PtbrPrivacyRoute
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
+  '/ptbr/reset-password': typeof PtbrResetPasswordRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
   '/ptbr/tokushoho': typeof PtbrTokushohoRoute
@@ -407,9 +439,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/purchase-terms': typeof PurchaseTermsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tokushoho': typeof TokushohoRoute
@@ -421,9 +455,11 @@ export interface FileRoutesById {
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/jp/$': typeof JpSplatRoute
   '/ptbr/contact': typeof PtbrContactRoute
+  '/ptbr/forgot-password': typeof PtbrForgotPasswordRoute
   '/ptbr/login': typeof PtbrLoginRoute
   '/ptbr/privacy': typeof PtbrPrivacyRoute
   '/ptbr/purchase-terms': typeof PtbrPurchaseTermsRoute
+  '/ptbr/reset-password': typeof PtbrResetPasswordRoute
   '/ptbr/signup': typeof PtbrSignupRoute
   '/ptbr/terms': typeof PtbrTermsRoute
   '/ptbr/tokushoho': typeof PtbrTokushohoRoute
@@ -456,9 +492,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contact'
+    | '/forgot-password'
     | '/login'
     | '/privacy'
     | '/purchase-terms'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/tokushoho'
@@ -470,9 +508,11 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/jp/$'
     | '/ptbr/contact'
+    | '/ptbr/forgot-password'
     | '/ptbr/login'
     | '/ptbr/privacy'
     | '/ptbr/purchase-terms'
+    | '/ptbr/reset-password'
     | '/ptbr/signup'
     | '/ptbr/terms'
     | '/ptbr/tokushoho'
@@ -503,9 +543,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contact'
+    | '/forgot-password'
     | '/login'
     | '/privacy'
     | '/purchase-terms'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/tokushoho'
@@ -517,9 +559,11 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/jp/$'
     | '/ptbr/contact'
+    | '/ptbr/forgot-password'
     | '/ptbr/login'
     | '/ptbr/privacy'
     | '/ptbr/purchase-terms'
+    | '/ptbr/reset-password'
     | '/ptbr/signup'
     | '/ptbr/terms'
     | '/ptbr/tokushoho'
@@ -551,9 +595,11 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/contact'
+    | '/forgot-password'
     | '/login'
     | '/privacy'
     | '/purchase-terms'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/tokushoho'
@@ -565,9 +611,11 @@ export interface FileRouteTypes {
     | '/_authenticated/schedule'
     | '/jp/$'
     | '/ptbr/contact'
+    | '/ptbr/forgot-password'
     | '/ptbr/login'
     | '/ptbr/privacy'
     | '/ptbr/purchase-terms'
+    | '/ptbr/reset-password'
     | '/ptbr/signup'
     | '/ptbr/terms'
     | '/ptbr/tokushoho'
@@ -600,17 +648,21 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ContactRoute: typeof ContactRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   PurchaseTermsRoute: typeof PurchaseTermsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   TokushohoRoute: typeof TokushohoRoute
   JpSplatRoute: typeof JpSplatRoute
   PtbrContactRoute: typeof PtbrContactRoute
+  PtbrForgotPasswordRoute: typeof PtbrForgotPasswordRoute
   PtbrLoginRoute: typeof PtbrLoginRoute
   PtbrPrivacyRoute: typeof PtbrPrivacyRoute
   PtbrPurchaseTermsRoute: typeof PtbrPurchaseTermsRoute
+  PtbrResetPasswordRoute: typeof PtbrResetPasswordRoute
   PtbrSignupRoute: typeof PtbrSignupRoute
   PtbrTermsRoute: typeof PtbrTermsRoute
   PtbrTokushohoRoute: typeof PtbrTokushohoRoute
@@ -642,6 +694,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -661,6 +720,13 @@ declare module '@tanstack/react-router' {
       path: '/purchase-terms'
       fullPath: '/purchase-terms'
       preLoaderRoute: typeof PurchaseTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -754,6 +820,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PtbrContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ptbr/forgot-password': {
+      id: '/ptbr/forgot-password'
+      path: '/ptbr/forgot-password'
+      fullPath: '/ptbr/forgot-password'
+      preLoaderRoute: typeof PtbrForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ptbr/login': {
       id: '/ptbr/login'
       path: '/ptbr/login'
@@ -773,6 +846,13 @@ declare module '@tanstack/react-router' {
       path: '/ptbr/purchase-terms'
       fullPath: '/ptbr/purchase-terms'
       preLoaderRoute: typeof PtbrPurchaseTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ptbr/reset-password': {
+      id: '/ptbr/reset-password'
+      path: '/ptbr/reset-password'
+      fullPath: '/ptbr/reset-password'
+      preLoaderRoute: typeof PtbrResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ptbr/signup': {
@@ -1013,17 +1093,21 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ContactRoute: ContactRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   PurchaseTermsRoute: PurchaseTermsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   TokushohoRoute: TokushohoRoute,
   JpSplatRoute: JpSplatRoute,
   PtbrContactRoute: PtbrContactRoute,
+  PtbrForgotPasswordRoute: PtbrForgotPasswordRoute,
   PtbrLoginRoute: PtbrLoginRoute,
   PtbrPrivacyRoute: PtbrPrivacyRoute,
   PtbrPurchaseTermsRoute: PtbrPurchaseTermsRoute,
+  PtbrResetPasswordRoute: PtbrResetPasswordRoute,
   PtbrSignupRoute: PtbrSignupRoute,
   PtbrTermsRoute: PtbrTermsRoute,
   PtbrTokushohoRoute: PtbrTokushohoRoute,
