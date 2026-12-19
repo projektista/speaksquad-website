@@ -6,7 +6,7 @@ import { Construction, X } from "lucide-react";
 // Para desligar: SHOW_BUILD_NOTICE = false.
 // Para remover de vez: apague este arquivo e o <BuildNotice /> em src/routes/__root.tsx.
 const SHOW_BUILD_NOTICE = true; // false desliga o aviso
-const AUTO_CLOSE_SECONDS = 5; // tempo até fechar sozinho
+const AUTO_CLOSE_SECONDS = 10; // tempo até fechar sozinho
 
 const FADE_OUT_MS = 250;
 
