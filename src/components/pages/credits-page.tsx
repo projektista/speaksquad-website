@@ -228,7 +228,7 @@ export function CreditsPage({ lang }: { lang: Lang }) {
                   {t.close}
                 </button>
               </div>
-              <StripeEmbeddedCheckout packageCode={active} returnUrl={returnUrl} />
+              <StripeEmbeddedCheckout packageCode={active} returnUrl={returnUrl} lang={lang} />
             </div>
           </div>
         )}
