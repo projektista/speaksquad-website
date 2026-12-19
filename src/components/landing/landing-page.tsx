@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Reveal } from "@/components/fx/reveal";
 import type { FaqAnswer, LandingContent } from "./landing-content";
 import {
-  CtaScene,
+  CtaBackdrop,
   FortniteArt,
   MinecraftArt,
   PixelCheck,
@@ -426,7 +426,27 @@ function CTA({ content }: { content: LandingContent }) {
           </div>
           <p className="mt-3 text-sm text-muted">{cta.caption}</p>
         </Reveal>
-        <CtaScene className="mt-6 block h-48 w-full [mask-image:linear-gradient(to_right,transparent_0,black_9%,black_91%,transparent_100%)] sm:h-auto" />
+        <div className="relative mt-6">
+          <CtaBackdrop className="ss-cta-mask pointer-events-none absolute inset-0 h-full w-full" />
+          <div className="relative flex items-end justify-center gap-4 pb-8 sm:gap-8 sm:pb-10 md:pb-12">
+            <img
+              src="/leftplayer.png"
+              alt=""
+              width={531}
+              height={568}
+              draggable={false}
+              className="ss-cta-pulse h-44 w-auto select-none sm:h-56 md:h-64"
+            />
+            <img
+              src="/rightplayer.png"
+              alt=""
+              width={466}
+              height={587}
+              draggable={false}
+              className="ss-cta-pulse ss-cta-pulse--alt h-44 w-auto select-none sm:h-56 md:h-64"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

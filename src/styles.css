@@ -392,6 +392,15 @@ textarea:focus-visible {
   50% { transform: translateX(7px); }
 }
 .ss-cloud-drift { animation: ss-cloud-drift 9s ease-in-out infinite; }
+.ss-cloud-drift--slow { animation-duration: 13s; animation-delay: -3s; }
+.ss-cloud-drift--reverse { animation-direction: reverse; animation-duration: 11s; animation-delay: -5s; }
+
+.ss-cta-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 9%, black 91%, transparent 100%), linear-gradient(to bottom, black 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, black 9%, black 91%, transparent 100%), linear-gradient(to bottom, black 84%, transparent 100%);
+  mask-composite: intersect;
+}
 
 @keyframes ss-mc-axe-chop {
   0%, 100% { transform: rotate(26deg); }
