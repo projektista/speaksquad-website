@@ -391,33 +391,17 @@ textarea:focus-visible {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(7px); }
 }
-@keyframes ss-parachute-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(2px); }
-}
 .ss-cloud-drift { animation: ss-cloud-drift 9s ease-in-out infinite; }
-.ss-parachute-bob { animation: ss-parachute-bob 4s ease-in-out infinite; }
 
-@keyframes ss-axe-chop {
-  0%, 100% { transform: rotate(-18deg); }
-  35% { transform: rotate(-28deg); }
-  50% { transform: rotate(36deg); }
-  58% { transform: rotate(30deg); }
-  66% { transform: rotate(36deg); }
-  82% { transform: rotate(-18deg); }
+@keyframes ss-mc-axe-chop {
+  0%, 100% { transform: rotate(26deg); }
+  35% { transform: rotate(36deg); }
+  50% { transform: rotate(-6deg); }
+  58% { transform: rotate(4deg); }
+  66% { transform: rotate(-6deg); }
+  82% { transform: rotate(26deg); }
 }
-.ss-axe-chop { animation: ss-axe-chop 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 63px 46px; }
-
-@keyframes ss-tree-shake {
-  0%, 47%, 82%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-1px); }
-  54% { transform: translateX(1px); }
-  58% { transform: translateX(0); }
-  63% { transform: translateX(-1px); }
-  66% { transform: translateX(1px); }
-  70% { transform: translateX(0); }
-}
-.ss-tree-shake { animation: ss-tree-shake 1.6s ease-in-out infinite; }
+.ss-mc-axe-chop { animation: ss-mc-axe-chop 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 66px 44px; }
 
 @keyframes ss-chip-a { 0%, 48% { transform: translate(0, 0); opacity: 0; } 52% { opacity: 1; } 82%, 100% { transform: translate(11px, -13px); opacity: 0; } }
 @keyframes ss-chip-b { 0%, 48% { transform: translate(0, 0); opacity: 0; } 52% { opacity: 1; } 82%, 100% { transform: translate(14px, -5px); opacity: 0; } }
@@ -433,6 +417,12 @@ textarea:focus-visible {
 }
 .ss-cta-pulse { animation: ss-cta-pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
 .ss-cta-pulse--alt { animation-delay: 0.7s; }
+
+@keyframes ss-btn-pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.045; }
+}
+.ss-btn-pulse { animation: ss-btn-pulse 1.9s ease-in-out infinite; }
 
 .ss-reveal { opacity: 0; }
 .ss-reveal.is-visible.ss-reveal--fade-up { animation: ss-fade-up 0.6s cubic-bezier(.2,.7,.2,1) forwards; }

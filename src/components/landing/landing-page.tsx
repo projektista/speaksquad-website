@@ -48,6 +48,30 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
   );
 }
 
+function PicturePlaceholder({
+  number,
+  label,
+  large,
+  className,
+}: {
+  number: string;
+  label?: string;
+  large?: boolean;
+  className: string;
+}) {
+  return (
+    <div
+      role={label ? "img" : undefined}
+      aria-label={label}
+      className={`flex items-center justify-center bg-[#e8f5fd] text-center ${className}`}
+    >
+      <span className={`font-display ${large ? "text-lg md:text-2xl" : "text-base md:text-lg"}`}>
+        (NEED A PICTURE HERE {number})
+      </span>
+    </div>
+  );
+}
+
 function Hero({ content }: { content: LandingContent }) {
   const { hero, signupPath } = content;
   return (
@@ -89,9 +113,7 @@ function Hero({ content }: { content: LandingContent }) {
             </a>
           </p>
         </div>
-        <div className="px-shadow flex aspect-[4/3] items-center justify-center border-[3px] border-ink bg-[#e8f5fd] p-4 text-center">
-          <span className="font-display text-lg md:text-2xl">(NEED A PICTURE HERE)</span>
-        </div>
+        <PicturePlaceholder number="01" large className="px-shadow aspect-[4/3] border-[3px] border-ink p-4" />
       </div>
     </section>
   );
@@ -102,7 +124,7 @@ function Metodo({ content }: { content: LandingContent }) {
   return (
     <section id="method" className="bg-[linear-gradient(to_bottom,var(--sky)_0,var(--mint)_2.5rem)]">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
-        <Reveal>
+        <Reveal className="order-2 md:order-1">
           <div className="px-shadow border-[3px] border-ink bg-[#e8f5fd]">
             <img
               src="/hero-controllers.webp"
@@ -113,7 +135,7 @@ function Metodo({ content }: { content: LandingContent }) {
             />
           </div>
         </Reveal>
-        <Reveal delay={80}>
+        <Reveal delay={80} className="order-1 md:order-2">
           <h2 className="font-display text-3xl md:text-5xl">{metodo.title}</h2>
           <p className="mt-4 font-display text-xl md:text-2xl">{metodo.headline}</p>
           <div className="mt-5 space-y-4 text-base leading-relaxed md:text-lg">
@@ -166,9 +188,15 @@ function Fluxo({ content }: { content: LandingContent }) {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {fluxo.items.map((it, i) => (
             <Reveal key={it.t} delay={i * 80}>
-              <div className="card-hair h-full p-5">
-                <h3 className="font-display text-xl">{it.t}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{it.d}</p>
+              <div className="card-hair flex h-full flex-col overflow-hidden">
+                <div className="flex-1 p-5">
+                  <h3 className="font-display text-xl">{it.t}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{it.d}</p>
+                </div>
+                <PicturePlaceholder
+                  number={String(i + 2).padStart(2, "0")}
+                  className="aspect-[4/3] border-t-[3px] border-ink px-3"
+                />
               </div>
             </Reveal>
           ))}
@@ -227,23 +255,21 @@ function Sobre({ content }: { content: LandingContent }) {
         <Reveal>
           <h2 className="font-display text-3xl md:text-5xl">{sobre.title}</h2>
         </Reveal>
-        <div className="card-hair mt-8 grid gap-6 p-5 md:grid-cols-[220px_1fr] md:p-8">
+        <div className="card-hair mt-8 grid overflow-hidden md:grid-cols-[260px_1fr]">
           {sobre.photoSrc ? (
             <img
               src={sobre.photoSrc}
               alt={sobre.photoLabel}
-              className="h-56 w-full border-[3px] border-ink object-cover md:h-full"
+              className="h-56 w-full border-b-[3px] border-ink object-cover md:h-full md:border-b-0 md:border-r-[3px]"
             />
           ) : (
-            <div
-              role="img"
-              aria-label={sobre.photoLabel}
-              className="flex h-48 items-center justify-center border-[3px] border-ink bg-lav md:h-full"
-            >
-              <PixelIcon name="heart" size={96} />
-            </div>
+            <PicturePlaceholder
+              number="05"
+              label={sobre.photoLabel}
+              className="aspect-[4/3] w-full border-b-[3px] border-ink px-3 md:aspect-auto md:h-full md:border-b-0 md:border-r-[3px]"
+            />
           )}
-          <div>
+          <div className="p-5 md:p-8">
             <div className="font-display text-2xl">{sobre.name}</div>
             <div className="text-sm font-bold text-violet">{sobre.role}</div>
             <div className="mt-4 space-y-3 text-base leading-relaxed">
@@ -344,11 +370,11 @@ function Requisitos({ content }: { content: LandingContent }) {
             </div>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-col items-center gap-4 text-center">
           <p className="text-base">
             {requisitos.ctaLine1} <span className="font-bold">{requisitos.ctaLine2}</span>
           </p>
-          <Link to={signupPath} className="btn-primary">
+          <Link to={signupPath} className="btn-primary ss-btn-pulse">
             {hero.ctaPrimary}
           </Link>
         </div>
@@ -400,7 +426,7 @@ function CTA({ content }: { content: LandingContent }) {
           </div>
           <p className="mt-3 text-sm text-muted">{cta.caption}</p>
         </Reveal>
-        <CtaScene className="mt-6 block h-48 w-full sm:h-auto" />
+        <CtaScene className="mt-6 block h-48 w-full [mask-image:linear-gradient(to_right,transparent_0,black_9%,black_91%,transparent_100%)] sm:h-auto" />
       </div>
     </section>
   );
