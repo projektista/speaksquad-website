@@ -8,11 +8,13 @@ import {
   CtaScene,
   FortniteArt,
   MinecraftArt,
+  PixelCheck,
   PixelIcon,
   type PixelIconName,
 } from "./pixel-art";
 
-const FEATURE_ICONS: PixelIconName[] = ["star", "chat", "check", "heart", "pad", "coin"];
+const FEATURE_ICONS: PixelIconName[] = ["teacher", "talk", "progress", "heart", "pad", "bolt"];
+const PRICING_ICONS: PixelIconName[] = ["coin", "coins", "chest"];
 const GAME_ART = [MinecraftArt, FortniteArt];
 
 export function LandingPage({ content, lang }: { content: LandingContent; lang: "pt" | "jp" }) {
@@ -190,8 +192,19 @@ function Games({ content }: { content: LandingContent }) {
             return (
               <Reveal key={g.name} delay={i * 100}>
                 <div className="card-hair h-full p-4">
-                  <div className="border-[3px] border-ink bg-sky">
-                    <Art className="block h-auto w-full" />
+                  <div className="border-[3px] border-ink bg-white">
+                    <div
+                      className={`flex items-center gap-1.5 border-b-[3px] border-ink px-2.5 py-1.5 ${
+                        i % 2 === 0 ? "bg-mint" : "bg-lav"
+                      }`}
+                    >
+                      <span className="h-2.5 w-2.5 border-2 border-ink bg-magenta" />
+                      <span className="h-2.5 w-2.5 border-2 border-ink bg-[#ffd966]" />
+                      <span className="h-2.5 w-2.5 border-2 border-ink bg-success" />
+                    </div>
+                    <div className="bg-sky">
+                      <Art className="block h-auto w-full" />
+                    </div>
                   </div>
                   <h3 className="mt-4 font-display text-2xl">{g.name}</h3>
                   <p className="text-sm font-bold text-violet">{g.tag}</p>
@@ -263,7 +276,27 @@ function Pricing({ content }: { content: LandingContent }) {
                   </div>
                 )}
                 <div className="flex items-center gap-3">
-                  <PixelIcon name="coin" size={36} />
+                  <div
+                    className={`relative flex h-12 w-12 flex-none items-center justify-center border-[3px] border-ink ${
+                      p.featured ? "bg-mint" : "bg-sky"
+                    }`}
+                  >
+                    <PixelIcon name={PRICING_ICONS[i % PRICING_ICONS.length]} size={34} />
+                    {p.featured && (
+                      <>
+                        <PixelIcon
+                          name="sparkle"
+                          size={14}
+                          className="absolute -right-2 -top-2"
+                        />
+                        <PixelIcon
+                          name="sparkle"
+                          size={10}
+                          className="absolute -bottom-1.5 -left-1.5"
+                        />
+                      </>
+                    )}
+                  </div>
                   <div className="font-display text-xl">{p.name}</div>
                 </div>
                 <div className="mt-4 font-display text-4xl">{p.price}</div>
@@ -274,7 +307,7 @@ function Pricing({ content }: { content: LandingContent }) {
                 <ul className="mt-5 flex-1 space-y-2 text-sm">
                   {p.features.map((it) => (
                     <li key={it} className="flex items-start gap-2 border-b-2 border-dotted border-border pb-2">
-                      <PixelIcon name="check" size={18} className="mt-0.5 flex-none" />
+                      <PixelCheck size={14} className="mt-1 flex-none" />
                       <span>{it}</span>
                     </li>
                   ))}
@@ -367,7 +400,7 @@ function CTA({ content }: { content: LandingContent }) {
           </div>
           <p className="mt-3 text-sm text-muted">{cta.caption}</p>
         </Reveal>
-        <CtaScene className="mt-6 block h-auto w-full" />
+        <CtaScene className="mt-6 block h-48 w-full sm:h-auto" />
       </div>
     </section>
   );
