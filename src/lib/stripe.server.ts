@@ -38,7 +38,7 @@ export function getStripeErrorMessage(error: unknown): string {
 export async function verifyWebhook(
   req: Request,
   _env?: StripeEnv,
-): Promise<{ type: string; data: { object: any } }> {
+): Promise<{ type: string; data: { object: unknown } }> {
   const signature = req.headers.get('stripe-signature');
   const body = await req.text();
   if (!signature || !body) throw new Error('Missing signature or body');
@@ -48,5 +48,5 @@ export async function verifyWebhook(
     signature,
     getEnv('STRIPE_WEBHOOK_SECRET'),
   );
-  return event as unknown as { type: string; data: { object: any } };
+  return event as unknown as { type: string; data: { object: unknown } };
 }
