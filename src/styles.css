@@ -173,6 +173,8 @@
 /* ── Utilitários SpeakSquad ───────────────────────────────────── */
 
 @utility font-display { font-family: var(--ss-font-title); font-weight: 900; }
+@utility font-game-minecraft { font-family: "Press Start 2P", var(--ss-font-title); font-weight: 400; }
+@utility font-game-fortnite { font-family: "Anton", var(--ss-font-title); font-weight: 400; }
 @utility font-mono-alt { font-family: var(--ss-font-body); font-variant-numeric: tabular-nums; }
 @utility font-body { font-family: var(--ss-font-body); }
 
@@ -382,6 +384,8 @@ textarea:focus-visible {
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes ss-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-hero-bg-in { from { opacity: 0; } to { opacity: 0.55; } }
+.ss-hero-bg { opacity: 0; animation: ss-hero-bg-in 1.2s ease-out 0.15s forwards; }
 @keyframes ss-slide-left  { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes ss-slide-right { from { opacity: 0; transform: translateX(24px);  } to { opacity: 1; transform: translateX(0); } }
 @keyframes ss-parallax    { from { opacity: 0; transform: translateY(28px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
