@@ -4,10 +4,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Reveal } from "@/components/fx/reveal";
 import type { FaqAnswer, LandingContent } from "./landing-content";
+import { LoopVideo } from "./loop-video";
 import {
   CtaBackdrop,
-  FortniteArt,
-  MinecraftArt,
   PixelCheck,
   PixelIcon,
   type PixelIconName,
@@ -15,7 +14,18 @@ import {
 
 const FEATURE_ICONS: PixelIconName[] = ["teacher", "talk", "progress", "heart", "pad", "bolt"];
 const PRICING_ICONS: PixelIconName[] = ["coin", "coins", "chest"];
-const GAME_ART = [MinecraftArt, FortniteArt];
+const GAME_VIDEOS: Record<string, { webm: string; mp4: string; poster: string }> = {
+  Minecraft: {
+    webm: "/videos/minecraft-loop.webm",
+    mp4: "/videos/minecraft-loop.mp4",
+    poster: "/videos/minecraft-poster.webp",
+  },
+  Fortnite: {
+    webm: "/videos/fortnite-loop.webm",
+    mp4: "/videos/fortnite-loop.mp4",
+    poster: "/videos/fortnite-poster.webp",
+  },
+};
 
 export function LandingPage({ content, lang }: { content: LandingContent; lang: "pt" | "jp" }) {
   return (
@@ -216,7 +226,7 @@ function Games({ content }: { content: LandingContent }) {
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {games.items.map((g, i) => {
-            const Art = GAME_ART[i % GAME_ART.length];
+            const video = GAME_VIDEOS[g.name];
             return (
               <Reveal key={g.name} delay={i * 100}>
                 <div className="card-hair h-full p-4">
@@ -230,8 +240,8 @@ function Games({ content }: { content: LandingContent }) {
                       <span className="h-2.5 w-2.5 border-2 border-ink bg-[#ffd966]" />
                       <span className="h-2.5 w-2.5 border-2 border-ink bg-success" />
                     </div>
-                    <div className="bg-sky">
-                      <Art className="block h-auto w-full" />
+                    <div className="relative aspect-[1260/926] overflow-hidden bg-sky">
+                      {video ? <LoopVideo {...video} /> : null}
                     </div>
                   </div>
                   <h3 className="mt-4 font-display text-2xl">{g.name}</h3>
