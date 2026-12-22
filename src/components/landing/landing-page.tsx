@@ -85,8 +85,19 @@ function PicturePlaceholder({
 function Hero({ content }: { content: LandingContent }) {
   const { hero, signupPath } = content;
   return (
-    <section id="hero" className="bg-sky">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_0.95fr] md:py-20">
+    <section id="hero" className="relative overflow-hidden bg-sky">
+      {/* Mobile: foto de fundo atrás do texto do hero */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 md:hidden">
+        <img
+          src="/1kids.webp"
+          alt=""
+          width={1280}
+          height={720}
+          className="ss-hero-bg h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(207,234,251,0.78)_0%,rgba(214,239,252,0.68)_45%,rgba(207,234,251,0.86)_100%)]" />
+      </div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_0.95fr] md:py-20">
         <div>
           <h1 className="font-display text-[2.75rem] leading-[1.15] md:text-7xl">
             {hero.titleLines.map((line) => (
@@ -95,14 +106,7 @@ function Hero({ content }: { content: LandingContent }) {
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">{hero.lead}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {hero.tags.map((t) => (
-              <span key={t} className="rounded-[10px] border-2 border-ink bg-white px-3 py-1 text-sm font-bold">
-                {t}
-              </span>
-            ))}
-          </div>
+          <p className="mt-5 max-w-xl text-xl leading-relaxed md:text-2xl">{hero.lead}</p>
           <div className="mt-6 grid max-w-xl grid-cols-3 gap-2">
             {hero.stats.map((s) => (
               <div key={s.v} className="border-[3px] border-ink bg-white p-2 text-center">
@@ -123,7 +127,15 @@ function Hero({ content }: { content: LandingContent }) {
             </a>
           </p>
         </div>
-        <PicturePlaceholder number="01" large className="px-shadow aspect-[4/3] border-[3px] border-ink p-4" />
+        <div className="px-shadow hidden aspect-video overflow-hidden border-[3px] border-ink bg-[#e8f5fd] md:block">
+          <img
+            src="/1kids.webp"
+            alt={hero.heroPhotoAlt}
+            width={1280}
+            height={720}
+            className="block h-full w-full object-cover"
+          />
+        </div>
       </div>
     </section>
   );
@@ -230,6 +242,15 @@ function Games({ content }: { content: LandingContent }) {
             return (
               <Reveal key={g.name} delay={i * 100}>
                 <div className="card-hair h-full p-4">
+                  <h3
+                    className={`mb-3 text-center text-ink ${
+                      g.name === "Minecraft"
+                        ? "font-game-minecraft text-2xl leading-[1.5] md:text-[1.75rem]"
+                        : "font-game-fortnite text-3xl uppercase md:text-4xl"
+                    }`}
+                  >
+                    {g.name}
+                  </h3>
                   <div className="border-[3px] border-ink bg-white">
                     <div
                       className={`flex items-center gap-1.5 border-b-[3px] border-ink px-2.5 py-1.5 ${
@@ -244,8 +265,7 @@ function Games({ content }: { content: LandingContent }) {
                       {video ? <LoopVideo {...video} /> : null}
                     </div>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl">{g.name}</h3>
-                  <p className="text-sm font-bold text-violet">{g.tag}</p>
+                  <p className="mt-4 text-sm font-bold text-violet">{g.tag}</p>
                   <p className="mt-2 text-base leading-relaxed">{g.d}</p>
                 </div>
               </Reveal>

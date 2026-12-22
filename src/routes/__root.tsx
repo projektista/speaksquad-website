@@ -146,7 +146,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@500;700;800&family=Press+Start+2P&family=Zen+Maru+Gothic:wght@500;700;900&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },

@@ -33,9 +33,9 @@ export type LandingContent = {
     noCard: string;
     requirementsNote: string;
     requirementsLink: string;
-    tags: string[];
     stats: { v: string; l: string }[];
     imageAlt: string;
+    heroPhotoAlt: string;
   };
   metodo: { title: string; headline: string; paragraphs: string[] };
   features: { title: string; intro: string; items: { t: string; d: string }[] };
@@ -64,11 +64,12 @@ export const ptContent: LandingContent = {
     lead: "Aula de inglês no estilo de conversasão dentro dos jogos, com um professor só para você. Aprenda INGLÊS fazendo o que você já gosta.",
     ctaPrimary: "Primeira aula grátis",
     imageAlt:
-      "Controles PS5 brancos, Joy-Cons azul e vermelho, mouse branco e bonecos de Minecraft e Fortnite sobre uma mesa de madeira", 
+      "Controles PS5 brancos, Joy-Cons azul e vermelho, mouse branco e bonecos de Minecraft e Fortnite sobre uma mesa de madeira",
+    heroPhotoAlt:
+      "Crianças sorrindo deitadas em círculo sobre um tapete listrado e colorido, vistas de cima",
     noCard: "Sem cartão para a aula experimental.",
     requirementsNote: "Só precisa ter o jogo e se cadastrar.",
     requirementsLink: "Ver requisitos",
-    tags: ["Minecraft", "Fortnite", "Zoom"],
     stats: [
       { v: "1-on-1", l: "mesmo professor sempre" },
       { v: "50 min", l: "por aula, sem enrolação" },
@@ -257,10 +258,11 @@ export const jpContent: LandingContent = {
     ctaPrimary: "無料体験レッスン",
     imageAlt:
       "木のテーブルの上に置かれた白いPS5コントローラー、青と赤のJoy-Con、白いマウス、MinecraftとFortnite風のフィギュア",
+    heroPhotoAlt:
+      "カラフルな縞模様のラグの上に輪になって寝転がり、笑顔を見せる子どもたちを上から見た写真",
     noCard: "体験レッスンにクレジットカードは不要です。",
     requirementsNote: "ゲームと登録だけでOK。",
     requirementsLink: "詳しく見る",
-    tags: ["Minecraft", "Fortnite", "Zoom"],
     stats: [
       { v: "1-on-1", l: "同じ先生が担当" },
       { v: "50分", l: "1レッスン、無駄なし" },
