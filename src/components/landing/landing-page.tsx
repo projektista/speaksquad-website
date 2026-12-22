@@ -89,10 +89,10 @@ function Hero({ content }: { content: LandingContent }) {
       {/* Mobile: foto de fundo atrás do texto do hero */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 md:hidden">
         <img
-          src="/1kids.jpeg"
+          src="/1kids.webp"
           alt=""
-          width={1344}
-          height={756}
+          width={1280}
+          height={720}
           className="ss-hero-bg h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(207,234,251,0.78)_0%,rgba(214,239,252,0.68)_45%,rgba(207,234,251,0.86)_100%)]" />
@@ -129,10 +129,10 @@ function Hero({ content }: { content: LandingContent }) {
         </div>
         <div className="px-shadow hidden aspect-video overflow-hidden border-[3px] border-ink bg-[#e8f5fd] md:block">
           <img
-            src="/1kids.jpeg"
-            alt={hero.imageAlt}
-            width={1344}
-            height={756}
+            src="/1kids.webp"
+            alt={hero.heroPhotoAlt}
+            width={1280}
+            height={720}
             className="block h-full w-full object-cover"
           />
         </div>
